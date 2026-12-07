@@ -19,13 +19,27 @@
  * then lies.
  *
  * Usage: node --import tsx scripts/audit-gift-guide-overlap.mjs
+ *        node --import tsx scripts/audit-gift-guide-overlap.mjs --with-candidates <verified.json>
+ *
+ * --with-candidates simulates the guides as they would be once a verified queue
+ * file (the output of build-verified-queue.mjs) is published: each candidate
+ * whose label overlaps a guide window, and whose slug is not already a review,
+ * joins that window's live reviews before selection. Scores are computed with
+ * the same functions the publisher uses. Nothing is written anywhere.
  */
+import { readFileSync } from "node:fs";
 import {
   GIFT_GUIDES,
   getGiftGuideProducts,
+  selectGiftGuidePicks,
   GIFT_GUIDE_SIZE,
   MAX_PICKS_PER_BRAND,
 } from "../src/lib/seo/gift-guides.ts";
+import { getReviewsByAgeWindow } from "../src/lib/seo/programmatic-pages.ts";
+import { slugifyProductName } from "../src/lib/catalog/publish-queued.ts";
+import { computeSafetyScore } from "../src/lib/scoring/safety-score.ts";
+import { computeDevelopmentScore } from "../src/lib/scoring/development-score.ts";
+import { sanityClient } from "../src/lib/sanity/client.ts";
 
 /**
  * The most two guides may share, as a fraction of the larger list.
@@ -47,9 +61,68 @@ const MAX_OVERLAP = 1 / 3;
 /** A guide with fewer picks than this is a stub, not a page worth publishing. */
 const MIN_PICKS = 6;
 
+const flagAt = process.argv.indexOf("--with-candidates");
+const candidatesFile = flagAt === -1 ? null : process.argv[flagAt + 1];
+if (flagAt !== -1 && !candidatesFile) {
+  console.error("--with-candidates needs a verified queue file");
+  process.exit(2);
+}
+
+/** A verified-queue entry shaped as the ToyReviewSummary the selection reads. */
+function candidateSummary(c) {
+  const slug = slugifyProductName(c.productName);
+  return {
+    _id: `candidate-${slug}`,
+    productName: c.productName,
+    slug: { current: slug },
+    brand: c.brand,
+    ageRange: { minMonths: c.ageMinMonths, maxMonths: c.ageMaxMonths },
+    category: { _id: c.categoryRef, title: c.categoryRef, slug: { current: c.categoryRef } },
+    safetyScore: computeSafetyScore({
+      materialSafety: c.materialSafety,
+      chokingRisk: c.chokingRisk,
+      recallHistory: c.recallHistory,
+      certificationPresence: c.certificationPresence,
+    }),
+    developmentScore: computeDevelopmentScore({
+      motorSkills: c.motorSkills,
+      cognitiveSkills: c.cognitiveSkills,
+      sensoryEngagement: c.sensoryEngagement,
+    }),
+    materials: c.materials ?? [],
+    hasActiveRecall: false,
+  };
+}
+
+let candidates = [];
+if (candidatesFile) {
+  const queue = JSON.parse(readFileSync(candidatesFile, "utf8"));
+  // The publisher skips a product whose slug is already a review, so it would
+  // never reach a guide; the same rule applies here, across the whole catalogue.
+  const reviewed = new Set(
+    await sanityClient.fetch(`*[_type == "toyReview" && defined(slug.current)].slug.current`)
+  );
+  const all = queue.map(candidateSummary);
+  candidates = all.filter((c) => !reviewed.has(c.slug.current));
+  console.log(
+    `SIMULATED with ${candidates.length} candidates ` +
+      `(${queue.length} in ${candidatesFile}, ${all.length - candidates.length} already reviewed)\n`
+  );
+}
+
 const lists = new Map();
 for (const guide of GIFT_GUIDES) {
-  const picks = await getGiftGuideProducts(guide);
+  let picks;
+  if (candidatesFile) {
+    const inWindow = await getReviewsByAgeWindow(guide.minMonths, guide.maxMonths);
+    // Same overlap test as reviewsByAgeWindowQuery.
+    const added = candidates.filter(
+      (c) => c.ageRange.minMonths <= guide.maxMonths && c.ageRange.maxMonths >= guide.minMonths
+    );
+    picks = selectGiftGuidePicks(guide, [...inWindow, ...added]);
+  } else {
+    picks = await getGiftGuideProducts(guide);
+  }
   lists.set(guide.slug, picks);
 }
 

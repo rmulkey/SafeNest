@@ -243,7 +243,19 @@ export async function getGiftGuideProducts(
     guide.minMonths,
     guide.maxMonths
   );
+  return selectGiftGuidePicks(guide, inWindow);
+}
 
+/**
+ * The pure selection behind getGiftGuideProducts: rank the in-window reviews,
+ * cap per brand, backfill. Exposed so audit-gift-guide-overlap can simulate a
+ * guide with unpublished candidates added, using this exact ranking rather than
+ * a copy of it.
+ */
+export function selectGiftGuidePicks(
+  guide: Pick<GiftGuide, "minMonths" | "maxMonths">,
+  inWindow: ToyReviewSummary[]
+): ToyReviewSummary[] {
   const ranked = inWindow
     .map((review) => ({ review, fit: ageWindowFit(guide, review.ageRange) }))
     .sort(
