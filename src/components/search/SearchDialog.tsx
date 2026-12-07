@@ -13,7 +13,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, Loader2, ArrowRight } from "lucide-react";
 import { urlForImage } from "@/lib/sanity/client";
-import type { SearchableReview } from "@/lib/search/filter";
+import type { SearchablePage, SearchableReview } from "@/lib/search/filter";
 import { formatAgeRange as formatAgeRangeMonths } from "@/lib/content/format-age";
 
 const DEBOUNCE_MS = 200;
@@ -64,6 +64,7 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchableReview[]>([]);
+  const [pages, setPages] = useState<SearchablePage[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [activeIndex, setActiveIndex] = useState(-1);
 
@@ -95,13 +96,17 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
           `/api/search?q=${encodeURIComponent(trimmedQuery)}`,
           { signal: controller.signal }
         );
-        const data = await res.json().catch(() => ({ results: [] }));
+        const data = await res
+          .json()
+          .catch(() => ({ results: [], pages: [] }));
         setResults(Array.isArray(data.results) ? data.results : []);
+        setPages(Array.isArray(data.pages) ? data.pages : []);
         setActiveIndex(-1);
         setStatus("loaded");
       } catch (err) {
         if ((err as Error)?.name === "AbortError") return;
         setResults([]);
+        setPages([]);
         setStatus("loaded");
       }
     }, DEBOUNCE_MS);
@@ -127,6 +132,7 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
       setQuery(next);
       if (next.trim() === "") {
         setResults([]);
+        setPages([]);
         setStatus("idle");
         setActiveIndex(-1);
       } else {
@@ -136,10 +142,20 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
     []
   );
 
-  const navigateToResult = useCallback(
-    (review: SearchableReview) => {
+  // Toys first, then guides and articles: one list for the arrow keys.
+  const optionCount = results.length + pages.length;
+  const hrefAt = useCallback(
+    (index: number) =>
+      index < results.length
+        ? `/reviews/${results[index].slug.current}`
+        : pages[index - results.length]?.href,
+    [results, pages]
+  );
+
+  const navigateTo = useCallback(
+    (href: string) => {
       onClose();
-      router.push(`/reviews/${review.slug.current}`);
+      router.push(href);
     },
     [onClose, router]
   );
@@ -172,22 +188,23 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
         return;
       }
 
-      if (results.length === 0) return;
+      if (optionCount === 0) return;
 
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        setActiveIndex((i) => (i + 1) % results.length);
+        setActiveIndex((i) => (i + 1) % optionCount);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setActiveIndex((i) => (i <= 0 ? results.length - 1 : i - 1));
+        setActiveIndex((i) => (i <= 0 ? optionCount - 1 : i - 1));
       } else if (e.key === "Enter") {
-        if (activeIndex >= 0 && activeIndex < results.length) {
+        const href = activeIndex >= 0 ? hrefAt(activeIndex) : undefined;
+        if (href) {
           e.preventDefault();
-          navigateToResult(results[activeIndex]);
+          navigateTo(href);
         }
       }
     },
-    [results, activeIndex, navigateToResult, onClose]
+    [optionCount, activeIndex, hrefAt, navigateTo, onClose]
   );
 
   const activeDescendant = useMemo(
@@ -196,8 +213,12 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
   );
 
   const showEmpty =
-    status === "loaded" && trimmedQuery !== "" && results.length === 0;
-  const showResults = results.length > 0;
+    status === "loaded" && trimmedQuery !== "" && optionCount === 0;
+  const showResults = optionCount > 0;
+  const announcement =
+    status === "loaded" && trimmedQuery !== ""
+      ? `${results.length} ${results.length === 1 ? "toy" : "toys"} and ${pages.length} ${pages.length === 1 ? "guide" : "guides"} found`
+      : "";
 
   return (
     <div
@@ -218,13 +239,16 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Search toy reviews"
+        aria-label="Search SafeNest"
         aria-labelledby={headingId}
         className="relative w-full max-w-xl overflow-hidden rounded-xl border border-border bg-background shadow-xl"
       >
         <h2 id={headingId} className="sr-only">
-          Search toy reviews
+          Search SafeNest
         </h2>
+        <p className="sr-only" aria-live="polite">
+          {announcement}
+        </p>
 
         {/* Input row */}
         <div className="flex items-center gap-3 border-b border-border px-4">
@@ -240,10 +264,10 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
             aria-controls={listboxId}
             aria-activedescendant={activeDescendant}
             aria-autocomplete="list"
-            aria-label="Search toy reviews"
+            aria-label="Search SafeNest"
             value={query}
             onChange={handleQueryChange}
-            placeholder="Search toys by name or category…"
+            placeholder="Search toys, gift guides and articles…"
             className="w-full bg-transparent py-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
             autoComplete="off"
             spellCheck={false}
@@ -303,19 +327,28 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
                 />
               </div>
               <p className="text-sm font-medium text-foreground">
-                No toys match “{trimmedQuery}”
+                No matches for “{trimmedQuery}”
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Try a different name or browse our full catalog.
+                Try a different word, or browse instead.
               </p>
-              <Link
-                href="/reviews"
-                onClick={onClose}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700"
-              >
-                Browse all reviews
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <Link
+                  href="/reviews"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700"
+                >
+                  Browse all reviews
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/gift-guides"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                >
+                  Browse gift guides
+                </Link>
+              </div>
             </div>
           )}
 
@@ -380,6 +413,40 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
                           {review.safetyScore}/100
                         </span>
                       )}
+                    </Link>
+                  </li>
+                );
+              })}
+              {pages.length > 0 && (
+                <li
+                  role="presentation"
+                  className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                >
+                  Guides and articles
+                </li>
+              )}
+              {pages.map((page, i) => {
+                const index = results.length + i;
+                const isActive = index === activeIndex;
+                return (
+                  <li key={page.href} role="presentation">
+                    <Link
+                      id={optionId(index)}
+                      role="option"
+                      aria-selected={isActive}
+                      href={page.href}
+                      onClick={onClose}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      className={`flex flex-col rounded-lg px-3 py-2.5 transition-colors ${
+                        isActive ? "bg-primary-50" : "hover:bg-muted"
+                      }`}
+                    >
+                      <span className="text-xs text-muted-foreground">
+                        {page.kind}
+                      </span>
+                      <span className="text-sm font-medium text-foreground">
+                        {page.title}
+                      </span>
                     </Link>
                   </li>
                 );

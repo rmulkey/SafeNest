@@ -114,6 +114,14 @@ export const searchableToyReviewsQuery = groq`
   }
 `;
 
+// Titles and slugs of the buying guides and published blog posts, for the
+// "Guides and articles" group of the global search.
+export const searchablePagesQuery = groq`{
+  "guides": *[_type == "buyingGuide"]{ title, "slug": slug.current },
+  "posts": *[_type == "blogPost" && (!defined(publishedAt) || publishedAt <= now())]
+    | order(publishedAt desc){ title, "slug": slug.current }
+}`;
+
 // ─── Buying Guides ──────────────────────────────────────────────────────────────
 
 export const allBuyingGuidesQuery = groq`

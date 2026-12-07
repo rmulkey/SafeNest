@@ -1,10 +1,14 @@
 import { describe, it, expect } from "vitest";
 import fc from "fast-check";
 import {
+  filterPages,
   filterReviews,
+  normalizeForSearch,
+  parseSearchQuery,
   SEARCH_RESULT_LIMIT,
   type SearchableReview,
 } from "./filter";
+import { staticSearchPages } from "./static-pages";
 
 function makeReview(
   overrides: Partial<SearchableReview> & { _id: string }
@@ -72,8 +76,9 @@ describe("filterReviews", () => {
     );
   });
 
-  // Property: every returned review actually contains the query (case-insensitive)
-  // in its name or category, and the result count never exceeds the limit.
+  // Property: every returned review contains every text word of the query in its
+  // normalized name + category, covers the query's age when it names one, and
+  // the result count never exceeds the limit.
   it("property: results are sound and bounded by the limit", () => {
     fc.assert(
       fc.property(
@@ -95,19 +100,68 @@ describe("filterReviews", () => {
             })
           );
           const results = filterReviews(reviews, q);
-          const needle = q.trim().toLowerCase();
+          const { textTokens, ageMonths } = parseSearchQuery(q);
 
           expect(results.length).toBeLessThanOrEqual(SEARCH_RESULT_LIMIT);
 
           for (const r of results) {
-            const haystack = `${r.productName ?? ""} ${r.category ?? ""}`.toLowerCase();
-            if (needle !== "") {
-              expect(haystack.includes(needle)).toBe(true);
+            const haystack = normalizeForSearch(
+              `${r.productName ?? ""} ${r.category ?? ""}`
+            );
+            for (const t of textTokens) {
+              expect(haystack.includes(t)).toBe(true);
+            }
+            if (ageMonths !== null) {
+              expect(r.ageRange!.minMonths).toBeLessThanOrEqual(ageMonths);
+              expect(r.ageRange!.maxMonths).toBeGreaterThanOrEqual(ageMonths);
             }
           }
         }
       ),
       { numRuns: 200 }
     );
+  });
+});
+
+describe("multi-word and age queries", () => {
+  const toys: SearchableReview[] = [
+    makeReview({ _id: "fp", productName: "Fisher-Price Giant Rock-a-Stack", category: "Educational Toys" }),
+    makeReview({ _id: "pt", productName: "PicassoTiles 100 Piece Magnetic Building Tiles Set", category: "Building Toys" }),
+    makeReview({ _id: "mt", productName: "Magna-Tiles Stardust 15-Piece Set", category: "Building Toys" }),
+    makeReview({ _id: "sg", productName: "Sophie la Girafe Teether", category: "Sensory Toys", ageRange: { minMonths: 0, maxMonths: 18 } }),
+    makeReview({ _id: "old", productName: "Big Kid Teether", category: "Sensory Toys", ageRange: { minMonths: 24, maxMonths: 36 } }),
+  ];
+
+  it("matches words separately, across punctuation", () => {
+    expect(filterReviews(toys, "fisher price").map((r) => r._id)).toEqual(["fp"]);
+  });
+
+  it("needs every word, not any", () => {
+    expect(filterReviews(toys, "magnetic tiles").map((r) => r._id)).toEqual(["pt"]);
+  });
+
+  it("reads an age and keeps only toys labelled for it", () => {
+    expect(filterReviews(toys, "teether 6 months").map((r) => r._id)).toEqual(["sg"]);
+  });
+});
+
+describe("filterPages", () => {
+  const hrefs = (q: string) => filterPages(staticSearchPages(), q).map((p) => p.href);
+
+  it("finds the age gift guide for a \"3 year old\" query", () => {
+    expect(hrefs("3 year old")).toContain("/gift-guides/gifts-for-3-year-olds");
+  });
+
+  it("finds a gift guide by its title words", () => {
+    expect(hrefs("stocking stuffers")).toContain("/gift-guides/stocking-stuffers-toddlers");
+  });
+
+  it("finds the gift-guide hub for holiday words", () => {
+    expect(hrefs("christmas")).toContain("/gift-guides");
+  });
+
+  it("puts a recall search for the rest of the query first", () => {
+    expect(hrefs("lego duplo recall")[0]).toBe("/recalls?q=lego%20duplo");
+    expect(hrefs("recall")[0]).toBe("/recalls");
   });
 });
