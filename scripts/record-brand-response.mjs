@@ -84,13 +84,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createClient } from "@sanity/client";
+import { NOT_THE_PRODUCT_RE } from "./lib/not-the-product.mjs";
 
 /** The only image kinds: the brand's own permission or its image library. */
 const IMAGE_KINDS = new Set(["manufacturer-permission", "press-library"]);
 /** source.name values the audit accepts; safenest-photo is the owners' own photo. */
 const SOURCE_NAMES = new Set([...IMAGE_KINDS, "safenest-photo"]);
-/** Wording that says the image is not the product itself. */
-const NOT_THE_PRODUCT_RE = /\b(stock|illustrat\w*|representative|ai[- ]generated|generated|similar|lookalike)\b/i;
 const MANUFACTURER_DOCUMENT = "manufacturer_document";
 const RELABELLED = new Set(["no_evidence_found", "retailer_reported", "secondary_source"]);
 
@@ -332,7 +331,7 @@ function plan(r, ctx) {
         entry.lines.push(
           `factorEvidence.certificationPresence: ${cur ?? "(unset, shown as the default Manufacturer-reported)"} -> manufacturer_reported`,
           "  evidence label for Certification claims changes to Manufacturer-reported; the stored score and every factor score are unchanged",
-          "  (the page's evidence cap and confidence for this factor follow the label: EVIDENCE_SCORE_CAP in src/lib/scoring/evidence-status.ts)"
+          "  (the score shown on the page does not change; the page's evidence-confidence rating follows this label and can rise, for example from low to medium)"
         );
       } else {
         entry.lines.push(`factorEvidence.certificationPresence: ${cur} is left as it is`);

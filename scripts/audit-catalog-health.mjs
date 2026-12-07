@@ -125,10 +125,25 @@ const imageUrl = (ref) => {
   return `https://cdn.sanity.io/images/${PROJECT_ID}/${DATASET}/${m[1]}-${m[2]}.${m[3]}`;
 };
 
+// A link a person verified by hand (a non-blank verifiedBy and a YYYY-MM-DD
+// verifiedAt: the isHandVerified rule in src/lib/affiliate/hand-verified.ts)
+// is never fetched. Amazon's IP License excludes robots; re-checking it is a
+// person's job (panel idea 5).
+const isHandVerified = (link) =>
+  typeof link?.verifiedBy === "string" &&
+  link.verifiedBy.trim() !== "" &&
+  typeof link?.verifiedAt === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/.test(link.verifiedAt);
+
 let linkBad = 0;
+let linkSkipped = 0;
 let imgBad = 0;
 for (const r of sampled) {
   for (const link of r.affiliateLinks ?? []) {
+    if (isHandVerified(link)) {
+      linkSkipped++;
+      continue;
+    }
     try {
       const res = await fetch(link.url, {
         method: "GET",
@@ -159,6 +174,7 @@ for (const r of sampled) {
     }
   }
 }
+console.log(`  info  ${linkSkipped} hand-verified link(s) skipped, never fetched`);
 if (linkBad === 0) console.log("  ok    no affiliate link returned a hard 404");
 if (imgBad === 0) console.log("  ok    every sampled image returned real image bytes");
 

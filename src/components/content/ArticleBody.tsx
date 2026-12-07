@@ -210,13 +210,13 @@ export function ArticleBody({
               sizes="(max-width: 768px) 100vw, 768px"
             />
           </div>
-          {block.alt && (
+          {(block.alt || block.creditLine) && (
             <figcaption className="mt-2 text-center text-sm text-muted-foreground">
               {block.alt}
+              {block.creditLine && (
+                <span className="mt-1 block text-xs">{block.creditLine}</span>
+              )}
             </figcaption>
-          )}
-          {block.creditLine && (
-            <p className="mt-1 text-center text-xs text-muted-foreground">{block.creditLine}</p>
           )}
         </figure>
       );

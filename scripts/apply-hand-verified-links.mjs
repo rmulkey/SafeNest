@@ -25,21 +25,24 @@
  * duplicate slug, the same ASIN on two reviews, a missing review, a review
  * without exactly one amazon link, a stored link that changed since the
  * worksheet was made, or a bad search URL. The reserved placeholder ASIN
- * B000000000 is listed in a dry run and refused by --write.
+ * B000000000 and a verified_by of SAMPLE are listed in a dry run and refused
+ * by --write, and --write refuses a whole file whose first comment line says
+ * SAMPLE.
  *
  * Modes (from the repo, env loaded: set -a; . ./.env.local; set +a):
  *   node --import tsx scripts/apply-hand-verified-links.mjs <worksheet.csv>
  *       dry run (default): every row's verdict and before/after url;
  *       exit 1 on any refusal or draft
  *   node --import tsx scripts/apply-hand-verified-links.mjs <worksheet.csv> --write
- *       abort on any refusal, placeholder or draft; back up the docs to
+ *       abort on any refusal, sample, placeholder or draft; back up the docs to
  *       <worksheet dir>/backups/hand-verified-links-<UTC>.json; re-plan against
  *       the fetched docs; commit ONE transaction with ifRevisionId; then verify
  *   node --import tsx scripts/apply-hand-verified-links.mjs <worksheet.csv> --verify
  *       exit 0 only if every done row is stored as recorded
  *   node --import tsx scripts/apply-hand-verified-links.mjs --revert <backup.json>
- *       restore each backed-up doc's affiliateLinks, failing closed if a link
- *       changed since the write
+ *       restore the written link's url, verifiedBy, verifiedAt and
+ *       noExactListing from the backup, failing closed if that link changed
+ *       since the write; other links on the review are not touched
  *
  * Precedent: .agents/tasks/site-review-fixes-2026-12-07/sanity/copy/fix-copy-integrity-2026-12.mjs
  * Needs SANITY_API_TOKEN.
@@ -97,6 +100,18 @@ function sameJson(a, b) {
         : v;
   return JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 }
+
+/** True when the file's first comment line ("# …") says SAMPLE: a demonstration file, never applied. */
+function isSampleFile(file) {
+  const first = readFileSync(file, "utf8")
+    .replace(/^\uFEFF/, "")
+    .split(/\r?\n/)
+    .find((l) => l.startsWith("#"));
+  return first !== undefined && /sample/i.test(first);
+}
+
+/** A verifier named SAMPLE is a demonstration row, never a real check. */
+const isSampleVerifier = (name) => name.toLowerCase() === "sample";
 
 function readWorksheet(file) {
   const { header, rows } = parseCsv(readFileSync(file, "utf8"));
@@ -194,9 +209,11 @@ function plan(rows, docs) {
       return { row, verdict: "refused", reason: `amazon_search_url must start with ${SEARCH_PREFIX} and carry no tag=` };
     }
     const next = plannedLink(link, row, c);
+    const placeholder = c.kind === "asin" && c.asin === PLACEHOLDER_ASIN;
     return {
       row,
-      verdict: c.kind === "asin" && c.asin === PLACEHOLDER_ASIN ? "placeholder" : "apply",
+      verdict: placeholder || isSampleVerifier(row.verified_by) ? "placeholder" : "apply",
+      reason: placeholder ? "SAMPLE PLACEHOLDER" : isSampleVerifier(row.verified_by) ? "SAMPLE VERIFIER" : undefined,
       doc,
       key: link._key,
       before: link,
@@ -228,7 +245,7 @@ function report(entries) {
       console.log(`${head}  REFUSED: ${e.reason}`);
       continue;
     }
-    const label = e.verdict === "placeholder" ? "SAMPLE PLACEHOLDER (dry run only)" : "to apply";
+    const label = e.verdict === "placeholder" ? `${e.reason} (dry run only)` : "to apply";
     const kind = e.link.noExactListing ? " (no exact listing)" : " (product page)";
     console.log(`${head}  ${label}${kind}`);
     console.log(`         before: ${e.before.url}`);
@@ -273,20 +290,25 @@ async function dryRun(file) {
   const s = summary(entries);
   const affected = [...new Set(entries.filter((e) => e.doc).map((e) => e.doc._id))];
   const drafts = await draftsFor(affected);
-  console.log(`\nsummary: ${s.apply} to apply, ${s.refused} refused, ${s.notDone} not done, ${s.placeholder} placeholder`);
+  console.log(`\nsummary: ${s.apply} to apply, ${s.refused} refused, ${s.notDone} not done, ${s.placeholder} sample or placeholder`);
+  if (isSampleFile(file)) console.log("this file is marked as a sample in its first comment line: --write is refused");
   console.log(drafts.length ? `drafts found: ${drafts.join(", ")} (publish or discard them before --write)` : "drafts found: none");
   console.log("Nothing was written.");
   return s.refused || drafts.length ? 1 : 0;
 }
 
 async function write(file) {
+  if (isSampleFile(file)) {
+    console.error(`ABORT: ${file} is marked as a sample in its first comment line. Nothing was written.`);
+    return 1;
+  }
   const rows = readWorksheet(file);
   const slugs = [...new Set(rows.map((r) => r.review_slug).filter(Boolean))];
   const first = plan(rows, await fetchReviews(slugs));
   const s = summary(first);
   if (s.refused || s.placeholder) {
     report(first.filter((e) => e.verdict === "refused" || e.verdict === "placeholder"));
-    console.error(`ABORT: ${s.refused} refused, ${s.placeholder} placeholder row(s). Nothing was written.`);
+    console.error(`ABORT: ${s.refused} refused, ${s.placeholder} sample or placeholder row(s). Nothing was written.`);
     return 1;
   }
   const todo = first.filter((e) => e.verdict === "apply");
@@ -333,6 +355,7 @@ async function verify(file) {
     if (c.status === "not done") return;
     if (c.status === "refused") return bad.push(`row ${row.n} ${row.review_slug}: refused (${c.reason}), so it was never applied`);
     if (c.kind === "asin" && c.asin === PLACEHOLDER_ASIN) return bad.push(`row ${row.n} ${row.review_slug}: placeholder ASIN, never applied`);
+    if (isSampleVerifier(row.verified_by)) return bad.push(`row ${row.n} ${row.review_slug}: verified_by SAMPLE, never applied`);
     applicable++;
     const found = amazonLink(bySlug.get(row.review_slug));
     if (found.error) return bad.push(`row ${row.n} ${row.review_slug}: ${found.error}`);
@@ -364,22 +387,38 @@ async function revert(file) {
   const current = new Map((await client.fetch(`*[_id in $ids]`, { ids })).map((d) => [d._id, d]));
   const backed = new Map((backup.docs ?? []).map((d) => [d._id, d]));
   const conflicts = [];
+  const before = new Map();
   for (const id of ids) {
     const { key, link } = backup.planned[id];
     const cur = current.get(id);
-    if (!cur) conflicts.push(`${id} no longer exists`);
-    else if (!backed.has(id)) conflicts.push(`${id} is not in the backup's docs`);
+    const old = (backed.get(id)?.affiliateLinks ?? []).find((l) => l._key === key);
+    if (typeof key !== "string" || !KEY_RE.test(key)) conflicts.push(`${id} has no usable link _key in the backup`);
+    else if (!cur) conflicts.push(`${id} no longer exists`);
+    else if (!old) conflicts.push(`${id} link ${key} is not in the backup's docs`);
     else if (!sameJson((cur.affiliateLinks ?? []).find((l) => l._key === key), link))
       conflicts.push(`${id} link ${key} changed since the write`);
+    else before.set(id, old);
   }
   if (conflicts.length) {
     conflicts.forEach((c) => console.error(`  CONFLICT ${c}`));
     console.error("ABORT: nothing reverted.");
     return 1;
   }
+  // Only the fields the write changed, on the one link it wrote. Any other
+  // link on the review, added or edited since, is left as it is.
   let tx = client.transaction();
   for (const id of ids) {
-    tx = tx.patch(client.patch(id).ifRevisionId(current.get(id)._rev).set({ affiliateLinks: backed.get(id).affiliateLinks }));
+    const old = before.get(id);
+    const base = `affiliateLinks[_key=="${backup.planned[id].key}"]`;
+    const set = { [`${base}.url`]: old.url };
+    const unset = [];
+    for (const f of ["verifiedBy", "verifiedAt", "noExactListing"]) {
+      if (old[f] === undefined) unset.push(`${base}.${f}`);
+      else set[`${base}.${f}`] = old[f];
+    }
+    let p = client.patch(id).ifRevisionId(current.get(id)._rev).set(set);
+    if (unset.length) p = p.unset(unset);
+    tx = tx.patch(p);
   }
   const res = await tx.commit();
   console.log(`reverted in transaction ${res.transactionId}: ${ids.length} reviews`);
