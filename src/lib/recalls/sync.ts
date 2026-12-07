@@ -332,20 +332,33 @@ const TRANSACTION_CHUNK = 50;
  * `visibility: "async"` is used because nothing downstream reads these documents
  * back within the same request, and waiting for query visibility is most of the
  * latency.
+ *
+ * Returns the transaction id of each committed chunk, in commit order, and calls
+ * `onCommit` after each one, so a caller can record exactly which transaction
+ * wrote which items (a document's `_rev` equals the id of the transaction that
+ * last wrote it, which is what a revert checks).
  */
 export async function commitChunked<T>(
   client: SanityClient,
   items: readonly T[],
-  add: (tx: Transaction, item: T) => void
-): Promise<void> {
+  add: (tx: Transaction, item: T) => void,
+  onCommit?: (
+    transactionId: string | undefined,
+    chunk: readonly T[]
+  ) => void | Promise<void>
+): Promise<Array<string | undefined>> {
+  const transactionIds: Array<string | undefined> = [];
   for (let i = 0; i < items.length; i += TRANSACTION_CHUNK) {
     const chunk = items.slice(i, i + TRANSACTION_CHUNK);
     const tx = client.transaction();
     for (const item of chunk) {
       add(tx, item);
     }
-    await tx.commit({ visibility: "async" });
+    const res = await tx.commit({ visibility: "async" });
+    transactionIds.push(res?.transactionId);
+    await onCommit?.(res?.transactionId, chunk);
   }
+  return transactionIds;
 }
 
 async function recordSyncStatus(

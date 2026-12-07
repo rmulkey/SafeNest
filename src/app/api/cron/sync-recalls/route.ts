@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { sanityWriteClient } from "@/lib/sanity/client";
 import { syncRecalls } from "@/lib/recalls/sync";
+import { searchFullHistory } from "@/lib/recalls/full-history";
 
 /**
  * GET /api/cron/sync-recalls
@@ -18,9 +19,17 @@ import { syncRecalls } from "@/lib/recalls/sync";
  *  - Partial fetches are recorded as FAILED, so freshness never overstates.
  *  - Only high-confidence matches are attached to a review; weaker signals become
  *    recallMatchCandidate documents for human adjudication.
+ *  - Full-history top-up: after a clean, non-dry sync, reviews whose recall
+ *    search does not yet start at the full-history start (new reviews) are
+ *    searched against every CPSC record since then. Every hit becomes a pending
+ *    recallMatchCandidate; it writes no recallAlert, no sync status and no
+ *    hasActiveRecall (src/lib/recalls/full-history.ts). It does nothing until at
+ *    least one review has a full-history window, so it never runs the first
+ *    full search itself. The response carries it as `fullHistoryTopUp`, and
+ *    either part failing returns 500.
  *
  * Query params (all optional):
- *   ?dryRun=1        preview without writing
+ *   ?dryRun=1        preview without writing (the top-up is skipped)
  *   ?lookbackDays=N  override history window
  *   ?all=1           include non-child-product recalls
  *
@@ -69,5 +78,31 @@ export async function GET(request: NextRequest) {
     console.log(`[cron/sync-recalls] ${JSON.stringify(outcome)}`);
   }
 
-  return Response.json(outcome, { status: outcome.ok ? 200 : 500 });
+  const topUp =
+    outcome.ok && !dryRun
+      ? await searchFullHistory(sanityWriteClient, {
+          scope: "uncovered",
+          dryRun: false,
+        })
+      : null;
+  // The per-candidate details are for the owner's side-by-side, not the log.
+  const fullHistoryTopUp = topUp ? { ...topUp, details: undefined } : null;
+  if (topUp && !topUp.ok) {
+    console.error(
+      `[cron/sync-recalls] FULL-HISTORY TOP-UP FAILED ${JSON.stringify({
+        error: topUp.error,
+        failedWindows: topUp.failedWindows,
+      })}`
+    );
+  } else if (topUp) {
+    console.log(
+      `[cron/sync-recalls] full-history top-up ${JSON.stringify(fullHistoryTopUp)}`
+    );
+  }
+
+  const ok = outcome.ok && (topUp?.ok ?? true);
+  return Response.json(
+    { ...outcome, fullHistoryTopUp },
+    { status: ok ? 200 : 500 }
+  );
 }
