@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BuyButton } from "./BuyButton";
+import { INSUFFICIENT_SCORE_LABEL } from "@/lib/content/review-verdict";
 
 interface StickyBuyBarProps {
   /**
@@ -71,7 +72,7 @@ export function StickyBuyBar({ productName, url, tag, safetyScore, confidence }:
           <p className="truncate text-sm font-medium text-foreground">{productName}</p>
           <p className="text-xs text-secondary-600 font-medium">
             {confidence === "insufficient"
-              ? "Evidence insufficient for a score"
+              ? INSUFFICIENT_SCORE_LABEL
               : `Editorial score ${safetyScore}/100`}
           </p>
         </div>

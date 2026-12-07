@@ -14,9 +14,11 @@ site review 2026-11-25). Placement is a rendering fact, so it needs a browser.
 WHAT IT CHECKS
 For every sitemap URL, plus the paginated /categories/<slug> pages, at a phone
 and a desktop viewport, inside <main>:
-  - the visible buy links (a[rel~="sponsored"]). Fixed elements such as the
-    sticky buy bar have no offsetParent and are left out, because they are not
-    part of the reading order.
+  - the visible buy links (a[rel~="sponsored"]). Links inside a fixed element,
+    such as the sticky buy bar, are left out because they are not part of the
+    reading order. (Only the fixed element itself has no offsetParent, so the
+    check walks the link's ancestors: while the cookie banner is up, the hidden
+    bar's link sits behind it at y~755-799 on a 390x844 phone.)
   - the first visible leaf element whose text contains the first sentence of
     AFFILIATE_DISCLOSURE_TEXT, read from AffiliateDisclosure.tsx so the wording
     cannot drift from the component.
@@ -81,7 +83,15 @@ PROBE = r"""(disc) => {
   const main = document.querySelector("main");
   if (!main) return { error: "no <main>" };
   const visible = (e) => e.offsetParent !== null;
-  const buys = [...main.querySelectorAll('a[rel~="sponsored"]')].filter(visible);
+  const inFixed = (e) => {
+    for (let a = e; a && a !== main; a = a.parentElement) {
+      if (getComputedStyle(a).position === "fixed") return true;
+    }
+    return false;
+  };
+  const buys = [...main.querySelectorAll('a[rel~="sponsored"]')].filter(
+    (e) => visible(e) && !inFixed(e)
+  );
   if (!buys.length) return { buys: 0 };
   const top = (e) => Math.round(e.getBoundingClientRect().top + scrollY);
   const leaf = [...main.querySelectorAll("*")].find(

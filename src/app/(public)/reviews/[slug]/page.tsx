@@ -8,7 +8,6 @@
  * Requirements: 1.1, 3.4, 11.2
  */
 
-import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -48,15 +47,13 @@ import { InternalLinks } from "@/components/seo/InternalLinks";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { generateReviewJsonLd } from "@/lib/seo/structured-data";
-import { BuyButton } from "@/components/affiliate/BuyButton";
-import {
-  sellerTip,
-  type StoredAffiliateLink,
-} from "@/lib/affiliate/hand-verified";
+import { type StoredAffiliateLink } from "@/lib/affiliate/hand-verified";
 import { StickyBuyBar } from "@/components/affiliate/StickyBuyBar";
-import { formatAgeRange } from "@/lib/content/format-age";
+import { formatAgeRange, manufacturerAgeLabel } from "@/lib/content/format-age";
 import { buildReviewDescription } from "@/lib/seo/review-description";
-import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
+import { ReviewBuyBox } from "@/components/reviews/ReviewBuyBox";
+import { PastRecallNotice } from "@/components/recalls/PastRecallNotice";
+import { editorialScoreSummary } from "@/lib/content/review-verdict";
 import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
 import { FeaturedIn } from "@/components/seo/FeaturedIn";
 
@@ -365,6 +362,8 @@ export default async function ToyReviewPage({ params }: PageProps) {
           )}
         </div>
       </header>
+      {/* Owner-confirmed CPSC recalls, above every buy button. */}
+      <PastRecallNotice recalls={review.pastRecalls ?? []} />
 
       {/*
         Product image — shows the whole toy.
@@ -387,47 +386,58 @@ export default async function ToyReviewPage({ params }: PageProps) {
         bars down the sides and read as a framing bug. White makes the padding
         disappear into the photo.
       */}
-      {review.mainImage && (
-        <div className="mb-8 relative w-full aspect-[4/3] max-h-[420px] rounded-xl overflow-hidden bg-white border border-border">
-          <Image
-            src={urlForImage(review.mainImage).width(900).url()}
-            alt={review.mainImage.alt || review.productName}
-            fill
-            className="object-contain"
-            sizes="(max-width: 768px) 100vw, 900px"
-            priority
-          />
-        </div>
-      )}
-      {review.mainImage && review.imageCredit && (
-        <p className="-mt-6 mb-8 text-xs text-muted-foreground">{review.imageCredit}</p>
-      )}
-
-      {/* Buy on Amazon CTA */}
-      {review.affiliateLinks && review.affiliateLinks.length > 0 && (
-        <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl border border-border bg-accent-50/50">
-          <div className="flex-1">
-            <p className="text-sm font-medium text-foreground">
-              {review.productName}
-            </p>
-            <AffiliateDisclosure className="mt-0.5" />
+      <div
+        className={
+          review.mainImage
+            ? "mb-8 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6"
+            : "mb-8"
+        }
+      >
+        {/*
+          At lg the image and the buy box sit side by side, so the buy box's
+          recall, score and age lines stay on the first screen at 1280x800.
+          The buy box is one vertical stack with the disclosure directly
+          before the buttons.
+        */}
+        {review.mainImage && (
+          <div className="mb-6 lg:mb-0">
+            <div className="relative w-full aspect-[4/3] max-h-[420px] rounded-xl overflow-hidden bg-white border border-border">
+              <Image
+                src={urlForImage(review.mainImage).width(900).url()}
+                alt={review.mainImage.alt || review.productName}
+                fill
+                className="object-contain"
+                sizes="(min-width: 1024px) 432px, 100vw"
+                priority
+              />
+            </div>
+            {review.imageCredit && (
+              <p className="mt-2 text-xs text-muted-foreground">{review.imageCredit}</p>
+            )}
           </div>
-          {review.affiliateLinks.map((link, i) => {
-            const tip = sellerTip(link, review.brand);
-            return (
-              <Fragment key={i}>
-                <BuyButton
-                  url={link.url}
-                  tag={link.tag}
-                  size="lg"
-                  productId={review.slug?.current ?? review.productName}
-                />
-                {tip && <p className="text-xs text-muted-foreground sm:max-w-48">{tip}</p>}
-              </Fragment>
-            );
-          })}
-        </div>
-      )}
+        )}
+        {review.affiliateLinks && review.affiliateLinks.length > 0 && (
+          <ReviewBuyBox
+            productName={review.productName}
+            productId={review.slug?.current ?? review.productName}
+            links={review.affiliateLinks}
+            brand={review.brand}
+            recallLine={recallLine}
+            scoreLine={editorialScoreSummary(
+              review.safetyScore,
+              assessment.confidence
+            )}
+            ageLine={
+              review.ageRange
+                ? manufacturerAgeLabel(
+                    review.ageRange.minMonths,
+                    review.ageRange.maxMonths
+                  )
+                : undefined
+            }
+          />
+        )}
+      </div>
       <GiftGuideLink ageRange={review.ageRange} className="-mt-4 mb-8" />
       <FeaturedIn reviewId={review._id} className="-mt-6 mb-8" />
 

@@ -107,3 +107,10 @@ export function manufacturerAgeGuidance(
 ): string {
   return `Manufacturer guidance: ${formatAgeRange(minMonths, maxMonths)}`;
 }
+/** The buy box's age line, attributed to the manufacturer's label. */
+export function manufacturerAgeLabel(
+  minMonths: number,
+  maxMonths: number
+): string {
+  return `Manufacturer age label: ${formatAgeRange(minMonths, maxMonths)}`;
+}

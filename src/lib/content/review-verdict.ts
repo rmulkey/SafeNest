@@ -14,7 +14,28 @@
  * precision the data cannot support.
  */
 
-import type { EvidenceConfidence } from "@/lib/scoring/evidence-status";
+import {
+  EVIDENCE_CONFIDENCE_LABELS,
+  type EvidenceConfidence,
+} from "@/lib/scoring/evidence-status";
+
+/** Shown in place of a score when the evidence does not support one. */
+export const INSUFFICIENT_SCORE_LABEL = "Evidence insufficient for a score";
+
+/**
+ * The short score line for the buy box, e.g.
+ * "Editorial safety score 95/100 · Medium evidence confidence".
+ * Insufficient evidence suppresses the number, as in `editorialVerdict`.
+ */
+export function editorialScoreSummary(
+  score: number | null | undefined,
+  confidence: EvidenceConfidence
+): string {
+  if (confidence === "insufficient" || typeof score !== "number" || !Number.isFinite(score)) {
+    return INSUFFICIENT_SCORE_LABEL;
+  }
+  return `Editorial safety score ${Math.round(score)}/100 \u00b7 ${EVIDENCE_CONFIDENCE_LABELS[confidence]}`;
+}
 
 /**
  * The single score/evidence disclaimer for a review page.
