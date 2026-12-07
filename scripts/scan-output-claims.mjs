@@ -7,10 +7,20 @@
  * HTML of representative pages and exits non-zero if any forbidden phrase
  * survives, so it can gate a deploy.
  *
+ * Text drawn into Open Graph / Twitter images is checked from SOURCE instead,
+ * because this scanner cannot read PNGs. "Independently safety-scored" sat in
+ * the tagline of 12 generated share images while every page scanned CLEAN. The
+ * source pass reads every opengraph-image.tsx / twitter-image.tsx under src/app
+ * against the same rules.
+ *
  * Usage:
  *   node scripts/scan-output-claims.mjs                      # live site
  *   node scripts/scan-output-claims.mjs http://localhost:3000 # local prod build
  */
+import fs from "node:fs";
+import nodePath from "node:path";
+import { fileURLToPath } from "node:url";
+
 const BASE = process.argv[2] || "https://safenesttoys.com";
 
 /**
@@ -157,21 +167,8 @@ async function fetchText(url) {
   return null;
 }
 
-let violations = 0;
-let scanned = 0;
-
-for (const path of PATHS) {
-  const html = await fetchText(`${BASE}${path}`);
-  if (html === null) {
-    console.log(`  ${path.padEnd(52)} FETCH FAILED`);
-    violations++;
-    continue;
-  }
-  scanned++;
-  // Collapse RSC escaping and whitespace so multi-line JSX prose reads contiguously.
-  const flat = html.replace(/\\n|\\"/g, " ").replace(/\s+/g, " ");
-  const lower = flat.toLowerCase();
-
+/** Forbidden phrases in already lowercased, whitespace-flattened text. */
+function findForbidden(lower) {
   const hits = [];
   for (const phrase of FORBIDDEN) {
     let from = 0;
@@ -187,10 +184,47 @@ for (const path of PATHS) {
       from = idx + phrase.length;
     }
   }
-  const unique = [...new Set(hits)];
+  return [...new Set(hits)];
+}
+
+let violations = 0;
+let scanned = 0;
+
+for (const path of PATHS) {
+  const html = await fetchText(`${BASE}${path}`);
+  if (html === null) {
+    console.log(`  ${path.padEnd(52)} FETCH FAILED`);
+    violations++;
+    continue;
+  }
+  scanned++;
+  // Collapse RSC escaping and whitespace so multi-line JSX prose reads contiguously.
+  const flat = html.replace(/\\n|\\"/g, " ").replace(/\s+/g, " ");
+  const unique = findForbidden(flat.toLowerCase());
   violations += unique.length;
   console.log(
     `  ${path.padEnd(52)} ${unique.length === 0 ? "CLEAN" : "VIOLATIONS: " + unique.join(", ")}`
+  );
+}
+
+// Image text: generated share images are PNGs, so read their source.
+const APP_DIR = fileURLToPath(new URL("../src/app/", import.meta.url));
+const ROOT_DIR = fileURLToPath(new URL("../", import.meta.url));
+function imageSources(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = nodePath.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...imageSources(full));
+    else if (entry.name === "opengraph-image.tsx" || entry.name === "twitter-image.tsx") out.push(full);
+  }
+  return out;
+}
+for (const file of imageSources(APP_DIR).sort()) {
+  const lower = fs.readFileSync(file, "utf8").replace(/\s+/g, " ").toLowerCase();
+  const unique = findForbidden(lower);
+  violations += unique.length;
+  console.log(
+    `  [og-source] ${nodePath.relative(ROOT_DIR, file)}  ${unique.length === 0 ? "CLEAN" : "VIOLATIONS: " + unique.join(", ")}`
   );
 }
 

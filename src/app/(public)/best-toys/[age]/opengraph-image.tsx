@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { formatAgeParamLabel } from "@/lib/seo/programmatic-pages";
+import { OG_TAGLINE } from "@/lib/seo/site-config";
 
 /**
  * Per-age-group Open Graph / Pinterest image (1200×630). Each "best toys for
@@ -86,7 +87,7 @@ export default async function BestToysAgeOgImage({
 
         {/* Footer trust line */}
         <div style={{ display: "flex", fontSize: "26px", color: "#2D6B5A", fontWeight: 600 }}>
-          Independently safety-scored · Recall-checked · Built by parents
+          {OG_TAGLINE}
         </div>
       </div>
     ),

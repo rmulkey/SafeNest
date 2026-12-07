@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getGiftGuideBySlug } from "@/lib/seo/gift-guides";
+import { OG_TAGLINE } from "@/lib/seo/site-config";
 
 /**
  * Per-guide Open Graph / Pinterest image (1200×630). Generated dynamically so
@@ -18,7 +19,7 @@ export default async function GiftGuideOgImage({
 }) {
   const { slug } = await params;
   const guide = getGiftGuideBySlug(slug);
-  const title = guide?.title ?? "Safe Toy Gift Guide";
+  const title = guide?.title ?? "Toy Gift Guide";
   const emoji = guide?.emoji ?? "🎁";
 
   return new ImageResponse(
@@ -82,7 +83,7 @@ export default async function GiftGuideOgImage({
 
         {/* Footer trust line */}
         <div style={{ display: "flex", fontSize: "26px", color: "#2D6B5A", fontWeight: 600 }}>
-          Independently safety-scored · Recall-checked · Built by parents
+          {OG_TAGLINE}
         </div>
       </div>
     ),

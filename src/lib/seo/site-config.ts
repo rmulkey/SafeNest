@@ -7,3 +7,11 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://safenesttoys.com";
 
 export const SITE_NAME = "SafeNest Toys";
+
+/**
+ * Trust line printed on the generated share images. One source, because image
+ * text is invisible to the rendered-output scanner and two hand-typed copies
+ * both carried "Independently safety-scored". SafeNest scores toys itself and
+ * is not a third party to its own scores.
+ */
+export const OG_TAGLINE = "Parent-researched · Recall-checked · Built by parents";
