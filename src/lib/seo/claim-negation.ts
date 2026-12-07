@@ -80,6 +80,33 @@ export const PROHIBITED_CLAIMS: ReadonlyArray<readonly [RegExp, string]> = [
   [/cpsc[\s-]*approved/i, "the CPSC approves nothing"],
   [/\bsafenest\s+approved\b/i, "SafeNest approves nothing"],
   [/aggregate\s*rating/i, "an editorial score is not a customer rating"],
+  // Copy-integrity review, 2026-12-07 (G-03, G-05 to G-08, G-14). Each of these
+  // shipped on a live page while every guard passed.
+  // The lookarounds keep the top-child-safe-* post slugs in hrefs from matching;
+  // those URLs rank and must not change.
+  [/(?<![-\w])(child|toddler)[\s-]safe(?![-\w])/i, "SafeNest never calls a toy safe (G-07, G-08)"],
+  [/\bgenuinely\s+safe\b/i, "SafeNest never calls a toy safe (G-05)"],
+  [/\btested\s+for\s+safety\b/i, "nothing is safety tested (G-03)"],
+  [/\bsafe\s+to\s+mouth\b/i, "a safety verdict SafeNest cannot make (G-08)"],
+  // Not "babies": review meta keywords carry the search phrase "is it safe for babies".
+  [/\bsafe\s+for\s+(infants?|toddlers|mouthing)\b/i, "a safety verdict SafeNest cannot make (G-08)"],
+  [/\bfind\s+a\s+safe\s+toy\b/i, "SafeNest never calls a toy safe (G-05)"],
+  [/\bsafe\s+toy\s+gift\s+guides?\b/i, "SafeNest never calls a toy safe (G-05)"],
+  [/\btop[\s-]rated\s+safe\b/i, "SafeNest never calls a toy safe (G-05)"],
+  [/\bour\s+safest\s+(seasonal\s+)?picks\b/i, "SafeNest never ranks toys by safety as a fact (G-14)"],
+  [/\bsafe\s+gift\s+ideas\b/i, "SafeNest never calls a toy safe (G-07)"],
+  [/\bsafe,\s+developmental\b/i, "SafeNest never calls a toy safe (G-07)"],
+  [/\bthoughtful,\s+safe\b/i, "SafeNest never calls a toy safe (G-07)"],
+  [/\bsafe\s+&\s+playful\b/i, "SafeNest never calls a toy safe (G-07)"],
+  [/\bchoos(e|ing)\s+safe\b/i, "SafeNest never calls a toy safe (G-02, G-07)"],
+  [/\bagainst\s+recognized\s+standards\b/i, "SafeNest confirms compliance with no standard (G-06)"],
+  [/\bage-appropriate\s+safety\s+standards\b/i, "SafeNest uses the manufacturer's age label (G-06)"],
+  [/\byears\s+of\s+evaluating\b/i, "claims professional expertise the founders do not have (G-02)"],
+  [/\bmonitor(s|ing)?\s+(CPSC\s+)?recall\s+data\s+daily\b/i, "the daily job syncs data; nothing is monitored (G-06)"],
+  [/\bweighted\s+heavily\b/i, "the choking-risk weight is a flat 30% (G-06)"],
+  [/\bmultiple\s+authoritative\s+sources\b/i, "no study or data sheet is cited (G-06)"],
+  [/\bthe\s+way\s+a\s+tester\s+would\b/i, "nothing is physically tested (G-02)"],
+  [/\b(in|to)\s+your\s+inbox\b/i, "no email is sent yet (G-14)"],
 ];
 
 /**
