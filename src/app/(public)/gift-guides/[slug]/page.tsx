@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
-import { urlForImage } from "@/lib/sanity/client";
+import { sanityClient, urlForImage } from "@/lib/sanity/client";
+import { christmasListTitlesQuery } from "@/lib/sanity/queries";
 import {
   GIFT_GUIDES,
   GIFT_GUIDE_SELECTION_NOTE,
@@ -18,6 +19,16 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { RecallFlag } from "@/components/recalls/RecallFlag";
 import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { PicksAtAGlance } from "@/components/content/PicksAtAGlance";
+import { ListChips } from "@/components/content/ListChips";
+import { pickAnchorId } from "@/components/content/ReviewPickCard";
+import { ChristmasListsLine } from "@/components/gifts/ChristmasListLinks";
+import {
+  CHRISTMAS_LISTS,
+  CHRISTMAS_LIST_SLUGS,
+  christmasListsForGiftGuide,
+  type StoredList,
+} from "@/lib/seo/christmas-lists";
 
 const AMAZON_TAG = "safeneststore-20";
 
@@ -65,6 +76,17 @@ export default async function GiftGuideDetailPage({
 
   const products = await getGiftGuideProducts(guide);
   const awards = computeAwards(products);
+  // The age guides (2, 3 and 4 to 6) link that age's Christmas lists, in season
+  // only. Checked per request, so the links leave the HTML when it closes.
+  const christmasLists = CHRISTMAS_LISTS.some((l) => l.giftGuideSlug === guide.slug)
+    ? christmasListsForGiftGuide(
+        guide.slug,
+        await sanityClient.fetch<StoredList[]>(christmasListTitlesQuery, {
+          slugs: CHRISTMAS_LIST_SLUGS,
+        }),
+        new Date()
+      )
+    : [];
 
   // ItemList structured data — helps this gift guide qualify for rich results.
   const itemListJsonLd = {
@@ -104,14 +126,36 @@ export default async function GiftGuideDetailPage({
           {guide.title}
         </h1>
         <p className="mt-3 text-muted-foreground max-w-2xl">{guide.intro}</p>
+        <ChristmasListsLine lists={christmasLists} className="mt-3 max-w-2xl" />
 
         <div className="mt-4 flex max-w-2xl items-start gap-2 text-sm text-primary-700">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>{GIFT_GUIDE_SELECTION_NOTE}</span>
         </div>
-        <AffiliateDisclosure className="mt-2" />
       </header>
 
+      {products.length > 0 && (
+        <PicksAtAGlance
+          items={products.map((product) => ({
+            anchorId: pickAnchorId(product.slug.current),
+            productName: product.productName,
+            ageRange: product.ageRange,
+            safetyScore: product.safetyScore,
+            hasActiveRecall: product.hasActiveRecall,
+          }))}
+          footer={
+            <ListChips
+              ariaLabel="Gift guides by age"
+              lead="Other gift guides:"
+              currentHref={`/gift-guides/${guide.slug}`}
+              items={GIFT_GUIDES.map((g) => ({ href: `/gift-guides/${g.slug}`, label: g.title }))}
+            />
+          }
+        />
+      )}
+
+      {/* Directly before the first buy button; the glance box above holds none. */}
+      {products.length > 0 && <AffiliateDisclosure className="mb-4" />}
       {products.length === 0 ? (
         <EmptyState
           title="No picks in this guide yet"
@@ -126,7 +170,8 @@ export default async function GiftGuideDetailPage({
             return (
               <li
                 key={product._id}
-                className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md sm:flex-row"
+                id={pickAnchorId(product.slug.current)}
+                className="flex scroll-mt-24 flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md sm:flex-row"
               >
                 {/* Rank + image */}
                 <div className="flex shrink-0 items-start gap-4">

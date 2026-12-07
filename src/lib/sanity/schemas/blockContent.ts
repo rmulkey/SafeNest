@@ -93,5 +93,15 @@ export const blockContent = defineType({
       ],
       preview: { select: { title: "review.productName" } },
     }),
+    // Marks where the "at a glance" summary of the post's review picks renders.
+    // The summary is built from the picks themselves, so this block holds no
+    // content; the note is for editors only.
+    defineArrayMember({
+      name: "picksAtAGlance",
+      title: "Picks at a glance",
+      type: "object",
+      fields: [{ name: "note", type: "string", title: "Editor note (not shown)" }],
+      preview: { prepare: () => ({ title: "Picks at a glance" }) },
+    }),
   ],
 });

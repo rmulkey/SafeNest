@@ -1,7 +1,14 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { urlForImage } from "@/lib/sanity/client";
-import { ReviewPickCard, isResolvedReviewPick } from "@/components/content/ReviewPickCard";
+import {
+  ReviewPickCard,
+  isResolvedReviewPick,
+  pickAnchorId,
+  type ReviewPickData,
+} from "@/components/content/ReviewPickCard";
+import { PicksAtAGlance } from "@/components/content/PicksAtAGlance";
 
 export interface PortableMarkDef {
   _type: string;
@@ -56,7 +63,15 @@ function renderSpans(
     if (linkDef?.href) {
       const href = linkDef.href;
       const isInternal = href.startsWith("/");
-      node = isInternal ? (
+      // A same-page jump ("#how-we-chose-these-seven") stays in this tab.
+      node = href.startsWith("#") ? (
+        <a
+          href={href}
+          className="font-medium text-primary-600 underline underline-offset-2 hover:text-primary-700"
+        >
+          {node}
+        </a>
+      ) : isInternal ? (
         <Link
           href={href}
           className="font-medium text-primary-600 underline underline-offset-2 hover:text-primary-700"
@@ -79,9 +94,42 @@ function renderSpans(
   });
 }
 
+/** Plain text of a block's spans. */
+function blockText(block: PortableBlock): string {
+  return (block.children ?? []).map((c) => c.text ?? "").join("");
+}
+
+/** A heading's id: "How we chose these seven" -> "how-we-chose-these-seven". */
+export function headingSlug(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** True when any span of the block carries a link annotation. */
+function hasLinkMark(block: PortableBlock): boolean {
+  return (block.children ?? []).some((span) =>
+    span.marks?.some((m) => block.markDefs?.some((d) => d._key === m && d._type === "link"))
+  );
+}
+
 /**
  * Renders Portable Text blocks into styled HTML with proper visual hierarchy.
  * Groups consecutive list items into <ul>/<ol> elements.
+ *
+ * Pick posts (reviewPick blocks):
+ *  - An h3 directly followed by a resolved pick becomes that card's heading
+ *    instead of a separate heading above it, so each card has one real heading
+ *    holding the stored "1. Name" text.
+ *  - A `picksAtAGlance` marker block renders the summary of every resolved
+ *    pick, in body order, with `glanceFooter` under it. Editors place the
+ *    marker; a body without one has no summary.
+ *  - `beforeFirstPick` renders once, directly before the first pick card. The
+ *    blog page puts the affiliate disclosure there, so nothing sits between it
+ *    and the first buy button.
+ *  - Every h2 gets an id from its text, so the body can link to its own
+ *    sections.
  *
  * Extracted from the blog post page, which had the only complete implementation.
  * The buying-guide page carried a stub that mapped blocks to bare <h2>/<h3>/<p>
@@ -94,13 +142,25 @@ function renderSpans(
 export function ArticleBody({
   body,
   className = "",
+  glanceFooter,
+  beforeFirstPick,
 }: {
   body: PortableBlock[];
   className?: string;
+  /** Rendered under the picks-at-a-glance box. */
+  glanceFooter?: ReactNode;
+  /** Rendered once, directly before the first pick card. */
+  beforeFirstPick?: ReactNode;
 }) {
   const elements: React.ReactNode[] = [];
   let listBuffer: PortableBlock[] = [];
   let listType: "bullet" | "number" | null = null;
+  const resolvedPick = (b: PortableBlock | undefined): ReviewPickData | null =>
+    b?._type === "reviewPick" && isResolvedReviewPick(b.review) ? b.review : null;
+  const picks = body.map((b) => resolvedPick(b)).filter((r): r is ReviewPickData => r !== null);
+  const headingIds = new Map<string, number>();
+  let pickHeading: ReactNode = undefined;
+  let firstPickRendered = false;
 
   const flushList = () => {
     if (listBuffer.length === 0) return;
@@ -132,7 +192,8 @@ export function ArticleBody({
     listType = null;
   };
 
-  for (const block of body) {
+  for (let i = 0; i < body.length; i++) {
+    const block = body[i];
     // Inline image blocks (Portable Text image type).
     if (block._type === "image" && block.asset?._ref) {
       flushList();
@@ -161,12 +222,54 @@ export function ArticleBody({
     // dereference picks) or a dangling one renders nothing.
     if (block._type === "reviewPick") {
       flushList();
-      if (isResolvedReviewPick(block.review)) {
-        elements.push(<ReviewPickCard key={block._key} review={block.review} />);
+      const review = resolvedPick(block);
+      if (review) {
+        if (!firstPickRendered && beforeFirstPick) {
+          elements.push(<div key={`before-${block._key}`}>{beforeFirstPick}</div>);
+        }
+        firstPickRendered = true;
+        elements.push(
+          <ReviewPickCard key={block._key} review={review} heading={pickHeading} />
+        );
+      }
+      pickHeading = undefined;
+      continue;
+    }
+    pickHeading = undefined;
+
+    if (block._type === "picksAtAGlance") {
+      flushList();
+      if (picks.length > 0) {
+        elements.push(
+          <PicksAtAGlance
+            key={block._key}
+            footer={glanceFooter}
+            items={picks.map((r) => ({
+              anchorId: pickAnchorId(r.slug.current),
+              productName: r.productName,
+              ageRange: r.ageRange,
+              safetyScore: r.safetyScore,
+              hasActiveRecall: r.hasActiveRecall,
+            }))}
+          />
+        );
       }
       continue;
     }
     if (block._type !== "block") continue;
+
+    // The card renders this heading itself (see the doc comment). A heading
+    // holding a link stays separate, because the card heading is a link.
+    if (
+      block.style === "h3" &&
+      !block.listItem &&
+      resolvedPick(body[i + 1]) &&
+      !hasLinkMark(block)
+    ) {
+      flushList();
+      pickHeading = renderSpans(block.children, block.markDefs);
+      continue;
+    }
 
     if (block.listItem) {
       if (listType && listType !== block.listItem) flushList();
@@ -179,16 +282,21 @@ export function ArticleBody({
     const content = renderSpans(block.children, block.markDefs);
 
     switch (block.style) {
-      case "h2":
+      case "h2": {
+        const base = headingSlug(blockText(block));
+        const seen = headingIds.get(base) ?? 0;
+        headingIds.set(base, seen + 1);
         elements.push(
           <h2
             key={block._key}
+            id={base ? (seen ? `${base}-${seen + 1}` : base) : undefined}
             className="mt-12 mb-4 text-2xl font-semibold tracking-tight text-foreground scroll-mt-24"
           >
             {content}
           </h2>
         );
         break;
+      }
       case "h3":
         elements.push(
           <h3

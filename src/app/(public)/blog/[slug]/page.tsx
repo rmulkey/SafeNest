@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { sanityClient } from "@/lib/sanity/client";
-import { blogPostBySlugQuery } from "@/lib/sanity/queries";
+import { blogPostBySlugQuery, christmasListTitlesQuery } from "@/lib/sanity/queries";
 import { SITE_URL } from "@/lib/seo/site-config";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
 import { NEWSLETTER_PITCH } from "@/lib/content/newsletter-copy";
@@ -20,6 +20,13 @@ import {
   isResolvedReviewPick,
   type ReviewPickData,
 } from "@/components/content/ReviewPickCard";
+import { ListChips } from "@/components/content/ListChips";
+import {
+  CHRISTMAS_LISTS,
+  CHRISTMAS_LIST_SLUGS,
+  shortListLabel,
+  type StoredList,
+} from "@/lib/seo/christmas-lists";
 
 /** Fallback tag for legacy links stored without one. */
 const AMAZON_TAG = "safeneststore-20";
@@ -116,6 +123,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  // A Christmas list's "at a glance" box ends with chips to the other lists.
+  // Not season-gated: these are the lists themselves, which link each other
+  // year-round anyway.
+  const listTitles = CHRISTMAS_LIST_SLUGS.includes(slug)
+    ? await sanityClient.fetch<StoredList[]>(christmasListTitlesQuery, {
+        slugs: CHRISTMAS_LIST_SLUGS,
+      })
+    : [];
+  const listChips = CHRISTMAS_LISTS.flatMap((list) => {
+    const stored = listTitles.find((t) => t.slug === list.slug);
+    return stored?.title
+      ? [{ href: `/blog/${list.slug}`, label: shortListLabel(stored.title) }]
+      : [];
+  });
+
   const postUrl = `${SITE_URL}/blog/${slug}`;
 
   // Reviews already carded inline (reviewPick blocks) are left out of the shelf
@@ -192,10 +214,26 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </header>
 
-        {/* The disclosure precedes the first inline buy link. */}
-        {inlinePickIds.size > 0 && <AffiliateDisclosure className="mb-8" />}
-        {/* Rich text body rendering */}
-        <ArticleBody body={post.body} className="text-foreground/80" />
+        {/* Rich text body rendering. The disclosure renders directly before
+            the first inline pick card, so nothing sits between it and the
+            first buy link. */}
+        <ArticleBody
+          body={post.body}
+          className="text-foreground/80"
+          beforeFirstPick={
+            inlinePickIds.size > 0 ? <AffiliateDisclosure className="my-6" /> : undefined
+          }
+          glanceFooter={
+            listChips.length > 0 ? (
+              <ListChips
+                ariaLabel="Christmas lists by age"
+                lead="Other lists:"
+                currentHref={`/blog/${slug}`}
+                items={listChips}
+              />
+            ) : undefined
+          }
+        />
       </article>
 
       {/* Products covered in this post.

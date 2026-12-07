@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { BuyButton } from "@/components/affiliate/BuyButton";
 import { ProductThumb } from "@/components/reviews/ProductThumb";
 import { RecallFlag } from "@/components/recalls/RecallFlag";
@@ -40,6 +41,11 @@ export function isResolvedReviewPick(value: unknown): value is ReviewPickData {
   );
 }
 
+/** The id of a pick card, so a summary row can jump to it. */
+export function pickAnchorId(slug: string): string {
+  return `pick-${slug}`;
+}
+
 /**
  * A product pick inside an article body, with its buy button beside it.
  *
@@ -48,26 +54,49 @@ export function isResolvedReviewPick(value: unknown): value is ReviewPickData {
  * is a component rather than a link in the body so the CTA inherits BuyButton's
  * rel="nofollow sponsored noopener". All wording comes from the shared copy
  * helpers; nothing here is hand-written claim text.
+ *
+ * The card's heading is a real <h3> (the article's own "1. Name" heading when
+ * ArticleBody passes one). The card used to be one link with
+ * aria-label={productName}, which replaced the accessible name of everything
+ * inside it, so screen readers never announced the recall line. Now only the
+ * heading and the thumbnail link, the thumbnail is hidden from assistive tech
+ * as a duplicate, and the age, score and recall lines are plain text.
  */
-export function ReviewPickCard({ review }: { review: ReviewPickData }) {
+export function ReviewPickCard({
+  review,
+  heading,
+}: {
+  review: ReviewPickData;
+  /** Heading content. Defaults to the product name. */
+  heading?: ReactNode;
+}) {
   const slug = review.slug.current;
   const link = review.affiliateLinks?.[0];
+  const anchorId = pickAnchorId(slug);
+  const headingId = `${anchorId}-heading`;
   return (
-    <div className="my-6 flex flex-col rounded-xl border border-border bg-card shadow-sm">
-      <Link
-        href={`/reviews/${slug}`}
-        className="group flex items-start gap-4 p-4"
-        aria-label={review.productName}
-      >
-        <ProductThumb
-          mainImage={review.mainImage}
-          productName={review.productName}
-          size={96}
-        />
+    <section
+      id={anchorId}
+      aria-labelledby={headingId}
+      className="my-6 flex scroll-mt-24 flex-col rounded-xl border border-border bg-card shadow-sm"
+    >
+      <div className="flex items-start gap-4 p-4">
+        <Link href={`/reviews/${slug}`} tabIndex={-1} aria-hidden="true" className="shrink-0">
+          <ProductThumb
+            mainImage={review.mainImage}
+            productName={review.productName}
+            size={96}
+          />
+        </Link>
         <div className="min-w-0">
-          <p className="font-medium text-foreground transition-colors group-hover:text-primary-600">
-            {review.productName}
-          </p>
+          <h3 id={headingId} className="text-lg font-semibold leading-snug text-foreground">
+            <Link
+              href={`/reviews/${slug}`}
+              className="transition-colors hover:text-primary-600"
+            >
+              {heading ?? review.productName}
+            </Link>
+          </h3>
           {review.ageRange && (
             <p className="mt-1 text-sm text-muted-foreground">
               {manufacturerAgeGuidance(review.ageRange.minMonths, review.ageRange.maxMonths)}
@@ -90,7 +119,7 @@ export function ReviewPickCard({ review }: { review: ReviewPickData }) {
             </p>
           )}
         </div>
-      </Link>
+      </div>
       {link?.url && (
         <div className="border-t border-border px-4 py-3">
           <BuyButton
@@ -101,6 +130,6 @@ export function ReviewPickCard({ review }: { review: ReviewPickData }) {
           />
         </div>
       )}
-    </div>
+    </section>
   );
 }
