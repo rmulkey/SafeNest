@@ -159,7 +159,7 @@ export default async function GiftGuideDetailPage({
                 {/* Details */}
                 <div className="flex min-w-0 flex-1 flex-col">
                   {award && (
-                    <AwardBadge variant={award} size="sm" className="mb-1 self-start" />
+                    <AwardBadge variant={award} size="sm" className="mb-1 self-start whitespace-nowrap" />
                   )}
                   <Link
                     href={`/reviews/${product.slug.current}`}

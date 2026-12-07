@@ -109,7 +109,7 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
                         {review.productName}
                         {award && (
                           <span className="mt-1 block">
-                            <AwardBadge variant={award} size="sm" />
+                            <AwardBadge variant={award} size="sm" className="whitespace-nowrap" />
                           </span>
                         )}
                         {review.hasActiveRecall && (
@@ -194,7 +194,7 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
                   </p>
                   {award && (
                     <span className="mt-2 inline-block">
-                      <AwardBadge variant={award} size="sm" />
+                      <AwardBadge variant={award} size="sm" className="whitespace-nowrap" />
                     </span>
                   )}
                   {review.hasActiveRecall && (
