@@ -13,8 +13,8 @@
  *
  * A page fails when:
  *  - any recall sentence on it differs from the expected one;
- *  - it renders fewer than 2 recall sentences while it has buy links and the
- *    buy box with its lines (`data-buy-box`), or fewer than 1 otherwise;
+ *  - it renders fewer than 2 recall sentences while it has buy links (the buy
+ *    box and the evidence section), or fewer than 1 otherwise;
  *  - the meta description does not start with the expected sentence, with or
  *    without the product named;
  *  - with an owner-confirmed candidate: "Past CPSC recall on file" is missing,
@@ -130,8 +130,7 @@ async function checkPage(r) {
   const exact = count(text, expected);
   if (exact !== total) problems.push(`${total - exact} of ${total} recall sentence(s) differ from "${expected}"`);
   const hasLinks = (r.affiliateLinks?.length ?? 0) > 0;
-  const buyBox = /\sdata-buy-box(?=[\s=>/])/.test(body);
-  const min = hasLinks && buyBox ? 2 : 1;
+  const min = hasLinks ? 2 : 1;
   if (total < min) problems.push(`${total} recall sentence(s), expected at least ${min}`);
   if (!(description.startsWith(named) || description.startsWith(expected))) {
     problems.push(`meta description "${description.slice(0, 120)}" does not start with "${expected}"`);
@@ -151,7 +150,7 @@ async function checkPage(r) {
   } else if (headingAt >= 0) {
     problems.push(`"${HEADING}" shown with no confirmed candidate`);
   }
-  return { problems, total, buyBox, hasLinks };
+  return { problems, total };
 }
 
 async function runAll(list) {
@@ -181,7 +180,6 @@ if (retry.length) {
 const tally = { "full-history": 0, nightly: 0, legacy: 0, none: 0 };
 let narrowed = 0;
 let failed = 0;
-let withoutBuyBoxLine = 0;
 console.log("slug | window source | recorded window | claimed window | pending | confirmed | result");
 for (const r of reviews) {
   const source = windowSource(r);
@@ -193,7 +191,6 @@ for (const r of reviews) {
   const res = results.get(r._id);
   const problems = [...res.problems];
   if (EXPECT_FULL && rec?.from !== FULL_HISTORY_START) problems.push(`window starts ${rec?.from ?? "nowhere"}, not ${FULL_HISTORY_START}`);
-  if (res.hasLinks && !res.buyBox) withoutBuyBoxLine++;
   if (problems.length) failed++;
   console.log(
     `${r.slug} | ${source}${isNarrowed ? " (narrowed)" : ""} | ${rec ? `${rec.from}..${rec.to}` : "-"} | ` +
@@ -206,8 +203,5 @@ console.log(
   `\nwindows: full-history ${tally["full-history"]}, nightly ${tally.nightly}, legacy ${tally.legacy}, no record ${tally.none}; ` +
     `narrowed by pending candidates ${narrowed}`
 );
-if (withoutBuyBoxLine) {
-  console.log(`pages with buy links but no data-buy-box (checked for at least 1 sentence, not 2): ${withoutBuyBoxLine}`);
-}
 console.log(failed ? `\nFAILED: ${failed} of ${reviews.length} review(s)` : `\nPASSED: ${reviews.length} review(s)`);
 process.exit(failed ? 1 : 0);
