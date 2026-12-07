@@ -32,6 +32,9 @@ function makeClient(
   const created: Record<string, unknown>[] = [];
   const createdIfNotExists: Record<string, unknown>[] = [];
   const patched: Array<{ id: string; data: unknown }> = [];
+  /** Every transaction write in call order, with the transaction it joined. */
+  const writes: Array<{ kind: string; id: string; tx: number }> = [];
+  let transactions = 0;
 
   const client = {
     fetch: vi.fn(async (q: string) => {
@@ -65,17 +68,21 @@ function makeClient(
      * of transactions.
      */
     transaction: vi.fn(() => {
+      const txNo = ++transactions;
       const tx = {
         createOrReplace: (doc: Record<string, unknown>) => {
           created.push(doc);
+          writes.push({ kind: "createOrReplace", id: String(doc._id), tx: txNo });
           return tx;
         },
         createIfNotExists: (doc: Record<string, unknown>) => {
           createdIfNotExists.push(doc);
+          writes.push({ kind: "createIfNotExists", id: String(doc._id), tx: txNo });
           return tx;
         },
         patch: (id: string, ops: { set?: unknown }) => {
           patched.push({ id, data: ops.set });
+          writes.push({ kind: "patch", id, tx: txNo });
           return tx;
         },
         commit: async () => undefined,
@@ -84,7 +91,13 @@ function makeClient(
     }),
   };
 
-  return { client: client as unknown as SanityClient, created, createdIfNotExists, patched };
+  return {
+    client: client as unknown as SanityClient,
+    created,
+    createdIfNotExists,
+    patched,
+    writes,
+  };
 }
 
 const okFetch = (body: unknown) =>
@@ -396,6 +409,28 @@ describe("syncRecalls — recall-check provenance", () => {
     expect(candidate.cpscDescription).toMatch(/pull string teething toys/);
     expect(candidate.source).toBe("nightly-sync");
     expect(candidate.detectedAt).toBe(NOW.toISOString());
+  });
+
+  it("commits the run's candidates before it stamps any review's window", async () => {
+    // A pending candidate is what narrows the sentence short of the lead's
+    // date. If the stamp landed first and the candidate commit then failed, the
+    // page would claim a window over that date with nothing to narrow it.
+    const { client, writes } = makeClient([
+      { _id: "review-other", productName: "Wooden Shape Sorter", brand: "Aojieni Silicone Co., Ltd." },
+    ]);
+
+    const outcome = await syncRecalls(client, {
+      now: NOW,
+      fetchImpl: okFetch([TEETHING_TOY_RECALL]),
+    });
+
+    expect(outcome.ok).toBe(true);
+    const lastCandidate = writes.findLastIndex((w) => w.kind === "createIfNotExists");
+    const firstStamp = writes.findIndex((w) => w.kind === "patch");
+    expect(writes[lastCandidate]?.id).toBe("recall-candidate-26-701-review-other");
+    expect(writes[firstStamp]?.id).toBe("review-other");
+    expect(firstStamp).toBeGreaterThan(lastCandidate);
+    expect(writes[firstStamp].tx).not.toBe(writes[lastCandidate].tx);
   });
 });
 

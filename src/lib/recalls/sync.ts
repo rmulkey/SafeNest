@@ -227,6 +227,15 @@ export async function syncRecalls(
     // A chunk is atomic, so a resolved commit means every document in it landed.
     base.persisted = relevant.length;
 
+    // Queue uncertain matches for human adjudication (idempotent by key). This
+    // comes before the window stamp below: a pending candidate is what narrows a
+    // review's sentence short of the lead's date, so if this commit fails, no
+    // window has yet moved over that date.
+    await commitChunked(client, needsReview, (tx, m) => {
+      const recall = relevant.find((r) => r.recallNumber === m.recallNumber);
+      tx.createIfNotExists(buildCandidateDoc(m, recall, syncedAt, "nightly-sync"));
+    });
+
     // Record that every product in the catalog was compared against this recall
     // set, when, and which CPSC records the set covered. This is what lets a
     // review page state "No matching CPSC recall was located in CPSC records
@@ -256,12 +265,6 @@ export async function syncRecalls(
         tx.patch(id, { set: { hasActiveRecall: true } });
       });
     }
-
-    // Queue uncertain matches for human adjudication (idempotent by key).
-    await commitChunked(client, needsReview, (tx, m) => {
-      const recall = relevant.find((r) => r.recallNumber === m.recallNumber);
-      tx.createIfNotExists(buildCandidateDoc(m, recall, syncedAt, "nightly-sync"));
-    });
 
     const allWindowsOk = fetchRes.failedWindows.length === 0;
     base.ok = allWindowsOk;

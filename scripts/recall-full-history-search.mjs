@@ -33,11 +33,17 @@
  *       candidate has recallDate.
  *
  *   ... --revert MANIFEST [--write]
- *       Dry unless --write. Deletes created candidates still pending whose _rev
- *       is their creating transaction; unsets the fields the run added to
- *       patched candidates whose _rev is still the run's; restores (or unsets)
- *       recallSearchFrom on reviews where it is still 1973-01-01. Anything that
+ *       Dry unless --write. Restores (or unsets) recallSearchFrom on reviews
+ *       where it is still 1973-01-01; unsets the fields the run added to
+ *       patched candidates whose _rev is still the run's; deletes created
+ *       candidates still pending whose _rev is their creating transaction. The
+ *       windows go first, so a revert that stops midway leaves pages claiming
+ *       less, never a window over a lead that is already gone. Anything that
  *       changed since the run is skipped and reported, and the exit code is 1.
+ *       Reviews outside the manifest that also start at 1973-01-01 (searched
+ *       by the nightly top-up after the run) are listed and also exit 1: while
+ *       any review starts there, the next cron searches every reverted review
+ *       again and re-creates the deleted candidates.
  *
  *   ... --side-by-side FILE --manifest MANIFEST --extra-leads F
  *       Read-only against Sanity. Writes the owner's decision document (D8):
@@ -350,25 +356,47 @@ async function revertRun(file) {
     else if (r.recallSearchFrom !== FULL_HISTORY_START) notes.push(`${id}: recallSearchFrom is ${r.recallSearchFrom}, left alone`);
     else reviewOps.push({ id, rev: r._rev, from: backupById.get(id)?.recallSearchFrom ?? null });
   }
+  // The cron top-up only runs once some published review starts at the
+  // full-history start. One outside the manifest keeps that gate open after the
+  // revert.
+  const manifestReviews = new Set(m.reviewIds);
+  const outsideManifest = (
+    await client.fetch(
+      `*[_type == "toyReview" && recallSearchFrom == $start]{_id, "slug": slug.current}`,
+      { start: FULL_HISTORY_START }
+    )
+  ).filter((r) => !manifestReviews.has(r._id));
 
-  console.log(`revert plan for ${m.runId}${doWrite ? "" : " (DRY RUN)"}:`);
-  console.log(`  delete created candidates        : ${deletes.length}`);
-  console.log(`  unset added fields on candidates : ${unsets.length}`);
+  console.log(`revert plan for ${m.runId}${doWrite ? "" : " (DRY RUN)"}, in commit order:`);
   console.log(
     `  restore recallSearchFrom         : ${reviewOps.filter((r) => r.from).length} to the backed-up value, ` +
       `${reviewOps.filter((r) => !r.from).length} unset (recallSearchTo and recallCheckedAt stay: those windows were searched)`
   );
+  console.log(`  unset added fields on candidates : ${unsets.length}`);
+  console.log(`  delete created candidates        : ${deletes.length}`);
   skipped.forEach((s) => console.log(`  SKIPPED ${s}`));
   notes.forEach((s) => console.log(`  note ${s}`));
+  if (outsideManifest.length) {
+    console.log(
+      `  WARNING ${outsideManifest.length} review(s) outside this manifest also start at ${FULL_HISTORY_START}. ` +
+        `While any review does, the 05:00 cron's top-up treats every reverted review as uncovered, searches it ` +
+        `again and re-creates the deleted candidates. Unset recallSearchFrom on these too, or the revert will not stick:`
+    );
+    outsideManifest.forEach((r) => console.log(`    ${r._id} (/reviews/${r.slug})`));
+  }
+  const incomplete = skipped.length + outsideManifest.length;
   if (!doWrite) {
-    console.log(`\nDRY RUN: nothing written.${skipped.length ? ` ${skipped.length} item(s) would be skipped.` : ""}`);
-    process.exit(skipped.length ? 1 : 0);
+    console.log(
+      `\nDRY RUN: nothing written.${skipped.length ? ` ${skipped.length} item(s) would be skipped.` : ""}` +
+        `${outsideManifest.length ? ` ${outsideManifest.length} review(s) outside the manifest need reverting too.` : ""}`
+    );
+    process.exit(incomplete ? 1 : 0);
   }
 
   await writeGuards();
+  // Windows narrow before any lead disappears: a pending candidate is what keeps
+  // a full-history sentence short of the lead's date.
   const ops = [
-    ...deletes.map((id) => (tx) => tx.delete(id)),
-    ...unsets.map((u) => (tx) => tx.patch(client.patch(u.id).ifRevisionId(u.rev).unset(u.fields))),
     ...reviewOps.map((r) => (tx) =>
       tx.patch(
         r.from
@@ -376,6 +404,8 @@ async function revertRun(file) {
           : client.patch(r.id).ifRevisionId(r.rev).unset(["recallSearchFrom"])
       )
     ),
+    ...unsets.map((u) => (tx) => tx.patch(client.patch(u.id).ifRevisionId(u.rev).unset(u.fields))),
+    ...deletes.map((id) => (tx) => tx.delete(id)),
   ];
   const transactionIds = [];
   for (let i = 0; i < ops.length; i += CHUNK) {
@@ -386,9 +416,12 @@ async function revertRun(file) {
     console.log(`  committed ${Math.min(i + CHUNK, ops.length)}/${ops.length} (${res.transactionId})`);
   }
   const log = join(dirname(resolve(file)), `revert-${utcStamp()}.json`);
-  writeJson(log, { runId: m.runId, transactionIds, deletes, unsets, reviewOps, skipped, notes });
+  writeJson(log, { runId: m.runId, transactionIds, reviewOps, unsets, deletes, skipped, notes, outsideManifest });
   console.log(`\nREVERTED ${ops.length} operation(s); log ${log}`);
-  process.exit(skipped.length ? 1 : 0);
+  if (outsideManifest.length) {
+    console.log(`${outsideManifest.length} review(s) outside the manifest still start at ${FULL_HISTORY_START}; see the WARNING above.`);
+  }
+  process.exit(incomplete ? 1 : 0);
 }
 
 // ---------------------------------------------------------------------------

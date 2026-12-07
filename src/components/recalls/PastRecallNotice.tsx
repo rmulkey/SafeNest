@@ -12,7 +12,10 @@ interface PastRecallNoticeProps {
  *
  * The copy is limited to CPSC's own identifiers and text, quoted verbatim with
  * attribution and a link to the notice. It says nothing about whether the
- * reader's toy is affected: only the official notice can answer that.
+ * reader's toy is affected: only the official notice can answer that. A field
+ * the candidate lacks (one confirmed in Studio before the full-history search
+ * filled it in) is left out rather than rendered empty; verify-recall-windows
+ * fails such a page.
  */
 export function PastRecallNotice({ recalls }: PastRecallNoticeProps) {
   if (recalls.length === 0) return null;
@@ -28,8 +31,9 @@ export function PastRecallNotice({ recalls }: PastRecallNoticeProps) {
       {recalls.map((recall) => (
         <div key={recall.recallNumber} className="mt-3 space-y-2 text-sm">
           <p>
-            CPSC recall {recall.recallNumber}, published {recall.recallDate}:{" "}
-            {recall.recallTitle}
+            CPSC recall {recall.recallNumber}
+            {recall.recallDate && <>, published {recall.recallDate}</>}
+            {recall.recallTitle && <>: {recall.recallTitle}</>}
           </p>
           {recall.cpscDescription && (
             <>
@@ -44,16 +48,21 @@ export function PastRecallNotice({ recalls }: PastRecallNoticeProps) {
             </>
           )}
           <p>
-            Source: {CPSC_ATTRIBUTION}.{" "}
-            <a
-              href={recall.officialNoticeUrl ?? undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary-600 underline"
-            >
-              Read the official CPSC notice
-            </a>
-            .
+            Source: {CPSC_ATTRIBUTION}.
+            {recall.officialNoticeUrl && (
+              <>
+                {" "}
+                <a
+                  href={recall.officialNoticeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-600 underline"
+                >
+                  Read the official CPSC notice
+                </a>
+                .
+              </>
+            )}
           </p>
         </div>
       ))}

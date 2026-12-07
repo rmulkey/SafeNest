@@ -18,7 +18,8 @@
  *  - the meta description does not start with the expected sentence, with or
  *    without the product named;
  *  - with an owner-confirmed candidate: "Past CPSC recall on file" is missing,
- *    or a recall number, notice link or CPSC description is missing, or the
+ *    the candidate has no recall date, notice link or CPSC description, the
+ *    page is missing its recall number, notice link or CPSC description, or the
  *    notice comes after the first rel="nofollow sponsored" link;
  *  - without one: "Past CPSC recall on file" appears.
  *
@@ -141,6 +142,11 @@ async function checkPage(r) {
   if (past.length) {
     if (headingAt < 0) problems.push(`"${HEADING}" missing with ${past.length} confirmed candidate(s)`);
     for (const p of past) {
+      // The notice leaves out a field the candidate lacks, so a confirmed
+      // candidate must carry all three for the page to show the whole notice.
+      for (const f of ["recallDate", "officialNoticeUrl", "cpscDescription"]) {
+        if (!p[f]) problems.push(`confirmed candidate for ${p.recallNumber} has no ${f}`);
+      }
       if (!text.includes(`CPSC recall ${p.recallNumber}`)) problems.push(`recall number ${p.recallNumber} missing`);
       if (p.officialNoticeUrl && !body.includes(`href="${escapeAttr(p.officialNoticeUrl)}"`)) problems.push(`notice link ${p.officialNoticeUrl} missing`);
       if (p.cpscDescription && !text.includes(ws(p.cpscDescription))) problems.push(`CPSC description of ${p.recallNumber} missing`);
