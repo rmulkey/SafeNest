@@ -4,6 +4,14 @@ import { cacheLife } from "next/cache";
 import { giftGuidesInDisplayOrder } from "@/lib/seo/gift-guide-links";
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { SITE_URL } from "@/lib/seo/site-config";
+import { sanityClient } from "@/lib/sanity/client";
+import { christmasListTitlesQuery } from "@/lib/sanity/queries";
+import {
+  CHRISTMAS_LIST_SLUGS,
+  christmasListsByAge,
+  type StoredList,
+} from "@/lib/seo/christmas-lists";
+import { ChristmasListsByAge } from "@/components/gifts/ChristmasListLinks";
 
 export const metadata: Metadata = {
   title: "Toy Gift Guides — Gift Ideas by Age and Occasion | SafeNest Toys",
@@ -24,6 +32,12 @@ export default async function GiftGuidesHubPage() {
   // Christmas), so the page is cached for hours, not forever.
   cacheLife('hours')
   const guides = giftGuidesInDisplayOrder();
+  // Same cache scope as the order above, so the Christmas block leaves the
+  // page within one revalidation (at most about an hour) after 12-25.
+  const listTitles = await sanityClient.fetch<StoredList[]>(christmasListTitlesQuery, {
+    slugs: CHRISTMAS_LIST_SLUGS,
+  });
+  const christmasGroups = christmasListsByAge(listTitles ?? []);
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <header className="mb-8 text-center">
@@ -36,6 +50,8 @@ export default async function GiftGuidesHubPage() {
           recall information, and a look at its developmental value.
         </p>
       </header>
+
+      <ChristmasListsByAge groups={christmasGroups} />
 
       <div className="grid gap-5 sm:grid-cols-2">
         {guides.map((guide) => (

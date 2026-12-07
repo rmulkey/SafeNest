@@ -10,6 +10,7 @@ import {
   latestBlogPostsQuery,
   approvedTestimonialsQuery,
   approvedEndorsementsQuery,
+  christmasListTitlesQuery,
 } from "@/lib/sanity/queries";
 import { ScoreBadge } from "@/components/reviews/ScoreBadge";
 import { ToyFinder } from "@/components/finder/ToyFinder";
@@ -33,6 +34,12 @@ import {
   CHRISTMAS_GIFT_SEASON,
   holidayGiftGuides,
 } from "@/lib/seo/gift-guide-links";
+import {
+  CHRISTMAS_LIST_SLUGS,
+  christmasListsForGiftGuide,
+  type StoredList,
+} from "@/lib/seo/christmas-lists";
+import { StripListLinks } from "@/components/gifts/ChristmasListLinks";
 
 export const metadata: Metadata = {
   title: "SafeNest Toys — Safer Toys, Smarter Play, Built by Parents",
@@ -156,7 +163,7 @@ const homepageFaqs = [
 export default async function HomePage() {
   'use cache'
   cacheLife('minutes')
-  const [featuredReviews, latestArticles, testimonials, endorsements, reviewCount] =
+  const [featuredReviews, latestArticles, testimonials, endorsements, reviewCount, listTitles] =
     await Promise.all([
       sanityClient.fetch<ToyReview[]>(featuredToyReviewsQuery),
       // blogPost, not safetyArticle: these link to /blog/{slug}, and that route
@@ -167,6 +174,10 @@ export default async function HomePage() {
       // Single source of truth for the review-count claim. Renders nothing when
       // unavailable rather than showing a stale or invented figure.
       getReviewCount(),
+      // Christmas lists under the 2-year, 3-year and 4-to-6 strip cards.
+      sanityClient.fetch<StoredList[]>(christmasListTitlesQuery, {
+        slugs: CHRISTMAS_LIST_SLUGS,
+      }),
     ]);
   // Inside the 'use cache' scope above, so the date check is cached with the
   // page (cacheLife minutes) rather than making the page dynamic.
@@ -262,7 +273,7 @@ export default async function HomePage() {
         </div>
         <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {giftGuides.map((guide) => (
-            <li key={guide.slug}>
+            <li key={guide.slug} className="row-span-2 grid grid-rows-subgrid gap-2">
               <Link
                 href={`/gift-guides/${guide.slug}`}
                 className="group flex h-full flex-col items-center gap-2 rounded-xl border border-border bg-card p-5 text-center hover:shadow-md hover:border-primary-200 transition-all"
@@ -274,6 +285,9 @@ export default async function HomePage() {
                   {guide.title}
                 </span>
               </Link>
+              <StripListLinks
+                lists={christmasListsForGiftGuide(guide.slug, listTitles ?? [])}
+              />
             </li>
           ))}
         </ul>
