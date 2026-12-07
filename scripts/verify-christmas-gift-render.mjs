@@ -74,6 +74,62 @@ function visible(html) {
 function normalize(s) {
   return s.replace(/\s+/g, " ").replace(/ ([.,;:!?])/g, "$1").trim();
 }
+/** Index of the </div> closing a <div> whose open tag ends at `from`. */
+function closingDiv(html, from) {
+  const re = /<div\b|<\/div>/gi;
+  re.lastIndex = from;
+  let depth = 1;
+  for (let m; (m = re.exec(html)); ) {
+    depth += m[0][1] === "/" ? -1 : 1;
+    if (depth === 0) return m.index;
+  }
+  return html.length;
+}
+/**
+ * The HTML as the browser shows it once React has streamed in. /blog/[slug] is
+ * a Partial Prerender: the static shell's <main> holds only a "Loading"
+ * fallback, and the post arrives after </main> in <div hidden id="S:n">
+ * segments that inline $RC (boundary) and $RS (placeholder) calls move into
+ * place (measured on production 2026-12-07). Without this, checks scoped to
+ * <main> see the fallback and none of the post.
+ */
+function resolveStreamed(html) {
+  const texts = new Map();
+  let doc = "";
+  let at = 0;
+  const open = /<div hidden id="(S:\d+)">/g;
+  for (let m; (m = open.exec(html)); ) {
+    const end = closingDiv(html, m.index + m[0].length);
+    doc += html.slice(at, m.index);
+    texts.set(m[1], html.slice(m.index + m[0].length, end));
+    at = end + "</div>".length;
+    open.lastIndex = at;
+  }
+  texts.set("doc", doc + html.slice(at));
+  for (const [, kind, a, b] of html.matchAll(/\$R([CS])\("([^"]+)","([^"]+)"\)/g)) {
+    const [target, segment] = kind === "C" ? [a, b] : [b, a];
+    const content = texts.get(segment);
+    const marker = `<template id="${target}"></template>`;
+    const host = [...texts.keys()].find((k) => k !== segment && texts.get(k).includes(marker));
+    if (content === undefined || !host) continue;
+    const t = texts.get(host);
+    const start = t.indexOf(marker);
+    let end = start + marker.length;
+    if (kind === "C") {
+      // Replace the fallback up to the boundary's closing <!--/$-->.
+      const re = /<!--\$[?!]?-->|<!--\/\$-->/g;
+      re.lastIndex = end;
+      let depth = 1;
+      for (let m; (m = re.exec(t)); ) {
+        depth += m[0].startsWith("<!--/") ? -1 : 1;
+        if (depth === 0) { end = m.index; break; }
+      }
+    }
+    texts.set(host, t.slice(0, start) + content + t.slice(end));
+    texts.delete(segment);
+  }
+  return texts.get("doc");
+}
 function region(html, tag) {
   const start = html.search(new RegExp(`<${tag}\\b`, "i"));
   const end = html.lastIndexOf(`</${tag}>`);
@@ -114,7 +170,7 @@ for (const list of lists) {
   const reasons = [];
   const path = `/blog/${list.slug}`;
   const res = await fetch(`${base}${path}`, { redirect: "manual" });
-  const html = await res.text();
+  const html = resolveStreamed(await res.text());
   const robots = html.match(/<meta\b[^>]*name="robots"[^>]*content="([^"]*)"/i)?.[1] ?? "";
   const title = visible(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "");
   if (res.status !== 200) {
