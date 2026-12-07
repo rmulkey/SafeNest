@@ -307,10 +307,24 @@ export function certificationAttributionSentence(
 /**
  * How to describe the result of a recall lookup. The date matters: a recall
  * search is only true as of when it ran.
+ *
+ * `subject` names the product inside the sentence rather than beside it, for
+ * contexts that carry no surrounding product heading — chiefly the review page's
+ * meta description, where recall lookup is the single best-ranking intent on the
+ * site and the snippet has to answer it on its own. Naming the product by
+ * parameter rather than by splicing at the call site is deliberate: this sentence
+ * is the audited phrasing for the claim, it is rendered in the page body too, and
+ * the two must not be able to drift apart.
+ *
+ * The wording is unchanged with no subject, so every existing caller renders
+ * exactly as before. Note what the sentence does and does not say: a search ran
+ * on a date and found no match. It does not say the product is not recalled, and
+ * absence of a match is not evidence of safety.
  */
 export function recallSearchStatement(
   checkedAt: Date | string | null | undefined,
-  matchFound: boolean
+  matchFound: boolean,
+  subject?: string | null
 ): string {
   if (!checkedAt) {
     return "No recall search has been recorded for this product yet.";
@@ -320,9 +334,12 @@ export function recallSearchStatement(
     return "No recall search has been recorded for this product yet.";
   }
   const iso = date.toISOString().slice(0, 10);
+  // "for the Hape Rainbow Bead Abacus", or nothing at all. A blank or
+  // whitespace-only subject must not leave a dangling "for" in the sentence.
+  const named = subject?.trim() ? ` for ${subject.trim()}` : "";
   return matchFound
-    ? `A matching CPSC recall was located as of ${iso}. See the official notice for instructions.`
-    : `No matching CPSC recall was located as of ${iso}.`;
+    ? `A matching CPSC recall was located${named} as of ${iso}. See the official notice for instructions.`
+    : `No matching CPSC recall was located${named} as of ${iso}.`;
 }
 
 /** The score is an editorial tool, never a certification. */

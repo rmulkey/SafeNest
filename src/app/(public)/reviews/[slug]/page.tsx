@@ -41,6 +41,7 @@ import { generateReviewJsonLd } from "@/lib/seo/structured-data";
 import { BuyButton } from "@/components/affiliate/BuyButton";
 import { StickyBuyBar } from "@/components/affiliate/StickyBuyBar";
 import { formatAgeRange } from "@/lib/content/format-age";
+import { buildReviewDescription } from "@/lib/seo/review-description";
 import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
 
 interface ToyReview {
@@ -137,14 +138,19 @@ export async function generateMetadata({
     baseTitle.length + TITLE_SUFFIX.length <= 60
       ? `${baseTitle}${TITLE_SUFFIX}`
       : baseTitle;
-  // Kept under ~160 chars so search results are not truncated. Uses only real
-  // fields from the review (name, score, age range) - nothing inferred.
-  const ageLabel = review.ageRange
-    ? formatAgeRange(review.ageRange.minMonths, review.ageRange.maxMonths)
-    : null;
-  const description = ageLabel
-    ? `Is ${review.productName} safe? We score it ${review.safetyScore}/100 on materials, choking risk, recalls, and certifications. Ages ${ageLabel}.`
-    : `Is ${review.productName} safe? We score it ${review.safetyScore}/100 on materials, choking risk, recalls, and certifications.`;
+  /*
+   * The description answers the recall lookup that actually ranks on these
+   * pages, in the same audited words the page body uses. Built in
+   * src/lib/seo/review-description.ts, which documents the Search Console
+   * evidence and how the 160-character budget is spent.
+   */
+  const description = buildReviewDescription({
+    productName: review.productName,
+    safetyScore: review.safetyScore,
+    ageRange: review.ageRange,
+    hasActiveRecall: review.hasActiveRecall,
+    recallCheckedAt: review.recallCheckedAt,
+  });
   const url = `${SITE_URL}/reviews/${slug}`;
 
   return {

@@ -35,6 +35,28 @@ describe("recallSearchStatement", () => {
     expect(findProhibitedClaims(recallSearchStatement(new Date(), true))).toEqual([]);
     expect(findProhibitedClaims(recallSearchStatement(null, false))).toEqual([]);
   });
+
+  // The meta description has no surrounding product heading, so it names the
+  // product inside this sentence. The subject must not weaken what the sentence
+  // says: a search ran and found no match, not that the product is not recalled.
+  it("names the product without changing what the sentence claims", () => {
+    expect(
+      recallSearchStatement("2026-07-28T10:00:00Z", false, "Hape Rainbow Bead Abacus")
+    ).toBe(
+      "No matching CPSC recall was located for Hape Rainbow Bead Abacus as of 2026-07-28."
+    );
+    const positive = recallSearchStatement("2026-07-28T10:00:00Z", true, "Skwish Rattle");
+    expect(positive).toMatch(/^A matching CPSC recall was located for Skwish Rattle as of 2026-07-28\./);
+    expect(positive).toMatch(/official notice/i);
+  });
+
+  it("leaves no dangling 'for' when the subject is blank", () => {
+    for (const subject of [undefined, null, "", "   "]) {
+      expect(recallSearchStatement("2026-07-28T10:00:00Z", false, subject)).toBe(
+        "No matching CPSC recall was located as of 2026-07-28."
+      );
+    }
+  });
 });
 
 describe("certificationClaimLabel", () => {
