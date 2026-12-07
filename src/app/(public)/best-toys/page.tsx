@@ -10,6 +10,7 @@ import {
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { SITE_URL } from "@/lib/seo/site-config";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
 
 const BEST_TOYS_DESCRIPTION =
   "Compare developmentally appropriate toys by age, from newborn to 3 years and up, using parent-researched reviews built on publicly available product and recall information.";
@@ -58,6 +59,7 @@ export default async function BestToysLandingPage() {
         alongside what we found on choking risk, materials, recall history and
         developmental value.
       </p>
+      <GiftGuideLink className="-mt-6 mb-8" />
 
       {agePages.length === 0 ? (
         <EmptyState

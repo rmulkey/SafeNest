@@ -15,6 +15,7 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { InternalLinks } from "@/components/seo/InternalLinks";
 import { ComparisonTable } from "@/components/reviews/ComparisonTable";
 import { computeAwards } from "@/components/reviews/AwardBadge";
+import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
 
 export async function generateStaticParams() {
   const params: Array<{ age: string }> = [];
@@ -96,10 +97,14 @@ export default async function BestToysForAgePage({
         ]}
       />
       <h1 className="text-3xl font-bold mb-2">Best Toys for {label}</h1>
-      <p className="text-muted-foreground mb-8">
+      <p className="text-muted-foreground mb-3">
         {reviews.length} parent-researched toys suitable for {label}, sorted
         by safety score.
       </p>
+      <GiftGuideLink
+        ageRange={{ minMonths: ageMonths, maxMonths: ageMonths }}
+        className="mb-6"
+      />
 
       <ComparisonTable
         reviews={reviews}

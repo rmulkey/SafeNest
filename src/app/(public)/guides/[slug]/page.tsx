@@ -16,6 +16,7 @@ import { ProductThumb } from '@/components/reviews/ProductThumb'
 import { ArticleBody, type PortableBlock } from '@/components/content/ArticleBody'
 import { RecallFlag } from '@/components/recalls/RecallFlag'
 import { AffiliateDisclosure } from '@/components/affiliate/AffiliateDisclosure'
+import { GiftGuideLink } from '@/components/gifts/GiftGuideLink'
 
 /** Fallback tag for legacy links stored without one. */
 const AMAZON_TAG = 'safeneststore-20'
@@ -157,6 +158,7 @@ export default async function BuyingGuidePage({
               How we score
             </Link>
           </div>
+          <GiftGuideLink ageRange={guide.targetAgeRange} className="mt-3" />
         </div>
 
         {/* Product strip. aria-hidden because every one of these products is

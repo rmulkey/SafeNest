@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GIFT_GUIDES } from "@/lib/seo/gift-guides";
+import { cacheLife } from "next/cache";
+import { giftGuidesInDisplayOrder } from "@/lib/seo/gift-guide-links";
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { SITE_URL } from "@/lib/seo/site-config";
 
@@ -17,7 +18,12 @@ export const metadata: Metadata = {
   }),
 };
 
-export default function GiftGuidesHubPage() {
+export default async function GiftGuidesHubPage() {
+  'use cache'
+  // The order depends on the date (holiday guides lead from November 1 to
+  // Christmas), so the page is cached for hours, not forever.
+  cacheLife('hours')
+  const guides = giftGuidesInDisplayOrder();
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <header className="mb-8 text-center">
@@ -33,7 +39,7 @@ export default function GiftGuidesHubPage() {
       </header>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        {GIFT_GUIDES.map((guide) => (
+        {guides.map((guide) => (
           <Link
             key={guide.slug}
             href={`/gift-guides/${guide.slug}`}

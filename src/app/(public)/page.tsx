@@ -24,6 +24,11 @@ import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
 import { WebSiteSchema } from "@/components/seo/WebSiteSchema";
 import { formatAgeRange as formatAgeRangeMonths } from "@/lib/content/format-age";
 import { RecallFlag } from "@/components/recalls/RecallFlag";
+import { isInSeason } from "@/lib/content/seasonal";
+import {
+  CHRISTMAS_GIFT_SEASON,
+  holidayGiftGuides,
+} from "@/lib/seo/gift-guide-links";
 
 export const metadata: Metadata = {
   title: "SafeNest Toys — Safer Toys, Smarter Play, Built by Parents",
@@ -159,6 +164,12 @@ export default async function HomePage() {
       // unavailable rather than showing a stale or invented figure.
       getReviewCount(),
     ]);
+  // Inside the 'use cache' scope above, so the date check is cached with the
+  // page (cacheLife minutes) rather than making the page dynamic.
+  const giftGuides = holidayGiftGuides();
+  const giftHeading = isInSeason(CHRISTMAS_GIFT_SEASON)
+    ? "Christmas gifts by age"
+    : "Gift guides by age";
 
   return (
     <div className="flex flex-col pb-16">
@@ -224,6 +235,45 @@ export default async function HomePage() {
       <div className="-mt-4 mb-4">
         <FounderStrip />
       </div>
+
+      {/* Gift guides by age. The home page had no link to any gift guide, so a
+          gift shopper landing here had to find them from the footer. */}
+      <section
+        aria-labelledby="gift-strip-heading"
+        className="pt-10 mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-8"
+      >
+        <div className="flex items-baseline justify-between mb-6">
+          <h2
+            id="gift-strip-heading"
+            className="text-2xl font-semibold text-foreground"
+          >
+            {giftHeading}
+          </h2>
+          <Link
+            href="/gift-guides"
+            className="tap-safe text-sm font-medium text-primary-600 hover:text-primary-700"
+          >
+            All gift guides →
+          </Link>
+        </div>
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {giftGuides.map((guide) => (
+            <li key={guide.slug}>
+              <Link
+                href={`/gift-guides/${guide.slug}`}
+                className="group flex h-full flex-col items-center gap-2 rounded-xl border border-border bg-card p-5 text-center hover:shadow-md hover:border-primary-200 transition-all"
+              >
+                <span aria-hidden="true" className="text-3xl leading-none">
+                  {guide.emoji}
+                </span>
+                <span className="text-sm font-semibold text-foreground group-hover:text-primary-600 transition-colors">
+                  {guide.title}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Featured Toy Reviews */}
       <section className="py-16 mx-auto max-w-7xl px-4 md:px-6 lg:px-8">

@@ -10,6 +10,7 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { formatAgeRange } from "@/lib/content/format-age";
 import { RecallFlag } from "@/components/recalls/RecallFlag";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
 
 export const metadata: Metadata = {
   title: "All Toy Safety Reviews | SafeNest Toys",
@@ -73,6 +74,7 @@ export default async function ReviewsIndexPage() {
           checked against publicly available recall information. Scores are editorial
           research tools, not certifications or guarantees. Sorted by safety score, highest first.
         </p>
+        <GiftGuideLink className="mt-2" />
         <div className="mt-4 flex items-center gap-2 text-sm text-primary-700">
           <ShieldCheck className="size-4" aria-hidden="true" />
           <span>
