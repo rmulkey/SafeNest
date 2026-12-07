@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import type { SanityClient } from "@sanity/client";
 import { syncRecalls, SYNC_STATUS_DOC_ID } from "../sync";
+import { normalizeRecall } from "../normalize";
+import { FULL_HISTORY_START } from "../search-window";
 import {
   TEETHING_TOY_RECALL,
   DRESSER_RECALL,
@@ -18,7 +20,13 @@ function jsonResponse(body: unknown, status = 200) {
 
 /** Minimal in-memory stand-in for the Sanity client. */
 function makeClient(
-  products: Array<{ _id: string; productName: string; brand?: string }> = [],
+  products: Array<{
+    _id: string;
+    productName: string;
+    brand?: string;
+    recallSearchFrom?: string;
+    recallSearchTo?: string;
+  }> = [],
   existingStatus: Record<string, unknown> | null = null
 ) {
   const created: Record<string, unknown>[] = [];
@@ -330,6 +338,65 @@ describe("syncRecalls — recall-check provenance", () => {
     // Not flagged as recalled just because it was checked.
     expect((patched[0].data as { hasActiveRecall?: boolean }).hasActiveRecall).toBeUndefined();
   });
+
+  it("records the searched window with the check date, keeping a contiguous earlier start", async () => {
+    const { client, patched } = makeClient([
+      // Legacy: no stored window yet.
+      { _id: "review-legacy", productName: "Green Toys Dump Truck", brand: "Green Toys" },
+      // Full history searched through yesterday; tonight's run touches it.
+      {
+        _id: "review-full",
+        productName: "Wooden Shape Sorter",
+        brand: "Melissa & Doug",
+        recallSearchFrom: FULL_HISTORY_START,
+        recallSearchTo: "2026-07-27",
+      },
+    ]);
+
+    // Default lookback: 180 days back from 2026-07-28 is 2026-01-29.
+    const outcome = await syncRecalls(client, {
+      now: NOW,
+      fetchImpl: okFetch([TEETHING_TOY_RECALL]),
+    });
+
+    expect(outcome.ok).toBe(true);
+    const byId = Object.fromEntries(patched.map((p) => [p.id, p.data]));
+    // One patch per review carries the date and the window together.
+    expect(patched).toHaveLength(2);
+    expect(byId["review-legacy"]).toEqual({
+      recallCheckedAt: NOW.toISOString(),
+      recallSearchFrom: "2026-01-29",
+      recallSearchTo: "2026-07-28",
+    });
+    expect(byId["review-full"]).toEqual({
+      recallCheckedAt: NOW.toISOString(),
+      recallSearchFrom: FULL_HISTORY_START,
+      recallSearchTo: "2026-07-28",
+    });
+  });
+
+  it("queues candidates with the recall date and CPSC's description", async () => {
+    const { client, createdIfNotExists } = makeClient([
+      { _id: "review-other", productName: "Wooden Shape Sorter", brand: "Aojieni Silicone Co., Ltd." },
+    ]);
+
+    await syncRecalls(client, {
+      now: NOW,
+      fetchImpl: okFetch([TEETHING_TOY_RECALL]),
+    });
+
+    expect(createdIfNotExists).toHaveLength(1);
+    const candidate = createdIfNotExists[0];
+    expect(candidate._id).toBe("recall-candidate-26-701-review-other");
+    expect(candidate.recallDate).toBe("2026-07-23");
+    // Verbatim from the normaliser; nothing is rewritten on the way in.
+    expect(candidate.cpscDescription).toBe(
+      normalizeRecall(TEETHING_TOY_RECALL)!.description
+    );
+    expect(candidate.cpscDescription).toMatch(/pull string teething toys/);
+    expect(candidate.source).toBe("nightly-sync");
+    expect(candidate.detectedAt).toBe(NOW.toISOString());
+  });
 });
 
 /**
@@ -367,7 +434,8 @@ describe("syncRecalls — write batching", () => {
 
     expect(outcome.ok).toBe(true);
     // Every product still gets recallCheckedAt — the integrity guarantee that
-    // lets a review page say "no matching recall was located as of <date>".
+    // lets a review page say "no matching recall was located in CPSC records
+    // published from <from> to <to>".
     expect(patched).toHaveLength(bigCatalog.length);
     for (const p of patched) {
       expect((p.data as { recallCheckedAt?: string }).recallCheckedAt).toBe(

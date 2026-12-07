@@ -34,7 +34,15 @@ import {
   qualifyClaimText,
   QUALIFIED_CLAIM_NOTE,
 } from "@/lib/content/qualify-claims";
-import { certificationAttributionSentence } from "@/lib/content/evidence";
+import {
+  certificationAttributionSentence,
+  recallSearchStatement,
+} from "@/lib/content/evidence";
+import {
+  recallMatchOnFile,
+  type PastRecall,
+  type PendingRecallRef,
+} from "@/lib/recalls/search-window";
 import { DevelopmentScoreDisplay } from "@/components/reviews/DevelopmentScoreDisplay";
 import { InternalLinks } from "@/components/seo/InternalLinks";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
@@ -91,6 +99,13 @@ interface ToyReview {
   reviewedBy?: string | null;
   lastReviewedAt?: string | null;
   recallCheckedAt?: string | null;
+  /** The window the last recall search covered (RECALL_STATE_PROJECTION). */
+  recallSearchFrom?: string | null;
+  recallSearchTo?: string | null;
+  /** Unresolved match candidates; their recall dates narrow the no-match window. */
+  pendingRecalls?: PendingRecallRef[] | null;
+  /** Owner-confirmed match candidates. */
+  pastRecalls?: PastRecall[] | null;
   publishedAt?: string | null;
   needsReview: boolean;
   mainImage?: { asset: { _ref: string }; alt?: string };
@@ -158,8 +173,8 @@ export async function generateMetadata({
     productName: review.productName,
     safetyScore: review.safetyScore,
     ageRange: review.ageRange,
-    hasActiveRecall: review.hasActiveRecall,
-    recallCheckedAt: review.recallCheckedAt,
+    hasActiveRecall: recallMatchOnFile(review),
+    recallSearch: review,
   });
   const url = `${SITE_URL}/reviews/${slug}`;
 
@@ -243,6 +258,10 @@ export default async function ToyReviewPage({ params }: PageProps) {
     review.factorEvidence ?? {},
     { recallCheckedAt: review.recallCheckedAt ?? null }
   );
+  // The recall sentence, computed once from the stored search window so every
+  // place on the page that states it states the same window.
+  const recallMatch = recallMatchOnFile(review);
+  const recallLine = recallSearchStatement(review, recallMatch);
 
   const merchants: MerchantOption[] = (review.affiliateLinks ?? []).map(
     (link) => ({
@@ -588,8 +607,7 @@ export default async function ToyReviewPage({ params }: PageProps) {
         storedScore={review.safetyScore}
         certifications={review.certifications}
         certificationEvidence={review.certificationEvidence}
-        recallCheckedAt={review.recallCheckedAt}
-        hasActiveRecall={review.hasActiveRecall}
+        recallStatement={recallLine}
         reviewedBy={review.reviewedBy}
         publishedAt={review.publishedAt}
         lastReviewedAt={review.lastReviewedAt}

@@ -14,28 +14,60 @@ import {
 import { reviewCountLabel, reviewCountFloor } from "./site-stats";
 
 describe("recallSearchStatement", () => {
-  it("dates a negative result, because a recall search is only true when it ran", () => {
-    const s = recallSearchStatement("2026-07-28T10:00:00Z", false);
-    expect(s).toBe("No matching CPSC recall was located as of 2026-07-28.");
+  // A legacy review (no stored window) reads as the 180-day window ending on
+  // its recallCheckedAt date, which is what the cron that stamped it searched.
+  const LEGACY = { recallCheckedAt: "2026-07-28T10:00:00Z" };
+
+  it("states the searched window for a negative result, because a search only covers what it searched", () => {
+    expect(recallSearchStatement(LEGACY, false)).toBe(
+      "No matching CPSC recall was located in CPSC records published from 2026-01-29 to 2026-07-28."
+    );
+    expect(
+      recallSearchStatement({ recallCheckedAt: "2026-12-07T05:01:02.899Z" }, false)
+    ).toBe(
+      "No matching CPSC recall was located in CPSC records published from 2026-06-10 to 2026-12-07."
+    );
+    // A pending candidate's recall date is never covered by a no-match sentence.
+    expect(
+      recallSearchStatement(
+        {
+          recallSearchFrom: "1973-01-01",
+          recallSearchTo: "2026-12-09",
+          pendingRecalls: [{ recallDate: "2023-02-09" }],
+        },
+        false
+      )
+    ).toBe(
+      "No matching CPSC recall was located in CPSC records published from 2023-02-10 to 2026-12-09."
+    );
   });
 
-  it("dates a positive result and defers to the official notice", () => {
-    const s = recallSearchStatement("2026-07-28T10:00:00Z", true);
+  it("dates a positive result by the window's end and defers to the official notice", () => {
+    const s = recallSearchStatement(LEGACY, true);
     expect(s).toMatch(/matching CPSC recall was located as of 2026-07-28/);
     expect(s).toMatch(/official notice/i);
   });
 
   it("never implies a check happened when none is recorded", () => {
-    for (const v of [null, undefined, "", "not-a-date"]) {
-      const s = recallSearchStatement(v, false);
-      expect(s).toMatch(/no recall search has been recorded/i);
-      expect(s).not.toMatch(/was located as of/);
+    for (const v of [
+      null,
+      undefined,
+      {},
+      { recallCheckedAt: "" },
+      { recallCheckedAt: "not-a-date" },
+    ]) {
+      for (const matchFound of [false, true]) {
+        const s = recallSearchStatement(v, matchFound);
+        expect(s).toMatch(/no recall search has been recorded/i);
+        expect(s).not.toMatch(/was located/);
+      }
     }
   });
 
   it("makes no unsupported claim in any output", () => {
-    expect(findProhibitedClaims(recallSearchStatement(new Date(), false))).toEqual([]);
-    expect(findProhibitedClaims(recallSearchStatement(new Date(), true))).toEqual([]);
+    const now = { recallCheckedAt: new Date().toISOString() };
+    expect(findProhibitedClaims(recallSearchStatement(now, false))).toEqual([]);
+    expect(findProhibitedClaims(recallSearchStatement(now, true))).toEqual([]);
     expect(findProhibitedClaims(recallSearchStatement(null, false))).toEqual([]);
   });
 
@@ -44,19 +76,19 @@ describe("recallSearchStatement", () => {
   // says: a search ran and found no match, not that the product is not recalled.
   it("names the product without changing what the sentence claims", () => {
     expect(
-      recallSearchStatement("2026-07-28T10:00:00Z", false, "Hape Rainbow Bead Abacus")
+      recallSearchStatement(LEGACY, false, "Hape Rainbow Bead Abacus")
     ).toBe(
-      "No matching CPSC recall was located for Hape Rainbow Bead Abacus as of 2026-07-28."
+      "No matching CPSC recall was located for Hape Rainbow Bead Abacus in CPSC records published from 2026-01-29 to 2026-07-28."
     );
-    const positive = recallSearchStatement("2026-07-28T10:00:00Z", true, "Skwish Rattle");
+    const positive = recallSearchStatement(LEGACY, true, "Skwish Rattle");
     expect(positive).toMatch(/^A matching CPSC recall was located for Skwish Rattle as of 2026-07-28\./);
     expect(positive).toMatch(/official notice/i);
   });
 
   it("leaves no dangling 'for' when the subject is blank", () => {
     for (const subject of [undefined, null, "", "   "]) {
-      expect(recallSearchStatement("2026-07-28T10:00:00Z", false, subject)).toBe(
-        "No matching CPSC recall was located as of 2026-07-28."
+      expect(recallSearchStatement(LEGACY, false, subject)).toBe(
+        "No matching CPSC recall was located in CPSC records published from 2026-01-29 to 2026-07-28."
       );
     }
   });

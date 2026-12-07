@@ -24,6 +24,13 @@
  * reappear.
  */
 
+// Relative, not "@/": plain-node scripts import this module under tsx.
+import {
+  claimableSearchWindow,
+  recordedSearchWindow,
+  type StoredRecallSearch,
+} from "../recalls/search-window";
+
 /**
  * How SafeNest describes its own review work. Accurate and restrained: the
  * research is real and genuinely useful, it simply is not expert or laboratory
@@ -321,8 +328,25 @@ export function certificationAttributionSentence(
 }
 
 /**
- * How to describe the result of a recall lookup. The date matters: a recall
- * search is only true as of when it ran.
+ * How to describe the result of a recall lookup. The window matters: a recall
+ * search only covers the CPSC records it actually searched.
+ *
+ * `search` is the review's stored recall state (`RECALL_STATE_PROJECTION`):
+ * `recallSearchFrom`/`recallSearchTo` record the window the last clean search
+ * covered, and reviews stamped before those fields existed read as
+ * `[date(recallCheckedAt) - 180 days, date(recallCheckedAt)]`, which is what that
+ * search covered. Every date comes from those stored records, never from render
+ * time.
+ *
+ *  - No match: "No matching CPSC recall was located in CPSC records published
+ *    from <from> to <to>." The window is narrowed to the most recent run of days
+ *    holding no pending match candidate's recall date, so an unresolved lead is
+ *    never covered by a "no match" sentence (`claimableSearchWindow`).
+ *  - Match on file (`matchFound`: the active flag or an owner-confirmed match):
+ *    "A matching CPSC recall was located as of <to>. See the official notice
+ *    for instructions.", dated by the recorded window's end.
+ *  - No search recorded, or no candidate-free day left: "No recall search has
+ *    been recorded for this product yet."
  *
  * `subject` names the product inside the sentence rather than beside it, for
  * contexts that carry no surrounding product heading — chiefly the review page's
@@ -332,30 +356,29 @@ export function certificationAttributionSentence(
  * is the audited phrasing for the claim, it is rendered in the page body too, and
  * the two must not be able to drift apart.
  *
- * The wording is unchanged with no subject, so every existing caller renders
- * exactly as before. Note what the sentence does and does not say: a search ran
- * on a date and found no match. It does not say the product is not recalled, and
- * absence of a match is not evidence of safety.
+ * Note what the sentence does and does not say: a search of a stated window found
+ * no match. It does not say the product is not recalled, and absence of a match
+ * is not evidence of safety.
  */
 export function recallSearchStatement(
-  checkedAt: Date | string | null | undefined,
+  search: StoredRecallSearch | null | undefined,
   matchFound: boolean,
   subject?: string | null
 ): string {
-  if (!checkedAt) {
-    return "No recall search has been recorded for this product yet.";
-  }
-  const date = new Date(checkedAt);
-  if (Number.isNaN(date.getTime())) {
-    return "No recall search has been recorded for this product yet.";
-  }
-  const iso = date.toISOString().slice(0, 10);
+  const noRecord = "No recall search has been recorded for this product yet.";
   // "for the Hape Rainbow Bead Abacus", or nothing at all. A blank or
   // whitespace-only subject must not leave a dangling "for" in the sentence.
   const named = subject?.trim() ? ` for ${subject.trim()}` : "";
-  return matchFound
-    ? `A matching CPSC recall was located${named} as of ${iso}. See the official notice for instructions.`
-    : `No matching CPSC recall was located${named} as of ${iso}.`;
+  if (matchFound) {
+    const recorded = recordedSearchWindow(search);
+    return recorded
+      ? `A matching CPSC recall was located${named} as of ${recorded.to}. See the official notice for instructions.`
+      : noRecord;
+  }
+  const w = claimableSearchWindow(search);
+  return w
+    ? `No matching CPSC recall was located${named} in CPSC records published from ${w.from} to ${w.to}.`
+    : noRecord;
 }
 
 /** The score is an editorial tool, never a certification. */

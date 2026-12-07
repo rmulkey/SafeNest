@@ -49,6 +49,7 @@ import {
   recallSearchStatement,
 } from "@/lib/content/evidence";
 import { formatAgeRange } from "@/lib/content/format-age";
+import type { StoredRecallSearch } from "@/lib/recalls/search-window";
 
 /**
  * Snippet budget. Google truncates display around here and
@@ -60,9 +61,13 @@ export interface ReviewDescriptionInput {
   productName: string;
   safetyScore?: number | null;
   ageRange?: { minMonths: number; maxMonths: number } | null;
+  /** A matching recall is on file: the active flag or an owner-confirmed match. */
   hasActiveRecall?: boolean | null;
-  /** When the CPSC recall check for this product last ran. */
-  recallCheckedAt?: string | null;
+  /**
+   * The review's stored recall search (RECALL_STATE_PROJECTION), the same
+   * record the page body's recall sentence reads.
+   */
+  recallSearch?: StoredRecallSearch | null;
 }
 
 /** Character count, counting astral characters once, as audit-onpage.mjs does. */
@@ -73,22 +78,21 @@ function charCount(text: string): number {
 /**
  * The recall answer the description opens with.
  *
- * A product with an active recall leads with the recall in full, including the
- * instruction to read the official notice. The product is named inside that
- * sentence only when the whole sentence still fits the budget: with a long
- * product name the part that would get truncated away is the instruction, and
+ * A product with a matching recall on file leads with the recall in full,
+ * including the instruction to read the official notice; any other product leads
+ * with the searched window. The product is named inside the sentence only when
+ * the whole sentence still fits the budget: with a long product name the part
+ * that would get truncated away is the instruction or the window's end date, and
  * dropping the product name instead is the safer loss. The title names the
  * product either way.
  */
 function recallLead(input: ReviewDescriptionInput): string {
-  const checkedAt = input.recallCheckedAt ?? null;
-  if (input.hasActiveRecall) {
-    const named = recallSearchStatement(checkedAt, true, input.productName);
-    return charCount(named) <= DESCRIPTION_MAX_CHARS
-      ? named
-      : recallSearchStatement(checkedAt, true);
-  }
-  return recallSearchStatement(checkedAt, false, input.productName);
+  const search = input.recallSearch ?? null;
+  const matchFound = Boolean(input.hasActiveRecall);
+  const named = recallSearchStatement(search, matchFound, input.productName);
+  return charCount(named) <= DESCRIPTION_MAX_CHARS
+    ? named
+    : recallSearchStatement(search, matchFound);
 }
 
 /**

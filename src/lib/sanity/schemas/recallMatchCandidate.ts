@@ -43,10 +43,24 @@ export const recallMatchCandidate = defineType({
       type: "string",
     }),
     defineField({
+      name: "recallDate",
+      title: "CPSC Recall Date",
+      type: "date",
+      readOnly: true,
+    }),
+    defineField({
       name: "officialNoticeUrl",
       title: "Official CPSC Notice",
       type: "url",
       description: "Open this to adjudicate the match against the real notice.",
+    }),
+    defineField({
+      name: "cpscDescription",
+      title: "CPSC Description",
+      type: "text",
+      readOnly: true,
+      description:
+        "CPSC's Description field, verbatim. Quoted on the review when the match is confirmed.",
     }),
     defineField({
       name: "review",
@@ -77,6 +91,13 @@ export const recallMatchCandidate = defineType({
       readOnly: true,
     }),
     defineField({
+      name: "source",
+      title: "Queued By",
+      type: "string",
+      readOnly: true,
+      description: "Which search queued this candidate, e.g. nightly-sync.",
+    }),
+    defineField({
       name: "reviewedBy",
       title: "Adjudicated By",
       type: "string",
@@ -86,6 +107,12 @@ export const recallMatchCandidate = defineType({
       name: "reviewedAt",
       title: "Adjudicated At",
       type: "datetime",
+    }),
+    defineField({
+      name: "resolutionNote",
+      title: "Resolution Note",
+      type: "text",
+      description: "Why the candidate was confirmed, rejected or dismissed.",
     }),
   ],
   preview: {

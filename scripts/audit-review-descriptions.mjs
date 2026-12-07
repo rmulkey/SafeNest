@@ -11,9 +11,11 @@
  *     lookup result and so does the body; if they are ever built from different
  *     data or different wording, a page can tell Google one thing and the reader
  *     another. This compares them per page.
- *  2. The snippet can overreach. "No matching CPSC recall was located as of
- *     <date>" is a search result. "Not recalled", "recall-free" or "safe" are
- *     claims SafeNest cannot support. This fails on any of them.
+ *  2. The snippet can overreach. "No matching CPSC recall was located in CPSC
+ *     records published from <from> to <to>" is a search result. "Not
+ *     recalled", "recall-free" or "safe" are claims SafeNest cannot support.
+ *     This fails on any of them, and on the old no-match "… as of <date>" form,
+ *     which did not say which records were searched.
  *
  * It also prints the measurements the description design is judged on — length
  * distribution, how much text is shared across pages, and how many distinct
@@ -83,27 +85,37 @@ async function text(url) {
   return res.text();
 }
 
+const RECALL_SENTENCE =
+  /(No|A) matching CPSC recall was located(?: for .+?)?(?: in CPSC records published from (\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})| as of (\d{4}-\d{2}-\d{2}))/g;
+
 /**
- * The recall lookup result a page states, reduced to the two things that can
- * contradict: whether a match was found, and the date the search ran.
+ * Every recall lookup result a text states, each reduced to the things that can
+ * contradict: whether a match was found, the start of the searched window (null
+ * for the "as of" form), and the window's end date. `oldForm` marks the no-match
+ * "as of <date>" sentence, which does not say which records were searched.
  */
-function recallFact(haystack) {
-  const found = haystack.match(
-    /(No|A) matching CPSC recall was located(?: for .+?)? as of (\d{4}-\d{2}-\d{2})/
-  );
-  if (found) {
-    return { match: found[1] === "A", date: found[2] };
-  }
+function recallFacts(haystack) {
+  const facts = [...haystack.matchAll(RECALL_SENTENCE)].map((m) => ({
+    match: m[1] === "A",
+    from: m[2] ?? null,
+    date: m[3] ?? m[4],
+    oldForm: m[1] === "No" && m[4] !== undefined,
+  }));
   if (haystack.includes("No recall search has been recorded")) {
-    return { match: false, date: null };
+    facts.push({ match: false, from: null, date: null, oldForm: false });
   }
-  return null;
+  return facts;
 }
 
+const sameFact = (a, b) =>
+  a.match === b.match && a.from === b.from && a.date === b.date;
+
 const describeFact = (f) =>
-  f === null
-    ? "no recall statement"
-    : `${f.match ? "match" : "no match"} as of ${f.date ?? "never checked"}`;
+  f.date === null
+    ? "no recall search recorded"
+    : f.from
+      ? `${f.match ? "match" : "no match"} from ${f.from} to ${f.date}`
+      : `${f.match ? "match" : "no match"} as of ${f.date}`;
 
 /** Longest substring present in every description. */
 function longestCommonSubstring(list) {
@@ -216,12 +228,19 @@ async function main() {
         }
       }
 
-      // The snippet must answer the recall question, and answer it the way the
-      // page body does.
-      const descFact = recallFact(description);
+      // The snippet must answer the recall question, and answer it the way
+      // every recall sentence in the page body does.
+      const descFacts = recallFacts(description);
+      const descFact = descFacts[0] ?? null;
       if (descFact === null) {
         findings.push(`${slug}: description states no recall lookup result`);
       } else {
+        if (descFacts.length > 1) {
+          findings.push(`${slug}: description states ${descFacts.length} recall lookup results`);
+        }
+        if (descFacts.some((f) => f.oldForm)) {
+          findings.push(`${slug}: description uses the old no-match "as of <date>" form`);
+        }
         // Scripts are removed first: the streamed RSC payload repeats the
         // metadata verbatim, so leaving it in would compare the description
         // against a copy of itself instead of against the rendered page.
@@ -230,16 +249,19 @@ async function main() {
             .replace(/<script[^>]*>[\s\S]*?<\/script>/g, " ")
             .replace(/<[^>]+>/g, " ")
         );
-        const bodyFact = recallFact(bodyText);
-        if (bodyFact === null) {
+        const bodyFacts = recallFacts(bodyText);
+        if (bodyFacts.length === 0) {
           findings.push(`${slug}: page body states no recall lookup result`);
-        } else if (
-          bodyFact.match !== descFact.match ||
-          bodyFact.date !== descFact.date
-        ) {
-          findings.push(
-            `${slug}: description says ${describeFact(descFact)} but the page says ${describeFact(bodyFact)}`
-          );
+        }
+        if (bodyFacts.some((f) => f.oldForm)) {
+          findings.push(`${slug}: page body uses the old no-match "as of <date>" form`);
+        }
+        for (const bodyFact of bodyFacts) {
+          if (!sameFact(bodyFact, descFact)) {
+            findings.push(
+              `${slug}: description says ${describeFact(descFact)} but the page says ${describeFact(bodyFact)}`
+            );
+          }
         }
       }
       if (descFact && !/^(No|A) matching CPSC recall|^No recall search/.test(description)) {

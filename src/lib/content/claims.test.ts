@@ -111,7 +111,7 @@ describe("findProhibitedClaims", () => {
     const cases = [
       "Parent-researched reviews scored for safety.",
       "Manufacturer reports compliance with ASTM F963.",
-      "No matching CPSC recall was located as of 2026-07-28.",
+      "No matching CPSC recall was located in CPSC records published from 2026-06-10 to 2026-12-07.",
       "Editorial assessment based on publicly available information.",
       "Not independently laboratory tested by SafeNest.",
       "Recall data from CPSC.",

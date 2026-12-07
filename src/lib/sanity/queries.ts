@@ -1,4 +1,5 @@
 import { groq } from "next-sanity";
+import { RECALL_STATE_PROJECTION } from "@/lib/recalls/search-window";
 
 // ─── Toy Reviews ────────────────────────────────────────────────────────────────
 
@@ -50,7 +51,8 @@ export const toyReviewBySlugQuery = groq`
     // Evidence-quality fields surfaced by EvidenceDisclosure.
     reviewedBy,
     lastReviewedAt,
-    recallCheckedAt,
+    // Recall search window and match candidates behind the recall sentence.
+    ${RECALL_STATE_PROJECTION},
     publishedAt,
     // Evidence provenance per factor; absent on legacy rows and defaulted in code.
     factorEvidence,
@@ -389,7 +391,7 @@ export const blogPostBySlugQuery = groq`
       _type == "reviewPick" => {
         "review": review->{
           _id, productName, slug, brand, safetyScore, ageRange, mainImage,
-          hasActiveRecall, recallCheckedAt, affiliateLinks
+          hasActiveRecall, ${RECALL_STATE_PROJECTION}, affiliateLinks
         }
       }
     },

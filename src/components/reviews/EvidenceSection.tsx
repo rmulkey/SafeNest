@@ -13,7 +13,6 @@ import {
   NO_LAB_TESTING_NOTICE,
   certificationAttributionSentence,
   certificationClaimLabel,
-  recallSearchStatement,
   REVIEW_METHOD_SENTENCE,
 } from "@/lib/content/evidence";
 import {
@@ -55,10 +54,11 @@ export interface EvidenceSectionProps {
   certifications?: string[] | null;
   /** Where each certification claim came from, when that was recorded. */
   certificationEvidence?: Array<{ certification?: string; status?: string }> | null;
-  /** When the CPSC recall lookup for this product last ran. */
-  recallCheckedAt?: string | null;
-  /** Whether that lookup found a match. */
-  hasActiveRecall?: boolean;
+  /**
+   * The recall search sentence from `recallSearchStatement`, computed once by
+   * the page so every place on it states the same searched window.
+   */
+  recallStatement: string;
   /** Named person accountable for the editorial assessment. */
   reviewedBy?: string | null;
   publishedAt?: string | null;
@@ -124,8 +124,7 @@ export function EvidenceSection({
   storedScore,
   certifications,
   certificationEvidence,
-  recallCheckedAt,
-  hasActiveRecall = false,
+  recallStatement,
   reviewedBy,
   publishedAt,
   lastReviewedAt,
@@ -270,7 +269,7 @@ export function EvidenceSection({
           </MethodRow>
 
           <MethodRow icon={Landmark} term="Recall check">
-            {recallSearchStatement(recallCheckedAt, hasActiveRecall)} A recall is
+            {recallStatement} A recall is
             only linked to this review when the match is unambiguous. Confirm
             against the{" "}
             <a

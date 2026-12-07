@@ -21,12 +21,17 @@ import {
   isLikelyChildProduct,
   type NormalizedRecall,
 } from "./normalize";
-import { matchRecalls, type CatalogProduct } from "./match";
+import { matchRecalls, type CatalogProduct, type MatchResult } from "./match";
+import {
+  DEFAULT_LOOKBACK_DAYS,
+  nextSearchWindow,
+  type StoredRecallSearch,
+} from "./search-window";
 
 export const SYNC_STATUS_DOC_ID = "recall-sync-status";
 
-/** How far back to look on a routine run. */
-export const DEFAULT_LOOKBACK_DAYS = 180;
+/** How far back to look on a routine run. Defined in ./search-window. */
+export { DEFAULT_LOOKBACK_DAYS };
 
 export interface SyncOptions {
   /** Days of history to fetch. */
@@ -81,6 +86,45 @@ function buildRecallDoc(r: NormalizedRecall, syncedAt: string) {
     isLikelyChildProduct: isLikelyChildProduct(r),
     syncedAt,
     sourceAttribution: CPSC_ATTRIBUTION,
+  };
+}
+
+/** A match candidate's document id: one per recall number and review. */
+export function candidateDocId(recallNumber: string, productId: string): string {
+  return `recall-candidate-${recallNumber}-${productId}`.replace(
+    /[^a-zA-Z0-9-]/g,
+    "-"
+  );
+}
+
+/**
+ * A `recallMatchCandidate` awaiting human adjudication.
+ *
+ * `recallDate` lets a review's no-match sentence stop short of the lead's date
+ * while it is pending, and `cpscDescription` carries CPSC's Description field
+ * verbatim (as cleaned by normalize.ts) so a confirmed match can quote it.
+ * `source` records which search queued the candidate.
+ */
+export function buildCandidateDoc(
+  match: MatchResult,
+  recall: NormalizedRecall | undefined,
+  detectedAt: string,
+  source: string
+) {
+  return {
+    _id: candidateDocId(match.recallNumber, match.productId),
+    _type: "recallMatchCandidate" as const,
+    status: "pending" as const,
+    recallNumber: match.recallNumber,
+    recallTitle: recall?.title,
+    officialNoticeUrl: recall?.officialNoticeUrl,
+    recallDate: recall?.recallDate,
+    ...(recall?.description ? { cpscDescription: recall.description } : {}),
+    review: { _type: "reference" as const, _ref: match.productId },
+    matchEvidence: match.evidence,
+    matchScore: match.score,
+    detectedAt,
+    source,
   };
 }
 
@@ -140,8 +184,13 @@ export async function syncRecalls(
     base.skippedIncomplete = skipped;
     base.failedWindows = fetchRes.failedWindows;
 
-    const products = await client.fetch<CatalogProduct[]>(
-      `*[_type == "toyReview"]{_id, productName, brand, "slug": slug.current}`
+    const products = await client.fetch<
+      Array<
+        CatalogProduct &
+          Pick<StoredRecallSearch, "recallSearchFrom" | "recallSearchTo">
+      >
+    >(
+      `*[_type == "toyReview"]{_id, productName, brand, "slug": slug.current, recallSearchFrom, recallSearchTo}`
     );
     const { confirmed, needsReview } = matchRecalls(products, relevant);
     base.confirmedMatches = confirmed.length;
@@ -179,16 +228,23 @@ export async function syncRecalls(
     base.persisted = relevant.length;
 
     // Record that every product in the catalog was compared against this recall
-    // set, and when. This is what lets a review page state "No matching CPSC
-    // recall was located as of <date>" truthfully instead of staying silent —
-    // silence reads as reassurance. Only written on a clean fetch, so a partial
-    // run cannot imply a complete check.
+    // set, when, and which CPSC records the set covered. This is what lets a
+    // review page state "No matching CPSC recall was located in CPSC records
+    // published from <from> to <to>" truthfully instead of staying silent —
+    // silence reads as reassurance. The window is written in the same patch as
+    // recallCheckedAt and merges with a stored window it touches, so an earlier
+    // full-history start survives the nightly run. Only written on a clean
+    // fetch, so a partial run cannot imply a complete check.
     const confirmedIds = new Set(confirmed.map((m) => m.productId));
     if (fetchRes.failedWindows.length === 0) {
+      const run = { from: since, to: toIsoDate(now) };
       await commitChunked(client, products, (tx, p) => {
+        const window = nextSearchWindow(p, run);
         tx.patch(p._id, {
           set: {
             recallCheckedAt: syncedAt,
+            recallSearchFrom: window.from,
+            recallSearchTo: window.to,
             ...(confirmedIds.has(p._id) ? { hasActiveRecall: true } : {}),
           },
         });
@@ -204,21 +260,7 @@ export async function syncRecalls(
     // Queue uncertain matches for human adjudication (idempotent by key).
     await commitChunked(client, needsReview, (tx, m) => {
       const recall = relevant.find((r) => r.recallNumber === m.recallNumber);
-      tx.createIfNotExists({
-        _id: `recall-candidate-${m.recallNumber}-${m.productId}`.replace(
-          /[^a-zA-Z0-9-]/g,
-          "-"
-        ),
-        _type: "recallMatchCandidate",
-        status: "pending",
-        recallNumber: m.recallNumber,
-        recallTitle: recall?.title,
-        officialNoticeUrl: recall?.officialNoticeUrl,
-        review: { _type: "reference", _ref: m.productId },
-        matchEvidence: m.evidence,
-        matchScore: m.score,
-        detectedAt: syncedAt,
-      });
+      tx.createIfNotExists(buildCandidateDoc(m, recall, syncedAt, "nightly-sync"));
     });
 
     const allWindowsOk = fetchRes.failedWindows.length === 0;
@@ -282,15 +324,16 @@ const TRANSACTION_CHUNK = 50;
  * A transaction is all-or-nothing, so a chunk either lands completely or not at
  * all. That is a change from the previous behaviour, where a mid-loop failure
  * left some products stamped and others not. Atomic is the safer direction here:
- * `recallCheckedAt` is what licenses a review page to say "no matching CPSC
- * recall was located as of <date>", and a half-stamped catalogue means some pages
+ * `recallCheckedAt` and the search window written with it are what license a
+ * review page to say "no matching CPSC recall was located in CPSC records
+ * published from <from> to <to>", and a half-stamped catalogue means some pages
  * make that claim on the back of a run that never finished.
  *
  * `visibility: "async"` is used because nothing downstream reads these documents
  * back within the same request, and waiting for query visibility is most of the
  * latency.
  */
-async function commitChunked<T>(
+export async function commitChunked<T>(
   client: SanityClient,
   items: readonly T[],
   add: (tx: Transaction, item: T) => void

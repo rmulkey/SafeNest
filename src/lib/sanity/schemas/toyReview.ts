@@ -316,6 +316,22 @@ export const toyReview = defineType({
         "When a CPSC recall lookup last ran for this product. A recall search is only true as of the date it ran.",
     }),
     defineField({
+      name: "recallSearchFrom",
+      title: "Recall search window start",
+      type: "date",
+      readOnly: true,
+      description:
+        "Earliest CPSC recall date covered by the last recall search. Written by the CPSC sync and the full-history search, in the same patch as Recall Last Checked At; the review page's recall sentence states this window.",
+    }),
+    defineField({
+      name: "recallSearchTo",
+      title: "Recall search window end",
+      type: "date",
+      readOnly: true,
+      description:
+        "Latest CPSC recall date covered by the last recall search. Written by the CPSC sync and the full-history search, in the same patch as Recall Last Checked At.",
+    }),
+    defineField({
       name: "publishedAt",
       title: "Published At",
       type: "datetime",

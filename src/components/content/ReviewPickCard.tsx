@@ -6,6 +6,11 @@ import { RecallFlag } from "@/components/recalls/RecallFlag";
 import { manufacturerAgeGuidance } from "@/lib/content/format-age";
 import { recallSearchStatement } from "@/lib/content/evidence";
 import { sellerTip, type StoredAffiliateLink } from "@/lib/affiliate/hand-verified";
+import {
+  recallMatchOnFile,
+  type PastRecall,
+  type PendingRecallRef,
+} from "@/lib/recalls/search-window";
 
 /** Fallback tag for legacy links stored without one. */
 const AMAZON_TAG = "safeneststore-20";
@@ -20,7 +25,12 @@ export interface ReviewPickData {
   ageRange?: { minMonths: number; maxMonths: number };
   mainImage?: { asset: { _ref: string }; alt?: string } | null;
   hasActiveRecall?: boolean;
+  /** RECALL_STATE_PROJECTION fields, read by recallSearchStatement. */
   recallCheckedAt?: string | null;
+  recallSearchFrom?: string | null;
+  recallSearchTo?: string | null;
+  pendingRecalls?: PendingRecallRef[] | null;
+  pastRecalls?: PastRecall[] | null;
   affiliateLinks?: StoredAffiliateLink[] | null;
 }
 
@@ -113,7 +123,7 @@ export function ReviewPickCard({
             </p>
           )}
           <p className="mt-1 text-xs text-muted-foreground">
-            {recallSearchStatement(review.recallCheckedAt, Boolean(review.hasActiveRecall))}
+            {recallSearchStatement(review, recallMatchOnFile(review))}
           </p>
           {review.hasActiveRecall && (
             <p className="mt-2">

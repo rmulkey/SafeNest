@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { EvidenceSection } from "./EvidenceSection";
 import { assessSafety } from "@/lib/scoring/assess-safety";
+import { recallSearchStatement } from "@/lib/content/evidence";
 import type { EvidenceStatus } from "@/lib/scoring/evidence-status";
 
 /**
@@ -63,8 +64,10 @@ function render(
           ? ["ASTM F963"]
           : overrides.certifications
       }
-      recallCheckedAt={overrides.recallCheckedAt ?? "2026-07-28T12:00:00.000Z"}
-      hasActiveRecall={false}
+      recallStatement={recallSearchStatement(
+        { recallCheckedAt: overrides.recallCheckedAt ?? "2026-07-28T12:00:00.000Z" },
+        false
+      )}
       reviewedBy="Vanessa Mulkey"
       publishedAt="2026-01-05T00:00:00.000Z"
       lastReviewedAt="2026-07-01T00:00:00.000Z"
