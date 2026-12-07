@@ -24,6 +24,12 @@
  * says "Loading". That is the signature of content that only exists after
  * client-side hydration, which a crawler may never see.
  *
+ * CPSC quotes (F-04). /recalls republishes CPSC hazard and remedy text
+ * verbatim, and CPSC itself writes "CPSC-approved" (e.g. an ATV action plan).
+ * That text must not be edited. RecallList marks it with
+ * data-quote-source="cpsc", and only the rule tagged exemptCpscQuotes reads the
+ * page with those elements removed. Every other rule still reads them.
+ *
  * Usage:
  *   node scripts/audit-stale-claims.mjs                       # live site
  *   node scripts/audit-stale-claims.mjs http://localhost:3114 # local build
@@ -50,7 +56,9 @@ const FORBIDDEN = [
   [/safety[\s-]*tested/i, "nothing is safety tested"],
   [/certified\s+(safe|by\s+safenest)/i, "SafeNest certifies nothing"],
   [/(guaranteed|proven|completely)\s+safe/i, "safety is never guaranteed"],
-  [/cpsc[\s-]*approved/i, "the CPSC approves nothing"],
+  // Evaluated without CPSC-quoted elements: CPSC's own wording is republished
+  // verbatim and is not SafeNest claiming approval (F-04).
+  [/cpsc[\s-]*approved/i, "the CPSC approves nothing", { exemptCpscQuotes: true }],
   [/\bsafenest\s+approved\b/i, "SafeNest approves nothing"],
   [/aggregate\s*rating/i, "an editorial score is not a customer rating"],
   // Copy-integrity review, 2026-12-07 (G-03, G-05 to G-08, G-14). Each of these
@@ -145,6 +153,31 @@ const text = (html) =>
     .replace(/\s+/g, " ")
     .trim();
 
+/** Remove elements RecallList marks as verbatim CPSC text (F-04). */
+const stripCpscQuotes = (html) =>
+  html.replace(
+    /<(dd|p|span|div|blockquote)\b[^>]*\bdata-quote-source="cpsc"[^>]*>[\s\S]*?<\/\1>/gi,
+    " "
+  );
+
+function surfacesOf(raw) {
+  return {
+    visible: text(raw),
+    meta: [
+      raw.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "",
+      raw.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? "",
+      raw.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i)?.[1] ?? "",
+      raw.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i)?.[1] ?? "",
+    ].join(" | "),
+    jsonld: [...raw.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)]
+      .map((m) => m[1])
+      .join(" "),
+    // The raw body minus the RSC flight payload. The payload repeats visible copy
+    // as JSON, so scanning it as well would double-report every finding.
+    raw: strip(raw),
+  };
+}
+
 async function routesToCheck() {
   const res = await fetch(`${BASE}/sitemap.xml`);
   if (!res.ok) throw new Error(`sitemap.xml -> HTTP ${res.status}`);
@@ -195,23 +228,11 @@ async function checkRoute(path) {
   }
   const raw = await res.text();
 
-  const surfaces = {
-    visible: text(raw),
-    meta: [
-      raw.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "",
-      raw.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? "",
-      raw.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i)?.[1] ?? "",
-      raw.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i)?.[1] ?? "",
-    ].join(" | "),
-    jsonld: [...raw.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)]
-      .map((m) => m[1])
-      .join(" "),
-  };
-  // The raw body minus the RSC flight payload. The payload repeats visible copy
-  // as JSON, so scanning it as well would double-report every finding.
-  surfaces.raw = strip(raw);
+  const allSurfaces = surfacesOf(raw);
+  const cpscFreeSurfaces = surfacesOf(stripCpscQuotes(raw));
 
-  for (const [pattern, reason] of FORBIDDEN) {
+  for (const [pattern, reason, opts] of FORBIDDEN) {
+    const surfaces = opts?.exemptCpscQuotes ? cpscFreeSurfaces : allSurfaces;
     for (const [surface, content] of Object.entries(surfaces)) {
       // Every occurrence, not just the first — a page can state a disclaimer and
       // still make the claim elsewhere.

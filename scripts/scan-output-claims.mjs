@@ -13,6 +13,21 @@
  * source pass reads every opengraph-image.tsx / twitter-image.tsx under src/app
  * against the same rules.
  *
+ * CPSC quotes (F-04). /recalls republishes CPSC hazard and remedy text
+ * verbatim, and some of it says "CPSC-approved" (e.g. an ATV action plan). That
+ * is CPSC's wording, must not be edited, and is not SafeNest claiming approval.
+ * RecallList marks those elements with data-quote-source="cpsc"; only the
+ * "cpsc approved" / "cpsc-approved" phrases are evaluated with those elements
+ * (and the self.__next_f flight scripts, which repeat them as JSON) removed.
+ * Every other phrase still scans the full HTML, quotes included.
+ *
+ * Joined text (G-09). In this build a multi-line JSX text node that follows an
+ * {expression} and contains an HTML entity (&copy;, &apos;) loses its leading
+ * space, so "© 2026 SafeNest" rendered as "© 2026SafeNest". React separates
+ * adjacent text nodes with <!-- -->, so a word character or punctuation right
+ * before that marker and a letter right after it is text that reads joined.
+ * Each one is reported as a "joined-text" violation with a 40-character excerpt.
+ *
  * Usage:
  *   node scripts/scan-output-claims.mjs                      # live site
  *   node scripts/scan-output-claims.mjs http://localhost:3000 # local prod build
@@ -167,10 +182,37 @@ async function fetchText(url) {
   return null;
 }
 
+/**
+ * Phrases evaluated with CPSC-quoted elements removed (F-04). CPSC approves
+ * nothing, so SafeNest must never say it does, but CPSC's own recall text uses
+ * the phrase and is republished unedited.
+ */
+const CPSC_QUOTE_EXEMPT = new Set(["cpsc approved", "cpsc-approved"]);
+const GENERAL_PHRASES = FORBIDDEN.filter((p) => !CPSC_QUOTE_EXEMPT.has(p));
+const CPSC_RULE_PHRASES = FORBIDDEN.filter((p) => CPSC_QUOTE_EXEMPT.has(p));
+
+/** Remove elements RecallList marks as verbatim CPSC text. */
+function stripCpscQuotes(html) {
+  return html.replace(
+    /<(dd|p|span|div|blockquote)\b[^>]*\bdata-quote-source="cpsc"[^>]*>[\s\S]*?<\/\1>/gi,
+    " "
+  );
+}
+
+/** Remove the RSC flight payload, which repeats rendered text as JSON. */
+function stripFlightScripts(html) {
+  return html.replace(/<script\b[^>]*>\s*self\.__next_f[\s\S]*?<\/script>/gi, " ");
+}
+
+/** Collapse RSC escaping and whitespace so multi-line JSX prose reads contiguously. */
+function flatten(text) {
+  return text.replace(/\\n|\\"/g, " ").replace(/\s+/g, " ");
+}
+
 /** Forbidden phrases in already lowercased, whitespace-flattened text. */
-function findForbidden(lower) {
+function findForbidden(lower, phrases = FORBIDDEN) {
   const hits = [];
-  for (const phrase of FORBIDDEN) {
+  for (const phrase of phrases) {
     let from = 0;
     for (;;) {
       const idx = lower.indexOf(phrase, from);
@@ -187,6 +229,20 @@ function findForbidden(lower) {
   return [...new Set(hits)];
 }
 
+/** G-09: adjacent text nodes that render with no space between them. */
+function findJoinedText(html) {
+  if (!/<html[\s>]/i.test(html)) return [];
+  const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ");
+  const hits = [];
+  for (const m of body.matchAll(/[\w.,;:)]<!-- -->[A-Za-z(]/g)) {
+    const excerpt = body
+      .slice(Math.max(0, m.index - 16), m.index + 24)
+      .replace(/\s+/g, " ");
+    hits.push(`joined-text: "${excerpt}"`);
+  }
+  return hits;
+}
+
 let violations = 0;
 let scanned = 0;
 
@@ -198,9 +254,14 @@ for (const path of PATHS) {
     continue;
   }
   scanned++;
-  // Collapse RSC escaping and whitespace so multi-line JSX prose reads contiguously.
-  const flat = html.replace(/\\n|\\"/g, " ").replace(/\s+/g, " ");
-  const unique = findForbidden(flat.toLowerCase());
+  const unique = [
+    ...findForbidden(flatten(html).toLowerCase(), GENERAL_PHRASES),
+    ...findForbidden(
+      flatten(stripCpscQuotes(stripFlightScripts(html))).toLowerCase(),
+      CPSC_RULE_PHRASES
+    ),
+    ...findJoinedText(html),
+  ];
   violations += unique.length;
   console.log(
     `  ${path.padEnd(52)} ${unique.length === 0 ? "CLEAN" : "VIOLATIONS: " + unique.join(", ")}`
