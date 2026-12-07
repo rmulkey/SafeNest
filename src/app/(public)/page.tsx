@@ -283,7 +283,7 @@ export default async function HomePage() {
       <section className="py-16 mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <div className="flex items-baseline justify-between mb-8">
           <h2 className="text-2xl font-semibold text-foreground">
-            Top-Rated Safe Toys
+            Highest-Scoring Toys
           </h2>
           <Link
             href="/reviews"

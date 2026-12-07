@@ -192,9 +192,11 @@ export default async function BuyingGuidePage({
 
       {guide.reviews && guide.reviews.length > 0 && (
         <section>
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-foreground">
+          <h2 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
             Referenced Toy Reviews
           </h2>
+          {/* One disclosure for the page, before the buy buttons below (F-05). */}
+          <AffiliateDisclosure className="mb-6" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {guide.reviews.map((review) => {
               const link = review.affiliateLinks?.[0]
@@ -265,8 +267,6 @@ export default async function BuyingGuidePage({
               )
             })}
           </div>
-          {/* One disclosure for the page, adjacent to the buy buttons above. */}
-          <AffiliateDisclosure className="mt-4" />
         </section>
       )}
 

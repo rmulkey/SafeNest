@@ -36,7 +36,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
     slug: "first-birthday-gifts",
     title: "Best First Birthday Gifts",
     description:
-      "Safe, developmental first birthday gift ideas for 1-year-olds — safety-scored and recall-checked by SafeNest Toys.",
+      "Developmental first birthday gift ideas for 1-year-olds — safety-scored and recall-checked by SafeNest Toys.",
     intro:
       "A first birthday sits in the middle of this window rather than at its start, and the toy aisle splits those months awkwardly: the labels below begin anywhere from three months and run to two years. The manufacturer's own labelling is the guidance to buy from — ours orders the list, it does not replace the box.",
     minMonths: 9,
@@ -47,7 +47,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
     slug: "baby-shower-gifts",
     title: "Best Baby Shower Gifts",
     description:
-      "Thoughtful, safe baby shower gift ideas for newborns and infants — safety-scored and developmentally reviewed by SafeNest Toys.",
+      "Thoughtful baby shower gift ideas for newborns and infants — safety-scored and developmentally reviewed by SafeNest Toys.",
     intro:
       "Buying for a newborn is mostly about materials and mouthing, because that is what a baby will do with anything you hand them. Every pick here is labelled by its manufacturer for part or all of the first nine months, and most run to a year or beyond. Check the box regardless: the manufacturer's guidance beats ours.",
     minMonths: 0,
@@ -69,7 +69,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
     slug: "gifts-for-2-year-olds",
     title: "Best Gifts for 2-Year-Olds",
     description:
-      "Safe, developmental gift ideas for 2-year-olds — safety-scored and recall-checked by SafeNest Toys.",
+      "Developmental gift ideas for 2-year-olds — safety-scored and recall-checked by SafeNest Toys.",
     intro:
       "Two is the age where a toy either gets played with daily or ignored entirely, and it is hard to predict which from the box. Every pick carries a manufacturer age label overlapping twenty-four to thirty-six months, and the ones aimed squarely at that span come first.",
     minMonths: 24,
@@ -91,7 +91,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
     slug: "gifts-for-3-year-olds",
     title: "Best Gifts for 3-Year-Olds",
     description:
-      "Safe, developmental gift ideas for 3-year-olds — safety-scored and recall-checked by SafeNest Toys.",
+      "Developmental gift ideas for 3-year-olds — safety-scored and recall-checked by SafeNest Toys.",
     intro:
       "Three is when a child has the grip and the patience to finish what they started, so hammering, threading and sorting toys stop being frustrating and start being the point. Every pick's manufacturer age label reaches into the year between three and four, though most span wider than that — the range printed on each review is the one to go by.",
     minMonths: 36,
@@ -102,7 +102,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
     slug: "gifts-for-4-to-6-year-olds",
     title: "Best Gifts for 4- to 6-Year-Olds",
     description:
-      "Safe, developmental gift ideas for 4-, 5- and 6-year-olds — safety-scored and recall-checked by SafeNest Toys.",
+      "Developmental gift ideas for 4-, 5- and 6-year-olds — safety-scored and recall-checked by SafeNest Toys.",
     intro:
       "Four to six is a long stretch to buy for, and the same child who wants a sand table in the garden wants a hundred-piece building set indoors. These picks all carry a manufacturer age label spanning most of those years, so the toy should still get used a birthday or two later.",
     minMonths: 48,
@@ -113,7 +113,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
     slug: "gifts-for-school-age-kids",
     title: "Best Gifts for School-Age Kids",
     description:
-      "Safe, developmental gift ideas for 6- to 8-year-olds — safety-scored and recall-checked by SafeNest Toys.",
+      "Developmental gift ideas for 6- to 8-year-olds — safety-scored and recall-checked by SafeNest Toys.",
     intro:
       "By six, most of the toy aisle is aimed at someone younger, and what still holds up tends to be open-ended: blocks, tiles, and sets with no single right answer. Fewer of our reviews reach these ages than the toddler bands, so this list is shorter on options. Every pick carries a manufacturer age label that extends this far.",
     minMonths: 72,

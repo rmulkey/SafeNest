@@ -6,12 +6,12 @@ import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { SITE_URL } from "@/lib/seo/site-config";
 
 export const metadata: Metadata = {
-  title: "Toy Gift Guides — Safe Gift Ideas by Occasion | SafeNest Toys",
+  title: "Toy Gift Guides — Gift Ideas by Age and Occasion | SafeNest Toys",
   description:
     "Developmental toy gift ideas for first birthdays, baby showers, holidays, and more — every pick has a SafeNest editorial safety assessment and a recall check.",
   alternates: { canonical: `${SITE_URL}/gift-guides` },
   ...generateOpenGraphMeta({
-    title: "Toy Gift Guides — Safe Gift Ideas by Occasion | SafeNest Toys",
+    title: "Toy Gift Guides — Gift Ideas by Age and Occasion | SafeNest Toys",
     description:
       "Developmental toy gift ideas for first birthdays, baby showers, holidays, and more — every pick has a SafeNest editorial safety assessment and a recall check.",
     url: `${SITE_URL}/gift-guides`,
@@ -28,13 +28,12 @@ export default async function GiftGuidesHubPage() {
     <div className="mx-auto max-w-4xl px-4 py-10">
       <header className="mb-8 text-center">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-          Safe Toy Gift Guides
+          Toy Gift Guides
         </h1>
         <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-          Shopping for a little one? Every gift in these guides has been
-          given a SafeNest editorial safety assessment, checked against publicly available recall information, and reviewed for
-          developmental value — so you can give something both delightful and
-          genuinely safe.
+          Shopping for a little one? Every gift in these guides has a SafeNest
+          editorial safety assessment, a check against publicly available
+          recall information, and a look at its developmental value.
         </p>
       </header>
 

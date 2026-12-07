@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
-import { SITE_URL } from "@/lib/seo/site-config";
+import Link from "next/link";
+import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/seo/site-config";
 
 /**
  * Date this methodology text was last substantively revised.
@@ -9,7 +11,7 @@ import { SITE_URL } from "@/lib/seo/site-config";
  * request time. Rendering `new Date()` here would claim the methodology was
  * updated on every page view. Bump this when the methodology actually changes.
  */
-export const METHODOLOGY_LAST_UPDATED = "2026-07-28";
+export const METHODOLOGY_LAST_UPDATED = "2026-12-07";
 
 export const metadata: Metadata = {
   title: "Transparency - Scoring Methodology | SafeNest Toys",
@@ -273,9 +275,9 @@ export default function TransparencyPage() {
           </li>
           <li>
             Affiliate relationships never influence scores. Corrections can be
-            submitted through our{" "}
-            <a href="/contact" className="text-primary-600 underline">
-              contact form
+            emailed to us at{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-600 underline">
+              {CONTACT_EMAIL}
             </a>
             .
           </li>
@@ -310,6 +312,25 @@ export default function TransparencyPage() {
           Scores are editorial assessments. They are not certifications,
           guarantees, or approvals, and they are not a substitute for the
           manufacturer&apos;s instructions or an official recall notice.
+        </p>
+      </section>
+
+      {/*
+        Affiliate disclosure. Every "Affiliate disclosure" link on the site (the
+        footer, two per review, /privacy and /terms) points here, and until
+        2026-12-07 nothing on this page had this id (F-06).
+      */}
+      <section id="affiliate" aria-labelledby="affiliate-heading" className="mb-12 scroll-mt-28">
+        <h2 id="affiliate-heading" className="text-2xl font-semibold text-foreground mb-4">
+          Affiliate disclosure
+        </h2>
+        <AffiliateDisclosure className="text-sm" />
+        <p className="mt-3 text-base text-muted-foreground leading-relaxed">
+          The full explanation is in our{" "}
+          <Link href="/terms#affiliate" className="text-primary-600 underline">
+            terms
+          </Link>
+          .
         </p>
       </section>
 
@@ -376,7 +397,8 @@ export default function TransparencyPage() {
           Data Sources
         </h2>
         <p className="text-base text-muted-foreground leading-relaxed mb-4">
-          Our assessments draw from multiple authoritative sources:
+          These are the sources we read when we assess a toy. We do not confirm
+          that a toy meets any standard listed here.
         </p>
         <ul className="space-y-2 text-base text-muted-foreground list-disc pl-6">
           <li>
@@ -384,25 +406,19 @@ export default function TransparencyPage() {
             U.S. Consumer Product Safety Commission official recall listings
           </li>
           <li>
-            <strong className="text-foreground">ASTM F963 Standards</strong> —
-            Standard Consumer Safety Specification for Toy Safety
+            <strong className="text-foreground">ASTM F963</strong> — the U.S.
+            Standard Consumer Safety Specification for Toy Safety, read to
+            understand what a certification claim refers to
           </li>
           <li>
-            <strong className="text-foreground">EN-71 Standards</strong> —
-            European toy safety standards for mechanical, physical, and chemical
-            properties
-          </li>
-          <li>
-            <strong className="text-foreground">
-              Manufacturer Disclosures
-            </strong>{" "}
-            — Published material safety data sheets and certifications
+            <strong className="text-foreground">EN 71</strong> — the European
+            toy safety standard, read for the same reason
           </li>
           <li>
             <strong className="text-foreground">
-              Developmental Psychology Research
+              Manufacturer and retailer listings
             </strong>{" "}
-            — Peer-reviewed studies on play and child development
+            — the materials, age labels and certification claims they publish
           </li>
         </ul>
       </section>

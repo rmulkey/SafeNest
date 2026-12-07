@@ -73,12 +73,12 @@ describe("buildRoundupPost", () => {
     expect(post).toBeNull();
   });
 
-  it("uses a hooked 'Top N Child-Safe' title stamped with month and year", () => {
+  it("uses a hooked 'Top N Highest-Scoring' title stamped with month and year", () => {
     // The month is included deliberately: the same category recurs every few
     // weeks, and a bare year produced byte-identical titles that competed with
     // each other in search.
     const post = buildRoundupPost(TOPIC, makeProducts(12), new Date(2026, 5, 3));
-    expect(post!.title).toBe("Top 7 Child-Safe Building Toys (June 2026)");
+    expect(post!.title).toBe("Top 7 Highest-Scoring Building Toys (June 2026)");
   });
 
   it("gives two runs of the same category in different months distinct titles", () => {

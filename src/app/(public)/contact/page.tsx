@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
-import { SITE_URL } from "@/lib/seo/site-config";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/seo/site-config";
 
 export const metadata: Metadata = {
   title: "Contact Us - SafeNest Toys",
@@ -13,70 +13,6 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/contact`,
   }),
 };
-
-function ContactForm() {
-  return (
-    <form className="space-y-6" action="#" method="POST">
-      <div>
-        <label
-          htmlFor="contact-name"
-          className="block text-sm font-medium text-foreground mb-1.5"
-        >
-          Name
-        </label>
-        <input
-          type="text"
-          id="contact-name"
-          name="name"
-          required
-          className="w-full rounded-md border border-border bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-ring/20"
-          placeholder="Your name"
-        />
-      </div>
-
-      <div>
-        <label
-          htmlFor="contact-email"
-          className="block text-sm font-medium text-foreground mb-1.5"
-        >
-          Email
-        </label>
-        <input
-          type="email"
-          id="contact-email"
-          name="email"
-          required
-          className="w-full rounded-md border border-border bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-ring/20"
-          placeholder="you@example.com"
-        />
-      </div>
-
-      <div>
-        <label
-          htmlFor="contact-message"
-          className="block text-sm font-medium text-foreground mb-1.5"
-        >
-          Message
-        </label>
-        <textarea
-          id="contact-message"
-          name="message"
-          required
-          rows={5}
-          className="w-full rounded-md border border-border bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-ring/20 resize-y"
-          placeholder="How can we help?"
-        />
-      </div>
-
-      <button
-        type="submit"
-        className="inline-flex h-11 items-center justify-center rounded-md bg-primary-600 px-6 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-ring/20 focus:ring-offset-2"
-      >
-        Send Message
-      </button>
-    </form>
-  );
-}
 
 export default function ContactPage() {
   return (
@@ -93,15 +29,27 @@ export default function ContactPage() {
       </header>
 
       <div className="grid gap-12 md:grid-cols-5">
-        {/* Contact Form */}
-        <section className="md:col-span-3" aria-labelledby="contact-form-heading">
+        {/*
+          Email only. The form that was here posted to "#" with no handler, so
+          every message sent through it was lost (F-02).
+        */}
+        <section className="md:col-span-3" aria-labelledby="contact-email-heading">
           <h2
-            id="contact-form-heading"
+            id="contact-email-heading"
             className="text-2xl font-semibold text-foreground mb-6"
           >
-            Send Us a Message
+            Email us
           </h2>
-          <ContactForm />
+          <p className="text-base text-muted-foreground leading-relaxed">
+            The way to reach us is email:{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-primary-600 hover:text-primary-700 underline underline-offset-2"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </p>
         </section>
 
         {/* Sidebar Info */}
@@ -112,17 +60,17 @@ export default function ContactPage() {
               id="contact-info-heading"
               className="text-lg font-semibold text-foreground mb-3"
             >
-              Other Ways to Reach Us
+              Contact details
             </h2>
             <dl className="space-y-3 text-sm text-muted-foreground">
               <div>
                 <dt className="font-medium text-foreground">Email</dt>
                 <dd>
                   <a
-                    href="mailto:hello@safenesttoys.com"
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="text-primary-600 hover:text-primary-700 underline underline-offset-2"
                   >
-                    hello@safenesttoys.com
+                    {CONTACT_EMAIL}
                   </a>
                 </dd>
               </div>
@@ -147,8 +95,8 @@ export default function ContactPage() {
                   How do I suggest a toy for review?
                 </dt>
                 <dd className="text-muted-foreground mt-1">
-                  Use the contact form above with &ldquo;Review Request&rdquo; in your
-                  message. We prioritize toys popular with our community.
+                  Email us at {CONTACT_EMAIL}{" "}with &ldquo;Review Request&rdquo;
+                  in the subject line. We prioritize toys popular with our community.
                 </dd>
               </div>
               <div>
@@ -156,7 +104,7 @@ export default function ContactPage() {
                   How do I report a safety concern?
                 </dt>
                 <dd className="text-muted-foreground mt-1">
-                  Email us directly at hello@safenesttoys.com with &ldquo;Safety
+                  Email us directly at {CONTACT_EMAIL}{" "}with &ldquo;Safety
                   Concern&rdquo; in the subject line. We treat these with urgency.
                 </dd>
               </div>

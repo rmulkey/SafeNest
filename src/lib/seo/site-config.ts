@@ -7,6 +7,8 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://safenesttoys.com";
 
 export const SITE_NAME = "SafeNest Toys";
+/** The one way to reach the founders. The site has no contact form (F-02). */
+export const CONTACT_EMAIL = "hello@safenesttoys.com";
 
 /**
  * Trust line printed on the generated share images. One source, because image

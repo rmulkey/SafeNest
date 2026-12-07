@@ -16,6 +16,7 @@ import { BuyButton } from "@/components/affiliate/BuyButton";
 import { ProductThumb } from "@/components/reviews/ProductThumb";
 import { RecallFlag } from "@/components/recalls/RecallFlag";
 import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
+import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
 
 /** Fallback tag for legacy links stored without one. */
 const AMAZON_TAG = "safeneststore-20";
@@ -109,12 +110,21 @@ export default async function BestCategoryToysForAgeGroupPage({
       <h1 className="text-3xl font-bold mb-2">
         Best {withToysSuffix(categoryData.title)} for {ageGroupData.label}
       </h1>
-      <p className="text-muted-foreground mb-8">
+      <p className="text-muted-foreground mb-3">
         {reviews.length} parent-researched{" "}
         {categoryData.title.toLowerCase()} suitable for ages{" "}
         {ageGroupData.label.toLowerCase()}, sorted by SafeNest&apos;s editorial
         safety score.
       </p>
+      <GiftGuideLink
+        ageRange={{
+          minMonths: ageGroupData.minMonths,
+          maxMonths: ageGroupData.maxMonths,
+        }}
+        className="mb-3"
+      />
+      {/* One disclosure for the page, before the buy buttons below. */}
+      <AffiliateDisclosure className="mb-6" />
 
       <div className="grid gap-6">
         {reviews.map((review) => {
@@ -189,9 +199,6 @@ export default async function BestCategoryToysForAgeGroupPage({
           );
         })}
       </div>
-      {/* One disclosure for the page, adjacent to the buy buttons above. */}
-      <AffiliateDisclosure className="mt-4" />
-
       <InternalLinks
         currentDocId={`programmatic-category-${category}-${ageGroup}`}
         categoryId={categoryData._id}

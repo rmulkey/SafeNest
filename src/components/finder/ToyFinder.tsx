@@ -54,7 +54,7 @@ interface FinderResult {
 type Step = 0 | 1 | 2 | 3; // 0=age, 1=interests, 2=budget, 3=results
 
 const STEP_META = [
-  { icon: Baby, title: "How old is your child?", hint: "We match toys to age-appropriate safety standards." },
+  { icon: Baby, title: "How old is your child?", hint: "We use the manufacturer's age labeling." },
   { icon: Sparkles, title: "What are they into?", hint: "Pick any that apply — or skip to see top picks." },
   { icon: Wallet, title: "Any budget in mind?", hint: "Helps us frame picks. Live prices are always shown on Amazon." },
 ];
@@ -116,7 +116,7 @@ export function ToyFinder() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="size-5 text-primary-600" aria-hidden="true" />
             <h2 className="text-base font-semibold text-foreground">
-              Find a Safe Toy in 30 Seconds
+              Find a toy for your child&apos;s age in 30 seconds
             </h2>
           </div>
           <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/70">
@@ -277,7 +277,7 @@ export function ToyFinder() {
                 <div>
                   <p className="text-lg font-semibold text-foreground">
                     {results.length > 0
-                      ? `Top ${results.length} safe ${results.length === 1 ? "pick" : "picks"} for you`
+                      ? `Top ${results.length} ${results.length === 1 ? "pick" : "picks"} for you`
                       : "No exact matches yet"}
                   </p>
                   {relaxed && results.length > 0 && (

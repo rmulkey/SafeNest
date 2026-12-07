@@ -16,6 +16,7 @@ import { InternalLinks } from "@/components/seo/InternalLinks";
 import { ComparisonTable } from "@/components/reviews/ComparisonTable";
 import { computeAwards } from "@/components/reviews/AwardBadge";
 import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
+import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
 
 export async function generateStaticParams() {
   const params: Array<{ age: string }> = [];
@@ -103,9 +104,10 @@ export default async function BestToysForAgePage({
       </p>
       <GiftGuideLink
         ageRange={{ minMonths: ageMonths, maxMonths: ageMonths }}
-        className="mb-6"
+        className="mb-3"
       />
-
+      {/* One disclosure for the page, before the buy buttons below (F-05). */}
+      <AffiliateDisclosure className="mb-6" />
       <ComparisonTable
         reviews={reviews}
         awards={awards}

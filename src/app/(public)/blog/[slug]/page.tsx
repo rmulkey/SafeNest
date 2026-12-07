@@ -214,10 +214,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <section aria-labelledby="post-picks-heading" className="mt-12">
           <h2
             id="post-picks-heading"
-            className="mb-6 text-2xl font-semibold tracking-tight text-foreground"
+            className="mb-3 text-2xl font-semibold tracking-tight text-foreground"
           >
             Where to find the toys in this post
           </h2>
+          {/* Before the shelf's buy buttons, not after them (F-05). */}
+          <AffiliateDisclosure className="mb-6" />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {picks.map((review) => {
               const link = review.affiliateLinks?.[0];
@@ -272,7 +274,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               );
             })}
           </ul>
-          <AffiliateDisclosure className="mt-4" />
         </section>
       )}
 

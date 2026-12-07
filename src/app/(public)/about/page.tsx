@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ...generateOpenGraphMeta({
     title: "About SafeNest Toys — A Family-Built Toy Safety Guide",
     description:
-      "Built by Rodrigo and Vanessa, homeschooling parents of three, to take the guesswork out of choosing safe, developmental toys.",
+      "Built by Rodrigo and Vanessa, homeschooling parents of three, to take the guesswork out of choosing developmental toys.",
     url: `${SITE_URL}/about`,
   }),
 };
@@ -101,8 +101,8 @@ export default function AboutPage() {
             <span className="text-secondary-500 mt-0.5" aria-hidden="true">✓</span>
             <span>
               <strong className="text-foreground">Safety first</strong> — we
-              check materials, choking hazards, recalls, and certifications
-              against recognized standards.
+              look at materials, choking-risk information, recall history, and
+              which certifications a manufacturer or retailer claims.
             </span>
           </li>
           <li className="flex items-start gap-3">

@@ -1,7 +1,7 @@
 /**
  * Automated bi-weekly blog post generator.
  *
- * Produces an editorial "Top N child-safe" roundup from products ALREADY in the
+ * Produces an editorial "Top N highest-scoring" roundup from products ALREADY in the
  * catalog (real, verified toyReview documents). Data-integrity-safe: it invents
  * no products, links, images, or facts — it reuses each review's real product
  * image, links back to the real review page, and states only real scores/ages.
@@ -376,7 +376,7 @@ export function buildRoundupPost(
   // Include the month so recurring roundups of the same category don't publish
   // under an identical title (which cannibalizes its own predecessor in search).
   const period = `${MONTHS[date.getMonth()]} ${year}`;
-  const title = `Top ${count} Child-Safe ${topic.categoryLabel} (${period})`;
+  const title = `Top ${count} Highest-Scoring ${topic.categoryLabel} (${period})`;
   const slug = `${topic.slugBase}-${year}-w${week}`;
 
   keyCounter = 0;

@@ -14,6 +14,7 @@ import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { SITE_URL } from "@/lib/seo/site-config";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { BuyButton } from "@/components/affiliate/BuyButton";
+import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
 import { AwardBadge, computeAwards } from "@/components/reviews/AwardBadge";
 import {
   getLinkableAgeGroupsForCategory,
@@ -154,6 +155,8 @@ export default async function CategoryPage({
             ))}
           </nav>
         )}
+        {/* One disclosure for the page, before the buy buttons below (F-05). */}
+        <AffiliateDisclosure className="mt-3" />
       </header>
 
       {reviews.length === 0 ? (
