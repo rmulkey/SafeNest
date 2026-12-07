@@ -34,6 +34,8 @@ export interface PortableBlock {
   // image block fields
   alt?: string;
   asset?: { _ref: string };
+  // the image asset's creditLine, projected by blogPostBySlugQuery
+  creditLine?: string;
   // reviewPick block field: the dereferenced review, or an unresolved reference
   review?: unknown;
 }
@@ -212,6 +214,9 @@ export function ArticleBody({
             <figcaption className="mt-2 text-center text-sm text-muted-foreground">
               {block.alt}
             </figcaption>
+          )}
+          {block.creditLine && (
+            <p className="mt-1 text-center text-xs text-muted-foreground">{block.creditLine}</p>
           )}
         </figure>
       );

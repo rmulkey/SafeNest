@@ -94,6 +94,8 @@ interface ToyReview {
   publishedAt?: string | null;
   needsReview: boolean;
   mainImage?: { asset: { _ref: string }; alt?: string };
+  /** The image asset's creditLine; recorded only from a brand's permission. */
+  imageCredit?: string | null;
 }
 
 interface PageProps {
@@ -377,6 +379,9 @@ export default async function ToyReviewPage({ params }: PageProps) {
             priority
           />
         </div>
+      )}
+      {review.mainImage && review.imageCredit && (
+        <p className="-mt-6 mb-8 text-xs text-muted-foreground">{review.imageCredit}</p>
       )}
 
       {/* Buy on Amazon CTA */}

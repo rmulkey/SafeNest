@@ -14,6 +14,7 @@ import { toyReview } from "./toyReview";
 import { queuedProduct } from "./queuedProduct";
 import { recallSyncStatus } from "./recallSyncStatus";
 import { recallMatchCandidate } from "./recallMatchCandidate";
+import { licenceLog } from "./licenceLog";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Object types (must be registered before documents that reference them)
@@ -32,6 +33,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   queuedProduct,
   recallSyncStatus,
   recallMatchCandidate,
+  licenceLog,
 ];
 
 export {
@@ -49,4 +51,5 @@ export {
   queuedProduct,
   recallSyncStatus,
   recallMatchCandidate,
+  licenceLog,
 };

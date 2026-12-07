@@ -248,14 +248,47 @@ export const toyReview = defineType({
               name: "status",
               title: "Claim Status",
               type: "string",
-              options: { list: EVIDENCE_STATUS_OPTIONS },
+              // manufacturer_document is certificate-level only (evidence.ts
+              // MANUFACTURER_DOCUMENT_STATUS); factorEvidence and queuedProduct
+              // keep EVIDENCE_STATUS_OPTIONS.
+              options: {
+                list: [
+                  ...EVIDENCE_STATUS_OPTIONS,
+                  {
+                    title:
+                      "Manufacturer document on file (the manufacturer's statement, e.g. a Children's Product Certificate)",
+                    value: "manufacturer_document",
+                  },
+                ],
+              },
             },
             {
               name: "sourceUrl",
               title: "Supporting Document URL",
               type: "url",
               description:
-                "Only fill this in if a real accessible document exists. Never invent one.",
+                "Only fill this in if a real accessible document exists. Never invent one. For a manufacturer document, leave empty unless publishPermitted is true.",
+            },
+            {
+              name: "documentReceivedAt",
+              title: "Document received at",
+              type: "date",
+              description: "Day the brand sent the manufacturer document",
+            },
+            {
+              name: "publishPermitted",
+              title: "Publishing permitted",
+              type: "boolean",
+              initialValue: false,
+              description:
+                "true only with the brand's written permission to publish the document",
+            },
+            {
+              name: "logRef",
+              title: "Licence log entry",
+              type: "reference",
+              to: [{ type: "licenceLog" }],
+              weak: true,
             },
           ],
         },

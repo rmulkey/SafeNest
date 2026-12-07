@@ -45,6 +45,7 @@ export const toyReviewBySlugQuery = groq`
     hasActiveRecall,
     needsReview,
     mainImage,
+    "imageCredit": mainImage.asset->creditLine,
     brand,
     // Evidence-quality fields surfaced by EvidenceDisclosure.
     reviewedBy,
@@ -384,6 +385,7 @@ export const blogPostBySlugQuery = groq`
     excerpt,
     body[]{
       ...,
+      _type == "image" => { "creditLine": asset->creditLine },
       _type == "reviewPick" => {
         "review": review->{
           _id, productName, slug, brand, safetyScore, ageRange, mainImage,

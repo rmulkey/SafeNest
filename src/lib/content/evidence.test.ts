@@ -2,6 +2,9 @@ import { describe, it, expect } from "vitest";
 import {
   recallSearchStatement,
   certificationClaimLabel,
+  certificationHasSource,
+  certificationAttributionSentence,
+  MANUFACTURER_DOCUMENT_STATUS,
   EVIDENCE_LABELS,
   EVIDENCE_EXPLANATIONS,
   NO_LAB_TESTING_NOTICE,
@@ -74,6 +77,20 @@ describe("certificationClaimLabel", () => {
 
   it("does not assert the product is certified safe", () => {
     expect(certificationClaimLabel("CPSIA").toLowerCase()).not.toContain("certified safe");
+  });
+
+  // A certificate the brand sent is the brand's statement, never a SafeNest finding.
+  it("summarises a manufacturer document as the manufacturer's statement", () => {
+    const label = certificationClaimLabel("ASTM F963", MANUFACTURER_DOCUMENT_STATUS);
+    expect(MANUFACTURER_DOCUMENT_STATUS).toBe("manufacturer_document");
+    expect(label).toBe(
+      "ASTM F963 (in a manufacturer document on file with SafeNest; this is the manufacturer's statement, not a SafeNest finding)"
+    );
+    expect(findProhibitedClaims(label)).toEqual([]);
+    expect(certificationHasSource("manufacturer_document")).toBe(true);
+    expect(certificationAttributionSentence(["manufacturer_document"])).toMatch(
+      /^These are manufacturer or retailer claims/
+    );
   });
 });
 

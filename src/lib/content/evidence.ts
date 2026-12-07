@@ -258,8 +258,23 @@ export function certificationClaimLabel(
   if (status === "no_evidence_found") {
     return `${certification} (no source on file)`;
   }
+  if (status === MANUFACTURER_DOCUMENT_STATUS) {
+    return `${certification} (in a manufacturer document on file with SafeNest; this is the manufacturer's statement, not a SafeNest finding)`;
+  }
   return `Manufacturer reports compliance with ${certification}`;
 }
+
+/**
+ * A certificate the brand sent us, such as a Children's Product Certificate,
+ * recorded by scripts/record-brand-response.mjs.
+ *
+ * Certificate-level only. It is NOT an EvidenceStatus: the factor-level
+ * statuses in src/lib/scoring/evidence-status.ts are unchanged, so no cap,
+ * weight or score can move because of it. The page summarises the document as
+ * the manufacturer's statement, never as a SafeNest finding, and the document
+ * itself is never published without the brand's written permission.
+ */
+export const MANUFACTURER_DOCUMENT_STATUS = "manufacturer_document";
 
 /** Statuses that name where a claim actually came from. */
 const SOURCED_CERT_STATUSES = new Set([
@@ -267,6 +282,7 @@ const SOURCED_CERT_STATUSES = new Set([
   "manufacturer_reported",
   "retailer_reported",
   "secondary_source",
+  MANUFACTURER_DOCUMENT_STATUS,
 ]);
 
 /**
