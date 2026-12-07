@@ -66,7 +66,7 @@ describe("PhotoFreeProductCard", () => {
     expect(t).toContain("Ages 3–8 years (manufacturer)");
     // Tags become spaces in text(), so the score's own <span> leaves one before "/".
     expect(t).toMatch(/Editorial safety score 88 ?\/100/);
-    expect(t).toContain(recallSearchStatement(CHECKED_AT, false));
+    expect(t).toContain(recallSearchStatement({ recallCheckedAt: CHECKED_AT }, false));
     expect(t).not.toContain("Active recall");
   });
 
@@ -77,7 +77,7 @@ describe("PhotoFreeProductCard", () => {
   it("flags an active recall", () => {
     const t = text(render({ hasActiveRecall: true }));
     expect(t).toContain("Active recall");
-    expect(t).toContain(recallSearchStatement(CHECKED_AT, true));
+    expect(t).toContain(recallSearchStatement({ recallCheckedAt: CHECKED_AT }, true));
   });
 });
 

@@ -13,6 +13,11 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
 import { PhotoFreeProductCard } from "@/components/reviews/PhotoFreeProductCard";
 import { PHOTO_FREE_CARDS } from "@/lib/images/photo-free";
+import {
+  RECALL_STATE_PROJECTION,
+  type PastRecall,
+  type PendingRecallRef,
+} from "@/lib/recalls/search-window";
 
 export const metadata: Metadata = {
   title: "All Toy Safety Reviews | SafeNest Toys",
@@ -37,6 +42,10 @@ interface ReviewListItem {
   category: { title: string; slug: { current: string } } | null;
   hasActiveRecall: boolean;
   recallCheckedAt?: string | null;
+  recallSearchFrom?: string | null;
+  recallSearchTo?: string | null;
+  pendingRecalls?: PendingRecallRef[] | null;
+  pastRecalls?: PastRecall[] | null;
   mainImage?: { asset: { _ref: string }; alt?: string };
 }
 
@@ -51,7 +60,7 @@ const reviewsIndexQuery = `*[_type == "toyReview"] | order(safetyScore desc) {
   developmentScore,
   category->{title, slug},
   hasActiveRecall,
-  recallCheckedAt,
+  ${RECALL_STATE_PROJECTION},
   mainImage
 }`;
 
@@ -107,6 +116,10 @@ export default async function ReviewsIndexPage() {
                   category={review.category}
                   hasActiveRecall={review.hasActiveRecall}
                   recallCheckedAt={review.recallCheckedAt}
+                  recallSearchFrom={review.recallSearchFrom}
+                  recallSearchTo={review.recallSearchTo}
+                  pendingRecalls={review.pendingRecalls}
+                  pastRecalls={review.pastRecalls}
                 />
               ) : (
               <Link

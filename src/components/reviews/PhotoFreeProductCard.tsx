@@ -4,6 +4,11 @@ import { RecallFlag } from "@/components/recalls/RecallFlag";
 import { formatAgeRange } from "@/lib/content/format-age";
 import { recallSearchStatement } from "@/lib/content/evidence";
 import { categoryIcon } from "@/lib/images/photo-free";
+import {
+  recallMatchOnFile,
+  type PastRecall,
+  type PendingRecallRef,
+} from "@/lib/recalls/search-window";
 
 export interface PhotoFreeProductCardProps {
   productName: string;
@@ -12,7 +17,12 @@ export interface PhotoFreeProductCardProps {
   safetyScore: number;
   category: { title: string; slug: { current: string } } | null;
   hasActiveRecall: boolean;
+  /** RECALL_STATE_PROJECTION fields, read by recallSearchStatement. */
   recallCheckedAt?: string | null;
+  recallSearchFrom?: string | null;
+  recallSearchTo?: string | null;
+  pendingRecalls?: PendingRecallRef[] | null;
+  pastRecalls?: PastRecall[] | null;
 }
 
 /**
@@ -29,7 +39,19 @@ export function PhotoFreeProductCard({
   category,
   hasActiveRecall,
   recallCheckedAt,
+  recallSearchFrom,
+  recallSearchTo,
+  pendingRecalls,
+  pastRecalls,
 }: PhotoFreeProductCardProps) {
+  const recallState = {
+    hasActiveRecall,
+    recallCheckedAt,
+    recallSearchFrom,
+    recallSearchTo,
+    pendingRecalls,
+    pastRecalls,
+  };
   return (
     <Link
       href={`/reviews/${slug.current}`}
@@ -64,7 +86,7 @@ export function PhotoFreeProductCard({
       </p>
 
       <p className="mt-2 text-xs text-muted-foreground">
-        {recallSearchStatement(recallCheckedAt, Boolean(hasActiveRecall))}
+        {recallSearchStatement(recallState, recallMatchOnFile(recallState))}
       </p>
 
       {hasActiveRecall && (

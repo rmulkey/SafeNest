@@ -9,6 +9,7 @@ import {
   AFFILIATE_DISCLOSURE_TEXT,
 } from "@/components/affiliate/AffiliateDisclosure";
 import { recallSearchStatement } from "@/lib/content/evidence";
+import { recallMatchOnFile } from "@/lib/recalls/search-window";
 
 /**
  * The Christmas lists' layout after the picks-first content patch: intro, the
@@ -52,7 +53,7 @@ const picks: ReviewPickData[] = Array.from({ length: 7 }, (_, i) => ({
 
 /** The card's recall line. One place to change if the card's call changes. */
 const expectedRecallLine = (r: ReviewPickData) =>
-  recallSearchStatement(r.recallCheckedAt, Boolean(r.hasActiveRecall));
+  recallSearchStatement(r, recallMatchOnFile(r));
 
 function christmasBody(): PortableBlock[] {
   return [
