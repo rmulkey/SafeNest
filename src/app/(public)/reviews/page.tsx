@@ -11,6 +11,8 @@ import { formatAgeRange } from "@/lib/content/format-age";
 import { RecallFlag } from "@/components/recalls/RecallFlag";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
+import { PhotoFreeProductCard } from "@/components/reviews/PhotoFreeProductCard";
+import { PHOTO_FREE_CARDS } from "@/lib/images/photo-free";
 
 export const metadata: Metadata = {
   title: "All Toy Safety Reviews | SafeNest Toys",
@@ -34,6 +36,7 @@ interface ReviewListItem {
   developmentScore: number;
   category: { title: string; slug: { current: string } } | null;
   hasActiveRecall: boolean;
+  recallCheckedAt?: string | null;
   mainImage?: { asset: { _ref: string }; alt?: string };
 }
 
@@ -48,6 +51,7 @@ const reviewsIndexQuery = `*[_type == "toyReview"] | order(safetyScore desc) {
   developmentScore,
   category->{title, slug},
   hasActiveRecall,
+  recallCheckedAt,
   mainImage
 }`;
 
@@ -94,6 +98,17 @@ export default async function ReviewsIndexPage() {
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {reviews.map((review) => (
             <li key={review._id}>
+              {PHOTO_FREE_CARDS ? (
+                <PhotoFreeProductCard
+                  productName={review.productName}
+                  slug={review.slug}
+                  ageRange={review.ageRange}
+                  safetyScore={review.safetyScore}
+                  category={review.category}
+                  hasActiveRecall={review.hasActiveRecall}
+                  recallCheckedAt={review.recallCheckedAt}
+                />
+              ) : (
               <Link
                 href={`/reviews/${review.slug.current}`}
                 className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-all duration-200 hover:border-primary-200 hover:shadow-lg"
@@ -153,6 +168,7 @@ export default async function ReviewsIndexPage() {
                   </span>
                 )}
               </Link>
+              )}
             </li>
           ))}
         </ul>
