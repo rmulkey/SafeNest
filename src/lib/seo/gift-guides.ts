@@ -200,7 +200,7 @@ export function ageWindowFit(
 }
 
 /** Fit grouped into fifths, so near-identical fits rank by safety score. */
-function fitTier(fit: number): number {
+export function fitTier(fit: number): number {
   return Math.floor(fit * 5);
 }
 

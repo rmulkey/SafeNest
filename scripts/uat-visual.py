@@ -67,6 +67,9 @@ PAGES = [
     "/transparency",
     "/this-page-does-not-exist",
 ]
+# Pages that do not exist until content is published (e.g. new blog posts),
+# added per run so a pre-publish run does not 404 on them.
+PAGES += [p.strip() for p in os.environ.get("EXTRA_PAGES", "").split(",") if p.strip()]
 
 # Minimum comfortable tap target. WCAG 2.5.8 sets 24px as the AA floor; 44px is
 # the platform guidance both Apple and Google publish, and what this site's own

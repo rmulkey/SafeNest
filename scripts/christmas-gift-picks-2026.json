@@ -1,0 +1,2586 @@
+{
+  "generatedAt": "2026-12-07T17:11:05.694Z",
+  "rules": {
+    "PICKS": 7,
+    "MAX_PER_BRAND": 2,
+    "MAX_PER_CATEGORY": 3,
+    "MAX_SHARED_WITH_OTHER_PAGE": 2,
+    "MAX_COPY_JACCARD": 0.1,
+    "MIN_SHARED_SENTENCE_WORDS": 10,
+    "FILL_ORDER": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "FIRST_DEAL": {
+      "2": "boys",
+      "3": "girls",
+      "4": "boys",
+      "5": "girls"
+    },
+    "SEASON": {
+      "startMonthDay": "11-01",
+      "endMonthDay": "12-25"
+    }
+  },
+  "lists": [
+    {
+      "slug": "christmas-gifts-for-2-year-old-boys",
+      "ageYears": 2,
+      "audience": "boys",
+      "poolSize": 47,
+      "picks": [
+        {
+          "rank": 1,
+          "_id": "review-melissa-and-doug-farm-wooden-chunky-puzzle-8pc",
+          "slug": "melissa-and-doug-farm-wooden-chunky-puzzle-8pc",
+          "productName": "Melissa & Doug Farm Wooden Chunky Puzzle (8pc)",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 24
+          },
+          "ageLabel": "2–4 years",
+          "fit": 0.667,
+          "fitTier": 3,
+          "safetyScore": 88,
+          "developmentScore": 81,
+          "motorSkills": 80,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 72,
+          "materials": [
+            "wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Easy-grasp chunky pieces",
+            "Full-color pictures under each piece",
+            "Pieces stand for pretend play",
+            "Introduces farm animals and names"
+          ],
+          "cons": [
+            "Only 8 pieces",
+            "Younger toddlers may need help"
+          ],
+          "chokingHazardAssessment": "Chunky farm-animal pieces are easy to grasp and larger than the small-parts gauge; labeled for ages 2+. Pieces stand upright for pretend play.",
+          "qualifiedAssessment": "Chunky farm-animal pieces are easy to grasp and larger than the small-parts gauge; labeled for ages 2+. Pieces stand upright for pretend play.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Farm%20Wooden%20Chunky%20Puzzle%20(8pc)",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-2-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "_id": "review-hape-double-rainbow-stacker",
+          "slug": "hape-double-rainbow-stacker",
+          "productName": "Hape Double Rainbow Stacker",
+          "brand": "Hape",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 12
+          },
+          "ageLabel": "1–4 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 92,
+          "developmentScore": 83,
+          "motorSkills": 86,
+          "cognitiveSkills": 84,
+          "sensoryEngagement": 78,
+          "materials": [
+            "wood",
+            "water-based paint"
+          ],
+          "pros": [
+            "Open-ended stacking and sorting",
+            "Teaches shapes, colors, and matching",
+            "Solid wood with non-toxic finish",
+            "Two poles for varied play"
+          ],
+          "cons": [
+            "Pieces can roll away",
+            "Premium price for a stacker"
+          ],
+          "chokingHazardAssessment": "Stacking shapes are larger than the small-parts gauge and sit on two fixed poles; labeled for ages 12 months and up. Supervise stacking play.",
+          "qualifiedAssessment": "Stacking shapes are larger than the small-parts gauge and sit on two fixed poles; labeled for ages 12 months and up. Supervise stacking play.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Hape%20Double%20Rainbow%20Stacker",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-2-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "blog:top-child-safe-building-toys-2026-w32",
+              "shared": 1
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "_id": "review-fat-brain-dimpl-digits",
+          "slug": "fat-brain-toys-dimpl-digits",
+          "productName": "Fat Brain Toys Dimpl Digits",
+          "brand": "Fat Brain Toys",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 36,
+            "minMonths": 12
+          },
+          "ageLabel": "1–3 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 91,
+          "developmentScore": 86,
+          "motorSkills": 86,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 82,
+          "materials": [
+            "food-grade silicone",
+            "ABS plastic frame",
+            "BPA-free"
+          ],
+          "pros": [
+            "Satisfying push-and-pop silicone buttons",
+            "Two-sided with English and Spanish words",
+            "Builds number recognition and counting",
+            "Durable, easy to clean"
+          ],
+          "cons": [
+            "Single learning concept (numbers)",
+            "Buttons can be loud",
+            "Limited play once numbers are mastered"
+          ],
+          "chokingHazardAssessment": "ABS frame with embossed silicone push-buttons numbered 1 to 10; buttons are anchored to the frame with no detachable parts. Recommended for ages 12 months and up.",
+          "qualifiedAssessment": "ABS frame with embossed silicone push-buttons numbered 1 to 10; buttons are anchored to the frame with no detachable parts. Recommended for ages 12 months and up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Fat%20Brain%20Toys%20Dimpl%20Digits",
+          "sharedWith": [
+            {
+              "page": "gift-guide:stocking-stuffers-toddlers",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "_id": "review-melissa-and-doug-first-bead-maze",
+          "slug": "melissa-and-doug-first-bead-maze",
+          "productName": "Melissa & Doug First Bead Maze",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 36,
+            "minMonths": 12
+          },
+          "ageLabel": "1–3 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 91,
+          "developmentScore": 79,
+          "motorSkills": 84,
+          "cognitiveSkills": 78,
+          "sensoryEngagement": 74,
+          "materials": [
+            "wood",
+            "coated metal wire",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Captive beads are toddler-safe",
+            "Great first fine-motor toy",
+            "Compact for high chair or table",
+            "Non-toxic finishes"
+          ],
+          "cons": [
+            "Very simple play",
+            "Outgrown by preschool age"
+          ],
+          "chokingHazardAssessment": "Beads are permanently fixed on coated wires; solid wood base with no small parts. Sized and labeled for ages 12 months and up.",
+          "qualifiedAssessment": "Beads are permanently fixed on coated wires; solid wood base with no small parts described in the published product information. Sized and labeled for ages 12 months and up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20First%20Bead%20Maze",
+          "sharedWith": [
+            {
+              "page": "gift-guide:stocking-stuffers-toddlers",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "_id": "review-little-tikes-totsports-basketball",
+          "slug": "little-tikes-totsports-basketball-set",
+          "productName": "Little Tikes TotSports Basketball Set",
+          "brand": "Little Tikes",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–5 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 86,
+          "developmentScore": 79,
+          "motorSkills": 90,
+          "cognitiveSkills": 72,
+          "sensoryEngagement": 72,
+          "materials": [
+            "blow-molded polyethylene",
+            "UV-resistant plastic"
+          ],
+          "pros": [
+            "Oversized rim sized for toddlers",
+            "Weightable base adds stability",
+            "Builds motor skills and coordination",
+            "Works indoors or outdoors"
+          ],
+          "cons": [
+            "Base tips if not weighted",
+            "Height adjustment is limited on this model",
+            "Included ball is small and easy to misplace"
+          ],
+          "chokingHazardAssessment": "Oversized toddler rim, post, and junior basketball with no small parts. Base can be weighted with sand for stability. Recommended for ages 18 months and up.",
+          "qualifiedAssessment": "Oversized toddler rim, post, and junior basketball with no small parts described in the published product information. Base can be weighted with sand for stability. Recommended for ages 18 months and up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Little%20Tikes%20TotSports%20Basketball%20Set",
+          "sharedWith": []
+        },
+        {
+          "rank": 6,
+          "_id": "review-little-tikes-tball-set",
+          "slug": "little-tikes-totsports-t-ball-set",
+          "productName": "Little Tikes TotSports T-Ball Set",
+          "brand": "Little Tikes",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–5 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 86,
+          "developmentScore": 78,
+          "motorSkills": 90,
+          "cognitiveSkills": 70,
+          "sensoryEngagement": 70,
+          "materials": [
+            "BPA-free plastic",
+            "UV-resistant plastic"
+          ],
+          "pros": [
+            "Adjustable tee grows with developing skills",
+            "Lightweight bat sized for toddlers",
+            "Wall-hanging design saves space",
+            "Encourages active outdoor play"
+          ],
+          "cons": [
+            "Balls are easy to lose outdoors",
+            "Plastic bat is light in wind",
+            "Tee can tip on uneven ground"
+          ],
+          "chokingHazardAssessment": "Includes an easy-grip bat, oversized balls, and an adjustable-height tee. Balls are larger than the small-parts cylinder. Hang-on-the-wall storage. Recommended for ages 18 months and up.",
+          "qualifiedAssessment": "Includes an easy-grip bat, oversized balls, and an adjustable-height tee. Balls are larger than the small-parts cylinder. Hang-on-the-wall storage. Recommended for ages 18 months and up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Little%20Tikes%20TotSports%20T-Ball%20Set",
+          "sharedWith": []
+        },
+        {
+          "rank": 7,
+          "_id": "review-green-toys-sand-play-set",
+          "slug": "green-toys-sand-play-set",
+          "productName": "Green Toys Sand Play Set",
+          "brand": "Green Toys",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–5 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 85,
+          "developmentScore": 80,
+          "motorSkills": 86,
+          "cognitiveSkills": 70,
+          "sensoryEngagement": 84,
+          "materials": [
+            "recycled plastic from milk jugs",
+            "BPA-free",
+            "PVC-free",
+            "phthalate-free"
+          ],
+          "pros": [
+            "Green Toys says it is made from recycled milk-jug plastic",
+            "Bucket, shovel, rake and mold cover the basics",
+            "Chunky shapes suited to toddler hands",
+            "Rinses clean after a day at the beach"
+          ],
+          "cons": [
+            "Only four pieces",
+            "Long sun exposure can fade the plastic",
+            "No carry bag listed"
+          ],
+          "chokingHazardAssessment": "Four large pieces, a bucket, shovel, rake and sandcastle mold, which Target lists for ages 18 months and up with no small-parts warning. SafeNest has not measured them. Plastic left in the sun can go brittle, so check the shovel and rake edges for cracks each season.",
+          "qualifiedAssessment": "Four large pieces, a bucket, shovel, rake and sandcastle mold, which Target lists for ages 18 months and up with no small-parts warning. SafeNest has not measured them. Plastic left in the sun can go brittle, so check the shovel and rake edges for cracks each season.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Green%20Toys%20Sand%20Play%20Set",
+          "sharedWith": []
+        }
+      ]
+    },
+    {
+      "slug": "christmas-gifts-for-2-year-old-girls",
+      "ageYears": 2,
+      "audience": "girls",
+      "poolSize": 47,
+      "picks": [
+        {
+          "rank": 1,
+          "_id": "review-hape-xylophone",
+          "slug": "hape-pound-tap-xylophone",
+          "productName": "Hape Pound & Tap Bench with Xylophone",
+          "brand": "Hape",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 36,
+            "minMonths": 12
+          },
+          "ageLabel": "1–3 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 93,
+          "developmentScore": 87,
+          "motorSkills": 90,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 88,
+          "materials": [
+            "sustainable wood",
+            "water-based paint",
+            "metal keys"
+          ],
+          "pros": [
+            "Award-winning design",
+            "Teaches cause and effect",
+            "Beautiful craftsmanship",
+            "Non-toxic finishes"
+          ],
+          "cons": [
+            "Metal xylophone can be loud",
+            "Balls can roll under furniture"
+          ],
+          "chokingHazardAssessment": "Balls are oversized (1.5 inch diameter). Mallet handle is thick. No small parts. Safe for 12m+.",
+          "qualifiedAssessment": "Balls are oversized (1.5 inch diameter). Mallet handle is thick. No small parts are described in the published product information. The manufacturer labels this product for ages 12 months and older.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Hape%20Pound%20%26%20Tap%20Bench%20with%20Xylophone",
+          "sharedWith": [
+            {
+              "page": "gift-guide:stocking-stuffers-toddlers",
+              "shared": 2
+            },
+            {
+              "page": "gift-guide:gifts-for-2-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "blog:top-child-safe-educational-toys-2026-w30",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "_id": "review-lego-duplo-number-train",
+          "slug": "lego-duplo-number-train",
+          "productName": "LEGO DUPLO Number Train - Learn to Count",
+          "brand": "LEGO DUPLO",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–5 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 93,
+          "developmentScore": 84,
+          "motorSkills": 84,
+          "cognitiveSkills": 90,
+          "sensoryEngagement": 74,
+          "materials": [
+            "ABS plastic",
+            "BPA-free",
+            "phthalate-free"
+          ],
+          "pros": [
+            "Teaches numbers 0-9",
+            "Rolling wheels add motion play",
+            "Compatible with DUPLO system",
+            "Includes character figures"
+          ],
+          "cons": [
+            "Limited brick count (23 pieces)",
+            "Number bricks can be confusing upside down",
+            "Small set for the price"
+          ],
+          "chokingHazardAssessment": "DUPLO scale bricks. Number bricks are 2x2 DUPLO size. Minifigures are large. All parts safe for 18m+.",
+          "qualifiedAssessment": "DUPLO scale bricks. Number bricks are 2x2 DUPLO size. Minifigures are large. All parts labeled by the manufacturer for ages 18 months and older.",
+          "affiliateUrl": "https://www.amazon.com/s?k=LEGO%20DUPLO%20Number%20Train%20-%20Learn%20to%20Count",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-2-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "blog:top-child-safe-educational-toys-2026-w30",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "_id": "review-hape-snail-walk-along",
+          "slug": "hape-walk-a-long-snail",
+          "productName": "Hape Walk-A-Long Snail",
+          "brand": "Hape",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 36,
+            "minMonths": 12
+          },
+          "ageLabel": "1–3 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 91,
+          "developmentScore": 84,
+          "motorSkills": 90,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 76,
+          "materials": [
+            "wood",
+            "water-based paint",
+            "cotton pull string"
+          ],
+          "pros": [
+            "Combines pull toy with shape sorting",
+            "Removable shell adds play options",
+            "Sturdy wood with non-toxic finishes",
+            "Award-winning design"
+          ],
+          "cons": [
+            "Pull string needs supervision",
+            "Only three sorting shapes",
+            "Wheels can mark hard floors"
+          ],
+          "chokingHazardAssessment": "Wooden pull toy with a removable shell shape sorter and three large blocks (triangle, cylinder, square). Includes a pull string, so adult supervision is advised. Recommended for ages 1+.",
+          "qualifiedAssessment": "Wooden pull toy with a removable shell shape sorter and three large blocks (triangle, cylinder, square). Includes a pull string, so adult supervision is advised. Recommended for ages 1+.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Hape%20Walk-A-Long%20Snail",
+          "sharedWith": [
+            {
+              "page": "gift-guide:stocking-stuffers-toddlers",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "_id": "review-janod-translucent-stacking-blocks",
+          "slug": "janod-translucent-sensory-stacking-blocks",
+          "productName": "Janod Translucent Sensory Stacking Blocks",
+          "brand": "Janod",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 12
+          },
+          "ageLabel": "1–4 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 90,
+          "developmentScore": 84,
+          "motorSkills": 84,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 88,
+          "materials": [
+            "wood",
+            "translucent acrylic inserts",
+            "water-based paint"
+          ],
+          "pros": [
+            "Translucent pieces add light and color exploration",
+            "Includes activity cards to guide early play",
+            "Smooth, well-crafted wooden blocks",
+            "Grows with child from stacking to building"
+          ],
+          "cons": [
+            "Premium price for 18 pieces",
+            "Translucent inserts can pop loose with rough play",
+            "Limited piece count for older builders"
+          ],
+          "chokingHazardAssessment": "Eighteen-piece set of smooth wooden blocks and large translucent shapes sized for toddler hands. No small parts. Designed for ages 12 months and up.",
+          "qualifiedAssessment": "Eighteen-piece set of smooth wooden blocks and large translucent shapes sized for toddler hands. No small parts are described in the published product information. Designed for ages 12 months and up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Janod%20Translucent%20Sensory%20Stacking%20Blocks",
+          "sharedWith": []
+        },
+        {
+          "rank": 5,
+          "_id": "review-wooden-blocks",
+          "slug": "melissa-doug-wooden-blocks",
+          "productName": "Melissa & Doug Wooden Building Blocks Set",
+          "brand": "Melissa & Doug",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 12
+          },
+          "ageLabel": "1–4 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 90,
+          "developmentScore": 79,
+          "motorSkills": 88,
+          "cognitiveSkills": 75,
+          "sensoryEngagement": 70,
+          "materials": [
+            "solid wood",
+            "non-toxic water-based paint"
+          ],
+          "pros": [
+            "Durable solid wood construction",
+            "Non-toxic paints",
+            "Multiple shapes encourage creativity",
+            "Includes storage bag"
+          ],
+          "cons": [
+            "Higher price point than plastic alternatives",
+            "Heavier than foam blocks for younger toddlers"
+          ],
+          "chokingHazardAssessment": "All blocks are larger than 1.75 inches in diameter. No small parts. Suitable for children 12 months and older.",
+          "qualifiedAssessment": "All blocks are larger than 1.75 inches in diameter. No small parts are described in the published product information. Suitable for children 12 months and older.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Wooden%20Building%20Blocks%20Set",
+          "sharedWith": []
+        },
+        {
+          "rank": 6,
+          "_id": "review-melissa-and-doug-blockables-farm-friends",
+          "slug": "melissa-and-doug-blockables-farm-friends",
+          "productName": "Melissa & Doug Blockables Farm Friends",
+          "brand": "Melissa & Doug",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 24
+          },
+          "ageLabel": "2–5 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 88,
+          "developmentScore": 82,
+          "motorSkills": 86,
+          "cognitiveSkills": 84,
+          "sensoryEngagement": 74,
+          "materials": [
+            "wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Snap-and-play connectable blocks",
+            "Mix-and-match animal figures",
+            "Encourages imaginative building",
+            "Compatible with other Blockables sets"
+          ],
+          "cons": [
+            "Small set on its own",
+            "Pieces can be misplaced"
+          ],
+          "chokingHazardAssessment": "Connectable wooden blocks and animal figures are sized above the small-parts gauge but included; labeled for ages 2 and up. Supervise loose pieces.",
+          "qualifiedAssessment": "Connectable wooden blocks and animal figures are sized above the small-parts gauge but included; labeled for ages 2 and up. Supervise loose pieces.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Blockables%20Farm%20Friends",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "_id": "review-step2-up-down-coaster",
+          "slug": "step2-up-and-down-roller-coaster",
+          "productName": "Step2 Up & Down Roller Coaster",
+          "brand": "Step2",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 24
+          },
+          "ageLabel": "2–5 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 85,
+          "developmentScore": 81,
+          "motorSkills": 92,
+          "cognitiveSkills": 72,
+          "sensoryEngagement": 76,
+          "materials": [
+            "double-walled polyethylene",
+            "UV-stabilized plastic"
+          ],
+          "pros": [
+            "Kid-powered ride builds gross motor skills",
+            "Steps and track encourage independent play",
+            "Sturdy double-walled construction",
+            "Car doubles as a foot-powered ride-on"
+          ],
+          "cons": [
+            "Takes significant floor or yard space",
+            "Assembly required",
+            "50 lb weight limit is quickly outgrown"
+          ],
+          "chokingHazardAssessment": "Large coaster car with high back, handlebar, and footrests on a snap-together 10 ft track. No small parts. Non-slip steps lock into the track. Maximum weight 50 lbs. Ages 2+.",
+          "qualifiedAssessment": "Large coaster car with high back, handlebar, and footrests on a snap-together 10 ft track. No small parts are described in the published product information. Non-slip steps lock into the track. Maximum weight 50 lbs. Ages 2+.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Step2%20Up%20%26%20Down%20Roller%20Coaster",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "christmas-gifts-for-3-year-old-boys",
+      "ageYears": 3,
+      "audience": "boys",
+      "poolSize": 55,
+      "picks": [
+        {
+          "rank": 1,
+          "_id": "review-melissa-and-doug-deluxe-pounding-bench-wooden-toy-with-mallet",
+          "slug": "melissa-and-doug-deluxe-pounding-bench-wooden-toy-with-mallet",
+          "productName": "Melissa & Doug Deluxe Pounding Bench Wooden Toy with Mallet",
+          "brand": "Melissa & Doug",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 24
+          },
+          "ageLabel": "2–4 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 89,
+          "developmentScore": 84,
+          "motorSkills": 92,
+          "cognitiveSkills": 80,
+          "sensoryEngagement": 76,
+          "materials": [
+            "wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Great for motor-skill development",
+            "Satisfying cause-and-effect",
+            "Durable all-wood build",
+            "Reversible pegs extend play"
+          ],
+          "cons": [
+            "Loud during active play",
+            "Mallet swinging needs supervision"
+          ],
+          "chokingHazardAssessment": "Pegs are fixed in the bench and the mallet is large; no loose small parts. Labeled for ages 2+. Adult supervision recommended for the mallet.",
+          "qualifiedAssessment": "Pegs are fixed in the bench and the mallet is large; no loose small parts. Labeled for ages 2+. Adult supervision recommended for the mallet.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Deluxe%20Pounding%20Bench%20Wooden%20Toy%20with%20Mallet",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-2-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "_id": "review-melissa-and-doug-deluxe-pound-and-roll-wooden-tower-toy-with-hammer",
+          "slug": "melissa-and-doug-deluxe-pound-and-roll-wooden-tower-toy-with-hammer",
+          "productName": "Melissa & Doug Deluxe Pound and Roll Wooden Tower Toy with Hammer",
+          "brand": "Melissa & Doug",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 24
+          },
+          "ageLabel": "2–4 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 88,
+          "developmentScore": 84,
+          "motorSkills": 90,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 78,
+          "materials": [
+            "wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Classic cause-and-effect play",
+            "Sturdy wood construction",
+            "Helps build hand-eye coordination",
+            "Bright, smoothly sanded pieces"
+          ],
+          "cons": [
+            "Can be noisy on hard floors",
+            "Balls can roll away and get lost"
+          ],
+          "chokingHazardAssessment": "Balls are larger than the small-parts cylinder; the hammer and balls are sized for toddler hands. Labeled for ages 2+. Supervise to keep balls out of mouths.",
+          "qualifiedAssessment": "Balls are larger than the small-parts cylinder; the hammer and balls are sized for toddler hands. Labeled for ages 2+. Supervise to keep balls out of mouths.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Deluxe%20Pound%20and%20Roll%20Wooden%20Tower%20Toy%20with%20Hammer",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-2-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "_id": "review-learning-resources-snap-n-learn-matching-dinos",
+          "slug": "learning-resources-snap-n-learn-matching-dinos",
+          "productName": "Learning Resources Snap-n-Learn Matching Dinos",
+          "brand": "Learning Resources",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–4 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 80,
+          "developmentScore": 82,
+          "motorSkills": 86,
+          "cognitiveSkills": 84,
+          "sensoryEngagement": 72,
+          "materials": [
+            "plastic"
+          ],
+          "pros": [
+            "Snapping halves together builds grip and hand strength",
+            "Colors and shapes to match now, numbers later",
+            "Everything stores in its own bucket",
+            "No batteries or screens"
+          ],
+          "cons": [
+            "The halves can be stiff for younger toddlers at first",
+            "18 pieces to keep track of",
+            "Most of the learning comes from an adult naming colors and shapes"
+          ],
+          "chokingHazardAssessment": "Nine two-piece dinosaurs, 18 pieces in all, which Target lists for ages 18 months and up with no small-parts warning. SafeNest has not measured the pieces. A cracked half is smaller than a whole dinosaur, so check for breaks and remove damaged pieces.",
+          "qualifiedAssessment": "Nine two-piece dinosaurs, 18 pieces in all, which Target lists for ages 18 months and up with no small-parts warning. SafeNest has not measured the pieces. A cracked half is smaller than a whole dinosaur, so check for breaks and remove damaged pieces.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Learning%20Resources%20Snap-n-Learn%20Matching%20Dinos",
+          "sharedWith": []
+        },
+        {
+          "rank": 4,
+          "_id": "review-peaceable-kingdom-giant-feed-the-woozle-cooperative-game",
+          "slug": "peaceable-kingdom-giant-feed-the-woozle-cooperative-game",
+          "productName": "Peaceable Kingdom Giant Feed the Woozle Cooperative Game",
+          "brand": "Peaceable Kingdom (MindWare)",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 79,
+          "developmentScore": 82,
+          "motorSkills": 90,
+          "cognitiveSkills": 78,
+          "sensoryEngagement": 76,
+          "materials": [
+            "nylon"
+          ],
+          "pros": [
+            "Cooperative rather than competitive, which avoids the losing-badly problem at three and four",
+            "Balancing snacks on a long spoon trains gross motor control, not just turn-taking",
+            "Three difficulty levels, so the same box works for a three-year-old and a five-year-old",
+            "Folds down from over two feet tall to flat storage"
+          ],
+          "cons": [
+            "Needs floor space and movement, so it does not suit a small or quiet room",
+            "The pop-up Woozle is fabric and will not survive being sat on",
+            "Snack cards are loose card and go missing before the game does"
+          ],
+          "chokingHazardAssessment": "Target labels this for 3 years and up and shows no small-parts warning. The listing describes jumbo dice, a supersized spoon and a pop-up Woozle over two feet tall, so the components are large by design. SafeNest has not measured them. The snack cards are the smallest pieces; the Woozle folds flat for storage, which keeps the whole set off the floor between games.",
+          "qualifiedAssessment": "Target labels this for 3 years and up and shows no small-parts warning. The listing describes jumbo dice, a supersized spoon and a pop-up Woozle over two feet tall, so the components are large by design. SafeNest has not measured them. The snack cards are the smallest pieces; the Woozle folds flat for storage, which keeps the whole set off the floor between games.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Peaceable%20Kingdom%20Giant%20Feed%20the%20Woozle%20Cooperative%20Game",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "_id": "review-peaceable-kingdom-round-the-mountain-cooperative-train-game",
+          "slug": "peaceable-kingdom-round-the-mountain-cooperative-train-game",
+          "productName": "Peaceable Kingdom Round the Mountain Cooperative Train Game",
+          "brand": "Peaceable Kingdom (MindWare)",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 79,
+          "developmentScore": 79,
+          "motorSkills": 80,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 74,
+          "materials": [
+            "wood"
+          ],
+          "pros": [
+            "No reading required, so a three-year-old plays without an adult translating",
+            "Hiding the die under the train turns a dice roll into something worth doing",
+            "Cooperative, so a slower player is not punished for being slow",
+            "Fifteen minutes is honest for the attention span it is aimed at"
+          ],
+          "cons": [
+            "Colour matching is the whole mechanic, and it stops challenging by about five",
+            "Gems are small enough to vanish into carpet",
+            "One track layout, so there is no variation between games"
+          ],
+          "chokingHazardAssessment": "Target labels this for 3 years and up and shows no small-parts warning. The wooden train and the mining carts are the pieces a child handles most and are sized for a preschool grip. SafeNest has not measured them. The gems are the smallest components in the box, so count them back into the carts rather than leaving the game set up overnight in a mixed-age house.",
+          "qualifiedAssessment": "Target labels this for 3 years and up and shows no small-parts warning. The wooden train and the mining carts are the pieces a child handles most and are sized for a preschool grip. SafeNest has not measured them. The gems are the smallest components in the box, so count them back into the carts rather than leaving the game set up overnight in a mixed-age house.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Peaceable%20Kingdom%20Round%20the%20Mountain%20Cooperative%20Train%20Game",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "_id": "review-tegu-sunset-24",
+          "slug": "tegu-sunset-24-piece",
+          "productName": "Tegu Sunset 24-Piece Magnetic Block Set",
+          "brand": "Tegu",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 96,
+            "minMonths": 12
+          },
+          "ageLabel": "1–8 years",
+          "fit": 0.2,
+          "fitTier": 1,
+          "safetyScore": 94,
+          "developmentScore": 85,
+          "motorSkills": 88,
+          "cognitiveSkills": 86,
+          "sensoryEngagement": 78,
+          "materials": [
+            "Honduran hardwood",
+            "water-based lacquer",
+            "sealed neodymium magnets"
+          ],
+          "pros": [
+            "Beautiful sunset color palette",
+            "More pieces for complex builds",
+            "Sustainably made",
+            "Magnets add creative possibilities"
+          ],
+          "cons": [
+            "Generally positioned at the higher end of the price range",
+            "Heavy wooden pieces",
+            "Magnets can pinch tiny fingers if slammed together"
+          ],
+          "chokingHazardAssessment": "All pieces exceed 1.75 inches minimum. Magnets sealed inside wood. Lacquer is non-toxic and chip-resistant. Ages 1+.",
+          "qualifiedAssessment": "All pieces exceed 1.75 inches minimum. Magnets sealed inside wood. Lacquer is manufacturer-reported non-toxic and chip-resistant. Ages 1+.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Tegu%20Sunset%2024-Piece%20Magnetic%20Block%20Set",
+          "sharedWith": [
+            {
+              "page": "blog:top-child-safe-building-toys-2026-w32",
+              "shared": 1
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "_id": "review-green-toys-rescue-boat-and-helicopter",
+          "slug": "green-toys-rescue-boat-and-helicopter",
+          "productName": "Green Toys Rescue Boat & Helicopter",
+          "brand": "Green Toys",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 12
+          },
+          "ageLabel": "1–6 years",
+          "fit": 0.25,
+          "fitTier": 1,
+          "safetyScore": 94,
+          "developmentScore": 79,
+          "motorSkills": 82,
+          "cognitiveSkills": 76,
+          "sensoryEngagement": 78,
+          "materials": [
+            "100% recycled milk jugs (HDPE)",
+            "BPA-free",
+            "phthalate-free",
+            "PVC-free"
+          ],
+          "pros": [
+            "Encourages imaginative rescue play",
+            "Recycled, eco-friendly materials",
+            "Floats for water play",
+            "No sharp edges or metal"
+          ],
+          "cons": [
+            "Helicopter rotor spins freely (not motorized)",
+            "Lightweight in wind outdoors"
+          ],
+          "chokingHazardAssessment": "Boat, helicopter, and figures are large one-piece parts with no small pieces; labeled for ages 12 months and up. Figures are oversized for safety.",
+          "qualifiedAssessment": "Boat, helicopter, and figures are large one-piece parts with no small pieces; labeled for ages 12 months and up. Figures are oversized for safety.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Green%20Toys%20Rescue%20Boat%20%26%20Helicopter",
+          "sharedWith": [
+            {
+              "page": "blog:top-7-toys-safe-fourth-of-july",
+              "shared": 1
+            },
+            {
+              "page": "blog:top-child-safe-outdoor-toys-2026-w38",
+              "shared": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "christmas-gifts-for-3-year-old-girls",
+      "ageYears": 3,
+      "audience": "girls",
+      "poolSize": 55,
+      "picks": [
+        {
+          "rank": 1,
+          "_id": "review-plantoys-camera",
+          "slug": "plantoys-my-first-camera",
+          "productName": "PlanToys My First Camera",
+          "brand": "PlanToys",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–4 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 94,
+          "developmentScore": 79,
+          "motorSkills": 78,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 76,
+          "materials": [
+            "PlanWood",
+            "organic pigments",
+            "rubber lens piece"
+          ],
+          "pros": [
+            "Encourages imaginative play",
+            "Working kaleidoscope viewfinder",
+            "Beautiful eco-friendly materials",
+            "Promotes observation skills"
+          ],
+          "cons": [
+            "No actual photos taken",
+            "Kaleidoscope can be hard for young toddlers to see",
+            "Limited interactive features"
+          ],
+          "chokingHazardAssessment": "One-piece construction with no detachable parts. Lens cap is attached. Kaleidoscope lens is recessed. Safe for 18m+.",
+          "qualifiedAssessment": "One-piece construction with no detachable parts. Lens cap is attached. Kaleidoscope lens is recessed. The manufacturer labels this product for ages 18 months and older.",
+          "affiliateUrl": "https://www.amazon.com/s?k=PlanToys%20My%20First%20Camera",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-2-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "blog:top-7-child-safe-toys-2026",
+              "shared": 2
+            },
+            {
+              "page": "blog:top-child-safe-educational-toys-2026-w30",
+              "shared": 1
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "_id": "review-melissa-and-doug-wooden-shape-sorting-grocery-cart",
+          "slug": "melissa-and-doug-wooden-shape-sorting-grocery-cart",
+          "productName": "Melissa & Doug Wooden Shape-Sorting Grocery Cart",
+          "brand": "Melissa & Doug",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–4 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 88,
+          "developmentScore": 84,
+          "motorSkills": 90,
+          "cognitiveSkills": 84,
+          "sensoryEngagement": 74,
+          "materials": [
+            "wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Push cart supports early walkers",
+            "Built-in shape sorting and puzzle",
+            "Sturdy wood frame",
+            "Combines gross- and fine-motor play"
+          ],
+          "cons": [
+            "Blocks can be misplaced",
+            "Cart requires some assembly"
+          ],
+          "chokingHazardAssessment": "12 wooden blocks are sized above the small-parts gauge but removable; labeled for ages 18 months and up. Supervise loose blocks; push cart on flat surfaces.",
+          "qualifiedAssessment": "12 wooden blocks are sized above the small-parts gauge but removable; labeled for ages 18 months and up. Supervise loose blocks; push cart on flat surfaces.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Wooden%20Shape-Sorting%20Grocery%20Cart",
+          "sharedWith": []
+        },
+        {
+          "rank": 3,
+          "_id": "review-melissa-doug-shape-sorting-cube",
+          "slug": "melissa-doug-shape-sorting-cube",
+          "productName": "Melissa & Doug Shape Sorting Cube",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 24
+          },
+          "ageLabel": "2–5 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 88,
+          "developmentScore": 83,
+          "motorSkills": 88,
+          "cognitiveSkills": 86,
+          "sensoryEngagement": 72,
+          "materials": [
+            "solid wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Twelve shapes offer more challenge than basic sorters",
+            "Satisfying clunk reinforces success",
+            "Durable solid-wood construction",
+            "Teaches color and shape recognition"
+          ],
+          "cons": [
+            "Twelve shapes can overwhelm the youngest sorters",
+            "Loose shapes can roll away",
+            "Paint can chip with heavy use"
+          ],
+          "chokingHazardAssessment": "Natural-finish hardwood cube with 12 chunky, rounded shapes easy for little hands. Shapes are larger than the small-parts cylinder. Recommended for ages 2 to 5.",
+          "qualifiedAssessment": "Natural-finish hardwood cube with 12 chunky, rounded shapes easy for little hands. Shapes are larger than the small-parts cylinder. Recommended for ages 2 to 5.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Shape%20Sorting%20Cube",
+          "sharedWith": []
+        },
+        {
+          "rank": 4,
+          "_id": "review-leapfrog-learning-friends",
+          "slug": "leapfrog-learning-friends-book",
+          "productName": "LeapFrog Learning Friends 100 Words Book",
+          "brand": "LeapFrog",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 48,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–4 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 88,
+          "developmentScore": 81,
+          "motorSkills": 72,
+          "cognitiveSkills": 92,
+          "sensoryEngagement": 80,
+          "materials": [
+            "BPA-free plastic",
+            "electronic components",
+            "cardboard pages"
+          ],
+          "pros": [
+            "Bilingual English/Spanish",
+            "Touch-activated words build vocabulary",
+            "Categories teach organization",
+            "Fun sound effects"
+          ],
+          "cons": [
+            "Battery dependent",
+            "Repetitive sounds can annoy parents",
+            "Electronic components limit lifespan"
+          ],
+          "chokingHazardAssessment": "All buttons are flush-mounted. Pages are thick and sturdy. Battery compartment is screw-secured. Safe for 18m+.",
+          "qualifiedAssessment": "All buttons are flush-mounted. Pages are thick and sturdy. Battery compartment is screw-secured. The manufacturer labels this product for ages 18 months and older.",
+          "affiliateUrl": "https://www.amazon.com/s?k=LeapFrog%20Learning%20Friends%20100%20Words%20Book",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "_id": "review-kinetic-sand-sandyland-folding-sandbox-playset",
+          "slug": "kinetic-sand-sandyland-folding-sandbox-playset",
+          "productName": "Kinetic Sand Sandyland Folding Sandbox Playset",
+          "brand": "Kinetic Sand",
+          "category": "Sensory Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.5,
+          "fitTier": 2,
+          "safetyScore": 74,
+          "developmentScore": 82,
+          "motorSkills": 84,
+          "cognitiveSkills": 70,
+          "sensoryEngagement": 94,
+          "materials": [
+            "moldable play sand"
+          ],
+          "pros": [
+            "Two pounds of sand in three colours is enough for the sand to be the activity, not a sample",
+            "Over fifteen moulds and tools, so there is more to do than fill and tip",
+            "The folding case is the play surface and the storage, which is what makes indoor sand workable",
+            "Sticks to itself rather than to hands, so cleanup is sweeping rather than washing"
+          ],
+          "cons": [
+            "Carries a small-parts warning for the moulds, so it needs supervision below the labelled age",
+            "Sand escapes the case and ends up in carpet whatever the marketing says",
+            "The candy theme is narrower than plain sand and dates faster"
+          ],
+          "chokingHazardAssessment": "Target labels this for 3 years and up and carries the CPSC small-parts warning. The warning fits the fifteen-plus moulds and tools rather than the sand, and loose sand brings its own problem: it is not a choking hazard but it does not belong near eyes or an airway. SafeNest has not measured the tools. The folding case contains both the sand and the tools, which is the practical control here.",
+          "qualifiedAssessment": "Target labels this for 3 years and up and carries the CPSC small-parts warning. The warning fits the fifteen-plus moulds and tools rather than the sand, and loose sand brings its own problem: it is not a choking hazard but it does not belong near eyes or an airway. SafeNest has not measured the tools. The folding case contains both the sand and the tools, which is the practical control here.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Kinetic%20Sand%20Sandyland%20Folding%20Sandbox%20Playset",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 1
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "_id": "review-grimms-rainbow",
+          "slug": "grimms-large-rainbow-stacker",
+          "productName": "Grimm's Large Rainbow Stacker",
+          "brand": "Grimm's",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 96,
+            "minMonths": 12
+          },
+          "ageLabel": "1–8 years",
+          "fit": 0.2,
+          "fitTier": 1,
+          "safetyScore": 94,
+          "developmentScore": 85,
+          "motorSkills": 85,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 82,
+          "materials": [
+            "lime wood",
+            "non-toxic water-based stains"
+          ],
+          "pros": [
+            "Stunning open-ended Waldorf toy",
+            "Grows with child for years",
+            "Extremely durable",
+            "Beautiful natural finishes"
+          ],
+          "cons": [
+            "Generally positioned as a premium-priced product",
+            "Heavy solid wood pieces",
+            "Can chip if dropped on hard floors"
+          ],
+          "chokingHazardAssessment": "All arches are large (smallest is 3+ inches). Solid wood with no detachable parts. Safe for 12m+.",
+          "qualifiedAssessment": "All arches are large (smallest is 3+ inches). Solid wood with no detachable parts. The manufacturer labels this product for ages 12 months and older.",
+          "affiliateUrl": "https://www.amazon.com/dp/B01CHCMSH6",
+          "sharedWith": [
+            {
+              "page": "blog:top-7-child-safe-toys-2026",
+              "shared": 2
+            },
+            {
+              "page": "blog:top-child-safe-building-toys-2026-w32",
+              "shared": 1
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "_id": "review-green-toys-bubbling-submarine",
+          "slug": "green-toys-bubbling-submarine",
+          "productName": "Green Toys Bubbling Submarine",
+          "brand": "Green Toys",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 18
+          },
+          "ageLabel": "18 months–5 years",
+          "fit": 0.333,
+          "fitTier": 1,
+          "safetyScore": 94,
+          "developmentScore": 79,
+          "motorSkills": 80,
+          "cognitiveSkills": 74,
+          "sensoryEngagement": 86,
+          "materials": [
+            "recycled plastic",
+            "BPA-free",
+            "phthalate-free",
+            "PVC-free"
+          ],
+          "pros": [
+            "Bubbles when pushed underwater",
+            "Made from recycled plastic",
+            "Great for bath and pool",
+            "No metal parts to rust"
+          ],
+          "cons": [
+            "Bubbling needs submersion depth",
+            "Single-color design"
+          ],
+          "chokingHazardAssessment": "One-piece submarine designed to bubble when submerged; no small parts. Labeled for ages 18 months and up. Rinse after use.",
+          "qualifiedAssessment": "One-piece submarine designed to bubble when submerged; no small parts described in the published product information. Labeled for ages 18 months and up. Rinse after use.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Green%20Toys%20Bubbling%20Submarine",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-2-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "blog:top-child-safe-outdoor-toys-2026-w38",
+              "shared": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "christmas-gifts-for-4-year-old-boys",
+      "ageYears": 4,
+      "audience": "boys",
+      "poolSize": 36,
+      "picks": [
+        {
+          "rank": 1,
+          "_id": "review-melissa-doug-pattern-blocks",
+          "slug": "melissa-doug-pattern-blocks-and-boards",
+          "productName": "Melissa & Doug Pattern Blocks and Boards",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 86,
+          "developmentScore": 83,
+          "motorSkills": 86,
+          "cognitiveSkills": 90,
+          "sensoryEngagement": 70,
+          "materials": [
+            "solid wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "120 shapes allow extensive pattern building",
+            "Double-sided boards add variety",
+            "Supports spatial awareness and early math",
+            "Durable solid-wood pieces"
+          ],
+          "cons": [
+            "Many small pieces to manage",
+            "Not for children under 3",
+            "Pieces can get lost over time"
+          ],
+          "chokingHazardAssessment": "One hundred twenty solid-wood shapes with five double-sided boards. Small shapes are a choking hazard for young children; recommended for ages 3 and up.",
+          "qualifiedAssessment": "One hundred twenty solid-wood shapes with five double-sided boards. Small shapes are a choking hazard for young children; recommended for ages 3 and up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Pattern%20Blocks%20and%20Boards",
+          "sharedWith": []
+        },
+        {
+          "rank": 2,
+          "_id": "review-melissa-and-doug-counting-shape-stacker",
+          "slug": "melissa-and-doug-counting-shape-stacker",
+          "productName": "Melissa & Doug Counting Shape Stacker",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 85,
+          "developmentScore": 82,
+          "motorSkills": 80,
+          "cognitiveSkills": 92,
+          "sensoryEngagement": 70,
+          "materials": [
+            "wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Teaches counting, shapes, and colors",
+            "Lots of open-ended math play",
+            "Durable wooden pegs and pieces",
+            "Grows with early-math skills"
+          ],
+          "cons": [
+            "Many small parts to manage",
+            "Not for children under 3"
+          ],
+          "chokingHazardAssessment": "Contains 55 small shape pieces and 10 number tiles; labeled for ages 3 and up due to small parts. Keep away from children under 3.",
+          "qualifiedAssessment": "Contains 55 small shape pieces and 10 number tiles; labeled for ages 3 and up due to small parts. Keep away from children under 3.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Counting%20Shape%20Stacker",
+          "sharedWith": []
+        },
+        {
+          "rank": 3,
+          "_id": "review-brio-world-starter-lift-and-load-train-set",
+          "slug": "brio-world-starter-lift-and-load-train-set",
+          "productName": "BRIO World Starter Lift & Load Train Set",
+          "brand": "BRIO",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 84,
+          "developmentScore": 80,
+          "motorSkills": 88,
+          "cognitiveSkills": 80,
+          "sensoryEngagement": 68,
+          "materials": [
+            "FSC-certified European beech wood",
+            "plastic",
+            "metal"
+          ],
+          "pros": [
+            "Lifting and loading cargo gives the railway a task, not just a loop to watch",
+            "Magnetic crane play is achievable for three-year-old hands",
+            "Compatible with other BRIO World track, so it extends an existing set",
+            "The retailer listing names the FSC certificate number for the beech wood"
+          ],
+          "cons": [
+            "14 pieces makes a very short run; this is an add-on more than a standalone railway",
+            "No tunnel or bridge, so the layout stays flat",
+            "Cargo blocks are the easiest part of the set to lose under furniture"
+          ],
+          "chokingHazardAssessment": "Target labels this 14-piece set for 3 years and up and shows no small-parts warning. The cargo train, truck and crane are large single units. SafeNest has not measured them and does not perform small-parts testing. The crane works by magnet rather than by a small hook, which is one fewer loose part to track.",
+          "qualifiedAssessment": "Target labels this 14-piece set for 3 years and up and shows no small-parts warning. The cargo train, truck and crane are large single units. SafeNest has not measured them and does not perform small-parts testing. The crane works by magnet rather than by a small hook, which is one fewer loose part to track.",
+          "affiliateUrl": "https://www.amazon.com/s?k=BRIO%20World%20Starter%20Lift%20%26%20Load%20Train%20Set",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 2
+            },
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "_id": "review-plus-plus-big-200-piece-tub-with-2-baseplates",
+          "slug": "plus-plus-big-200-piece-tub-with-2-baseplates",
+          "productName": "Plus-Plus BIG 200 Piece Tub with 2 Baseplates",
+          "brand": "Plus-Plus",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 80,
+          "developmentScore": 80,
+          "motorSkills": 88,
+          "cognitiveSkills": 84,
+          "sensoryEngagement": 62,
+          "materials": [
+            "polyethylene"
+          ],
+          "pros": [
+            "One piece shape builds flat mosaics or 3D models, so the set has no single right answer",
+            "BIG pieces are sized for a three-year-old's grip rather than a school-age one",
+            "The tub is the storage, which matters for a 200-piece set",
+            "Compatible with other Plus-Plus BIG sets if the collection grows"
+          ],
+          "cons": [
+            "A child who already builds with small Plus-Plus will find BIG pieces limiting",
+            "Interlocking takes more hand strength than stacking blocks, so the first sessions can frustrate",
+            "No figures or wheels, so it does not feed pretend play on its own"
+          ],
+          "chokingHazardAssessment": "Target labels this set for 3 years and up and shows no small-parts warning, which is the difference between the BIG range and standard Plus-Plus. The listing gives each BIG piece as 2 by 1.125 inches. SafeNest has not measured the pieces and does not perform small-parts testing, so treat the published dimensions as the manufacturer's. The two baseplates are thin and rigid; keep them off stair treads where they can slide.",
+          "qualifiedAssessment": "Target labels this set for 3 years and up and shows no small-parts warning, which is the difference between the BIG range and standard Plus-Plus. The listing gives each BIG piece as 2 by 1.125 inches. SafeNest has not measured the pieces and does not perform small-parts testing, so treat the published dimensions as the manufacturer's. The two baseplates are thin and rigid; keep them off stair treads where they can slide.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Plus-Plus%20BIG%20200%20Piece%20Tub%20with%202%20Baseplates",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "_id": "review-hape-twist-turnables",
+          "slug": "hape-twist-and-turnables",
+          "productName": "Hape Twist & Turnables Wooden Shape Blocks",
+          "brand": "Hape",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 24
+          },
+          "ageLabel": "2–6 years",
+          "fit": 0.286,
+          "fitTier": 1,
+          "safetyScore": 91,
+          "developmentScore": 83,
+          "motorSkills": 90,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 74,
+          "materials": [
+            "FSC-sourced wood",
+            "child-safe paint",
+            "non-toxic finishes"
+          ],
+          "pros": [
+            "Screw-together builds will not topple",
+            "Strengthens hand muscles and dexterity",
+            "Teaches colors and shapes",
+            "Sustainably sourced wood"
+          ],
+          "cons": [
+            "Only 9 pieces",
+            "Twisting can frustrate the youngest toddlers",
+            "Limited beyond nut-and-bolt play"
+          ],
+          "chokingHazardAssessment": "Nine screw-together wooden nuts and bolts in four colors, all sized larger than the small-parts cylinder. Recommended for ages 2 and up.",
+          "qualifiedAssessment": "Nine screw-together wooden nuts and bolts in four colors, all sized larger than the small-parts cylinder. Recommended for ages 2 and up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Hape%20Twist%20%26%20Turnables%20Wooden%20Shape%20Blocks",
+          "sharedWith": []
+        },
+        {
+          "rank": 6,
+          "_id": "review-crayola-finger-paints",
+          "slug": "crayola-washable-finger-paints",
+          "productName": "Crayola Washable Finger Paints (6 Count)",
+          "brand": "Crayola",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 24
+          },
+          "ageLabel": "2–6 years",
+          "fit": 0.286,
+          "fitTier": 1,
+          "safetyScore": 87,
+          "developmentScore": 86,
+          "motorSkills": 86,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 92,
+          "materials": [
+            "water-based paint",
+            "non-toxic pigments",
+            "binding agents"
+          ],
+          "pros": [
+            "Truly washable from skin and most fabrics",
+            "Vibrant colors",
+            "Thick texture perfect for little fingers",
+            "Encourages sensory exploration"
+          ],
+          "cons": [
+            "Can stain porous surfaces",
+            "Tubes can be squeezed too hard making mess",
+            "Dries out if left open"
+          ],
+          "chokingHazardAssessment": "Liquid paint in squeeze tubes. Caps are large. Non-toxic if ingested in small amounts. Supervision required. Ages 2+.",
+          "qualifiedAssessment": "Liquid paint in squeeze tubes. Caps are large. Manufacturer-reported Non-toxic if ingested in small amounts. Supervision required. Ages 2+.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Crayola%20Washable%20Finger%20Paints%20(6%20Count)",
+          "sharedWith": []
+        },
+        {
+          "rank": 7,
+          "_id": "review-vtech-kidibeats",
+          "slug": "vtech-kidibeats-drum-set",
+          "productName": "VTech KidiBeats Drum Set",
+          "brand": "VTech",
+          "category": "Sensory Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 24
+          },
+          "ageLabel": "2–5 years",
+          "fit": 0.333,
+          "fitTier": 1,
+          "safetyScore": 86,
+          "developmentScore": 86,
+          "motorSkills": 88,
+          "cognitiveSkills": 78,
+          "sensoryEngagement": 92,
+          "materials": [
+            "BPA-free plastic",
+            "electronic components",
+            "rubber drum pads"
+          ],
+          "pros": [
+            "Teaches rhythm and music",
+            "4 play modes",
+            "LED lights add visual engagement",
+            "Develops bilateral coordination"
+          ],
+          "cons": [
+            "Very loud even on low volume",
+            "Drumsticks stored loosely",
+            "Limited drum pad sensitivity"
+          ],
+          "chokingHazardAssessment": "Drumsticks are large and rounded. All components permanently attached. Battery compartment screw-secured. Ages 2+.",
+          "qualifiedAssessment": "Drumsticks are large and rounded. All components permanently attached. Battery compartment screw-secured. Ages 2+.",
+          "affiliateUrl": "https://www.amazon.com/s?k=VTech%20KidiBeats%20Drum%20Set",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "christmas-gifts-for-4-year-old-girls",
+      "ageYears": 4,
+      "audience": "girls",
+      "poolSize": 36,
+      "picks": [
+        {
+          "rank": 1,
+          "_id": "review-melissa-doug-bead-sequencing",
+          "slug": "melissa-doug-bead-sequencing-set",
+          "productName": "Melissa & Doug Bead Sequencing Set",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 96,
+            "minMonths": 48
+          },
+          "ageLabel": "4–8 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 85,
+          "developmentScore": 84,
+          "motorSkills": 90,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 70,
+          "materials": [
+            "wood",
+            "non-toxic paint",
+            "wooden dowels"
+          ],
+          "pros": [
+            "Ten patterns increase in difficulty",
+            "Builds matching, sequencing, and fine motor skills",
+            "Sturdy wooden storage box holds dowels upright",
+            "Strong early-math manipulative"
+          ],
+          "cons": [
+            "Small beads are not for under 3",
+            "Beads can scatter",
+            "Best with adult guidance for patterns"
+          ],
+          "chokingHazardAssessment": "Forty-six small wooden beads stacked on dowels with five double-sided pattern cards. Small beads make this a choking hazard for young children; recommended for ages 4 to 8.",
+          "qualifiedAssessment": "Forty-six small wooden beads stacked on dowels with five double-sided pattern cards. Small beads make this a choking hazard for young children; recommended for ages 4 to 8.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Bead%20Sequencing%20Set",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-school-age-kids",
+              "shared": 1
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "_id": "review-melissa-doug-primary-lacing-beads",
+          "slug": "melissa-doug-primary-lacing-beads",
+          "productName": "Melissa & Doug Primary Lacing Beads",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 85,
+          "developmentScore": 84,
+          "motorSkills": 92,
+          "cognitiveSkills": 84,
+          "sensoryEngagement": 72,
+          "materials": [
+            "wood",
+            "non-toxic paint",
+            "cotton laces"
+          ],
+          "pros": [
+            "Strengthens fine motor and hand-eye coordination",
+            "Teaches color, shape, and pattern recognition",
+            "Includes a wooden storage case",
+            "Open-ended for sorting and counting games"
+          ],
+          "cons": [
+            "Lace is a strangulation risk without supervision",
+            "Small beads not for under 3",
+            "Laces can fray over time"
+          ],
+          "chokingHazardAssessment": "Thirty hand-painted wooden beads in six colors and five shapes with two laces and a wooden case. Small beads and a lace mean adult supervision is advised; recommended for ages 3 to 6.",
+          "qualifiedAssessment": "Thirty hand-painted wooden beads in six colors and five shapes with two laces and a wooden case. Small beads and a lace mean adult supervision is advised; recommended for ages 3 to 6.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Primary%20Lacing%20Beads",
+          "sharedWith": []
+        },
+        {
+          "rank": 3,
+          "_id": "review-brio-world-starter-travel-train-set",
+          "slug": "brio-world-starter-travel-train-set",
+          "productName": "BRIO World Starter Travel Train Set",
+          "brand": "BRIO",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 84,
+          "developmentScore": 80,
+          "motorSkills": 86,
+          "cognitiveSkills": 80,
+          "sensoryEngagement": 70,
+          "materials": [
+            "FSC-certified European beech wood",
+            "plastic",
+            "metal"
+          ],
+          "pros": [
+            "Figure-eight layout with a tunnel and a bridge gives a three-year-old a complete railway on day one",
+            "Works on its own or added to an existing BRIO layout, so it is not a dead end",
+            "Wooden track and magnetic couplings need no batteries",
+            "The retailer listing names the FSC certificate number for the beech wood"
+          ],
+          "cons": [
+            "22 pieces is a small layout; the fun scales with expansion packs that cost more",
+            "Wooden track shifts on carpet and needs a flat floor",
+            "Driver and passenger figures are loose and easy to lose"
+          ],
+          "chokingHazardAssessment": "Target labels this 22-piece set for 3 years and up and shows no small-parts warning. The track pieces and the travel train are hand-sized rather than small. SafeNest has not measured them and does not perform small-parts testing. The driver, passenger and luggage figures are the smallest items in the box, so count them back in if a younger sibling shares the room.",
+          "qualifiedAssessment": "Target labels this 22-piece set for 3 years and up and shows no small-parts warning. The track pieces and the travel train are hand-sized rather than small. SafeNest has not measured them and does not perform small-parts testing. The driver, passenger and luggage figures are the smallest items in the box, so count them back in if a younger sibling shares the room.",
+          "affiliateUrl": "https://www.amazon.com/s?k=BRIO%20World%20Starter%20Travel%20Train%20Set",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "_id": "review-step2-dino-dig-sand-and-water-table",
+          "slug": "step2-dino-dig-sand-and-water-table",
+          "productName": "Step2 Dino Dig Sand & Water Table",
+          "brand": "Step2",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 83,
+          "developmentScore": 86,
+          "motorSkills": 86,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 92,
+          "materials": [
+            "UV-stabilized polyethylene",
+            "BPA-free plastic"
+          ],
+          "pros": [
+            "Combines sand and water sensory play",
+            "Lid helps keep contents covered",
+            "Fun dino excavation theme",
+            "Durable for outdoor use"
+          ],
+          "cons": [
+            "Sand and water not included",
+            "Supervision required"
+          ],
+          "chokingHazardAssessment": "Sand-and-water table with dinosaur-themed accessories; labeled for ages 3 and up. Supervise near water and sand; keep small accessories from younger siblings.",
+          "qualifiedAssessment": "Sand-and-water table with dinosaur-themed accessories; labeled for ages 3 and up. Supervise near water and sand; keep small accessories from younger siblings.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Step2%20Dino%20Dig%20Sand%20%26%20Water%20Table",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "_id": "review-hape-fruity-numbers-peg-puzzle",
+          "slug": "hape-fruity-numbers-peg-puzzle",
+          "productName": "Hape Fruity Numbers Peg Puzzle",
+          "brand": "Hape",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 60,
+            "minMonths": 24
+          },
+          "ageLabel": "2–5 years",
+          "fit": 0.333,
+          "fitTier": 1,
+          "safetyScore": 90,
+          "developmentScore": 82,
+          "motorSkills": 82,
+          "cognitiveSkills": 90,
+          "sensoryEngagement": 70,
+          "materials": [
+            "wood",
+            "water-based paint"
+          ],
+          "pros": [
+            "Number and color recognition",
+            "Easy-grip pegs build fine motor skills",
+            "Color-coded for self-correction",
+            "Durable wood construction"
+          ],
+          "cons": [
+            "Removable pieces not for under 2",
+            "Pieces can be misplaced"
+          ],
+          "chokingHazardAssessment": "Pieces have wooden pegs for grasping; because puzzle pieces can be removed, it is labeled for ages 2 and up. Keep away from children under 3.",
+          "qualifiedAssessment": "Pieces have wooden pegs for grasping; because puzzle pieces can be removed, it is labeled for ages 2 and up. Keep away from children under 3.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Hape%20Fruity%20Numbers%20Peg%20Puzzle",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-3-year-olds",
+              "shared": 1
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "_id": "review-b-toys-bristle-blocks",
+          "slug": "b-toys-bristle-blocks",
+          "productName": "B. toys Bristle Blocks Basic Set",
+          "brand": "B. toys (Battat)",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 24
+          },
+          "ageLabel": "2–6 years",
+          "fit": 0.286,
+          "fitTier": 1,
+          "safetyScore": 87,
+          "developmentScore": 83,
+          "motorSkills": 88,
+          "cognitiveSkills": 82,
+          "sensoryEngagement": 78,
+          "materials": [
+            "BPA-free plastic",
+            "phthalate-free"
+          ],
+          "pros": [
+            "Unique interlocking bristle design",
+            "Easy for toddlers to connect",
+            "Encourages open-ended play",
+            "Affordable large sets"
+          ],
+          "cons": [
+            "Bristles can trap hair and dust",
+            "Harder to clean than smooth blocks",
+            "Not compatible with other block systems"
+          ],
+          "chokingHazardAssessment": "Individual bristles are soft and flexible but attached to larger blocks. Blocks are 2+ inches. Ages 2+.",
+          "qualifiedAssessment": "Individual bristles are soft and flexible but attached to larger blocks. Blocks are 2+ inches. Ages 2+.",
+          "affiliateUrl": "https://www.amazon.com/s?k=B.%20toys%20Bristle%20Blocks%20Basic%20Set",
+          "sharedWith": []
+        },
+        {
+          "rank": 7,
+          "_id": "review-little-tikes-easy-score-soccer",
+          "slug": "little-tikes-easy-score-soccer-set",
+          "productName": "Little Tikes Easy Score Soccer Set",
+          "brand": "Little Tikes",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 24
+          },
+          "ageLabel": "2–6 years",
+          "fit": 0.286,
+          "fitTier": 1,
+          "safetyScore": 86,
+          "developmentScore": 80,
+          "motorSkills": 92,
+          "cognitiveSkills": 72,
+          "sensoryEngagement": 70,
+          "materials": [
+            "BPA-free plastic",
+            "polyester net"
+          ],
+          "pros": [
+            "Simple tool-free assembly",
+            "Encourages active outdoor play",
+            "Goal sized for young players",
+            "Promotes gross motor coordination"
+          ],
+          "cons": [
+            "Net can tangle",
+            "Lightweight goal shifts on impact",
+            "Ball deflates over time"
+          ],
+          "chokingHazardAssessment": "Toddler-scale soccer goal with a junior ball and net. No small parts. Tool-free adult assembly. Recommended for ages 2 and up.",
+          "qualifiedAssessment": "Toddler-scale soccer goal with a junior ball and net. No small parts are described in the published product information. Tool-free adult assembly. Recommended for ages 2 and up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Little%20Tikes%20Easy%20Score%20Soccer%20Set",
+          "sharedWith": [
+            {
+              "page": "blog:top-child-safe-outdoor-toys-2026-w38",
+              "shared": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "christmas-gifts-for-5-year-old-boys",
+      "ageYears": 5,
+      "audience": "boys",
+      "poolSize": 36,
+      "picks": [
+        {
+          "rank": 1,
+          "_id": "review-learning-resources-snap-cubes-100-piece-set",
+          "slug": "learning-resources-snap-cubes-100-piece-set",
+          "productName": "Learning Resources Snap Cubes 100-Piece Set",
+          "brand": "Learning Resources",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 108,
+            "minMonths": 60
+          },
+          "ageLabel": "5–9 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 70,
+          "developmentScore": 82,
+          "motorSkills": 86,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 66,
+          "materials": [
+            "plastic"
+          ],
+          "pros": [
+            "Snapping on all sides makes towers and arrays hold together",
+            "Good for counting, grouping, area and early multiplication",
+            "Easy for small hands to connect and pull apart",
+            "Instruction guide included"
+          ],
+          "cons": [
+            "Loose small parts, so not for households with toddlers underfoot",
+            "Plastic-only construction feels utilitarian",
+            "100 cubes runs short if more than two children share"
+          ],
+          "chokingHazardAssessment": "One hundred loose plastic cubes, each roughly 2 cm on a side. The retailer states it is not for children under 3 and describes the set for kindergarten through third grade. Individual cubes are small parts and a choking risk for younger children; SafeNest has not physically measured them. Store the set closed and out of reach of toddlers, and check the count before tidying up.",
+          "qualifiedAssessment": "One hundred loose plastic cubes, each roughly 2 cm on a side. The retailer states it is not for children under 3 and describes the set for kindergarten through third grade. Individual cubes are small parts and a choking risk for younger children; SafeNest has not physically measured them. Store the set closed and out of reach of toddlers, and check the count before tidying up.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Learning%20Resources%20Snap%20Cubes%20100-Piece%20Set",
+          "sharedWith": []
+        },
+        {
+          "rank": 2,
+          "_id": "review-magna-tiles-stardust",
+          "slug": "magna-tiles-stardust-15pc",
+          "productName": "Magna-Tiles Stardust 15-Piece Set",
+          "brand": "Magna-Tiles",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 96,
+            "minMonths": 36
+          },
+          "ageLabel": "3–8 years",
+          "fit": 0.25,
+          "fitTier": 1,
+          "safetyScore": 90,
+          "developmentScore": 86,
+          "motorSkills": 86,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 82,
+          "materials": [
+            "ABS plastic",
+            "sealed magnets",
+            "glitter encapsulation",
+            "BPA-free"
+          ],
+          "pros": [
+            "Gorgeous glitter and mirror tiles",
+            "Compatible with all Magna-Tiles",
+            "Spark imaginative building",
+            "Sealed glitter is safe"
+          ],
+          "cons": [
+            "Only 15 pieces for high price",
+            "Glitter tiles can be harder to see through",
+            "Small set needs supplementing"
+          ],
+          "chokingHazardAssessment": "Same safety as original Magna-Tiles. Glitter is sealed inside tiles. Magnets fully enclosed. Ages 3+.",
+          "qualifiedAssessment": "Same safety as original Magna-Tiles. Glitter is sealed inside tiles. Magnets fully enclosed. Ages 3+.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Magna-Tiles%20Stardust%2015-Piece%20Set",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-school-age-kids",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "_id": "review-melissa-and-doug-underwater-ocean-floor-puzzle",
+          "slug": "melissa-and-doug-underwater-ocean-floor-puzzle",
+          "productName": "Melissa & Doug Underwater Ocean Floor Puzzle",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.333,
+          "fitTier": 1,
+          "safetyScore": 88,
+          "developmentScore": 81,
+          "motorSkills": 80,
+          "cognitiveSkills": 90,
+          "sensoryEngagement": 70,
+          "materials": [
+            "recycled cardboard",
+            "non-toxic inks"
+          ],
+          "pros": [
+            "Large floor puzzle for group play",
+            "Teaches sea animals and problem solving",
+            "Thick, durable pieces",
+            "Made with recycled materials"
+          ],
+          "cons": [
+            "Takes floor space to assemble",
+            "Cardboard can bend if stepped on"
+          ],
+          "chokingHazardAssessment": "Large jumbo cardboard pieces; labeled for ages 3 and up. Not for children who still mouth objects.",
+          "qualifiedAssessment": "Large jumbo cardboard pieces; labeled for ages 3 and up. Not for children who still mouth objects.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Underwater%20Ocean%20Floor%20Puzzle",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "_id": "review-melissa-and-doug-wooden-construction-building-set-in-a-box",
+          "slug": "melissa-and-doug-wooden-construction-building-set-in-a-box",
+          "productName": "Melissa & Doug Wooden Construction Building Set in a Box",
+          "brand": "Melissa & Doug",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.333,
+          "fitTier": 1,
+          "safetyScore": 87,
+          "developmentScore": 84,
+          "motorSkills": 88,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 70,
+          "materials": [
+            "wood",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Encourages engineering and planning",
+            "Reusable storage box",
+            "Varied shapes for creative builds",
+            "Durable wood pieces"
+          ],
+          "cons": [
+            "Small parts not for under 3",
+            "Pieces can scatter"
+          ],
+          "chokingHazardAssessment": "48-piece set includes small building components; labeled for ages 3 and up. Not suitable for children who still mouth objects.",
+          "qualifiedAssessment": "48-piece set includes small building components; labeled for ages 3 and up. Not suitable for children who still mouth objects.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Wooden%20Construction%20Building%20Set%20in%20a%20Box",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "_id": "review-magna-tiles-travel-set-55",
+          "slug": "magna-tiles-travel-set-55",
+          "productName": "Magna-Tiles Travel Set 55",
+          "brand": "Magna-Tiles",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 96,
+            "minMonths": 36
+          },
+          "ageLabel": "3–8 years",
+          "fit": 0.25,
+          "fitTier": 1,
+          "safetyScore": 77,
+          "developmentScore": 84,
+          "motorSkills": 84,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 78,
+          "materials": [
+            "MABS plastic",
+            "non-toxic",
+            "BPA-free",
+            "phthalate-free"
+          ],
+          "pros": [
+            "Magnetic tiles stand up on the first try, which is why they work at three when blocks still topple",
+            "55 pieces is enough for a real structure rather than a demonstration",
+            "Shape and colour are built into the play, so sorting happens without being set as a task",
+            "Compatible with other Magna-Tiles sets, including Classic and Stardust"
+          ],
+          "cons": [
+            "Carries a small-parts warning, and a cracked tile exposes a magnet that must be removed from the house",
+            "Magnet strength varies between sets, so mixing brands of tile disappoints",
+            "Travel-size pieces are smaller than the full Classic set, which some builders notice"
+          ],
+          "chokingHazardAssessment": "Target labels this set for 3 years and up and carries the CPSC small-parts warning. The tiles themselves are larger than a three-year-old's mouth, but a magnetic tile that cracks exposes a magnet, and swallowed magnets are a surgical emergency rather than an ordinary choking incident. SafeNest has not measured or stress-tested the tiles. Check tiles for cracks before each session and retire any that sound loose when shaken.",
+          "qualifiedAssessment": "Target labels this set for 3 years and up and carries the CPSC small-parts warning. The tiles themselves are larger than a three-year-old's mouth, but a magnetic tile that cracks exposes a magnet, and swallowed magnets are a surgical emergency rather than an ordinary choking incident. SafeNest has not measured or stress-tested the tiles. Check tiles for cracks before each session and retire any that sound loose when shaken.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Magna-Tiles%20Travel%20Set%2055",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-school-age-kids",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "_id": "review-crayola-scribble-scrubbies-ocean-glow-lagoon-toy-set",
+          "slug": "crayola-scribble-scrubbies-ocean-glow-lagoon-toy-set",
+          "productName": "Crayola Scribble Scrubbies Ocean Glow Lagoon Toy Set",
+          "brand": "Crayola",
+          "category": "Sensory Toys",
+          "ageRange": {
+            "maxMonths": 84,
+            "minMonths": 36
+          },
+          "ageLabel": "3–7 years",
+          "fit": 0.286,
+          "fitTier": 1,
+          "safetyScore": 75,
+          "developmentScore": 81,
+          "motorSkills": 86,
+          "cognitiveSkills": 70,
+          "sensoryEngagement": 88,
+          "materials": [
+            "plastic",
+            "non-toxic",
+            "washable marker ink"
+          ],
+          "pros": [
+            "Colour it, wash it, colour it again, so one set does not become one afternoon",
+            "Washable markers come off skin and most washable clothing, which is the point of the range",
+            "Four creatures means two children can use the set at once",
+            "The scrub tub gives the washing step somewhere to happen other than the bathroom sink"
+          ],
+          "cons": [
+            "Carries a small-parts warning; marker caps are the piece to watch",
+            "Needs water nearby, so it is not a car or waiting-room activity",
+            "The companion app adds a screen to what is otherwise a screen-free set"
+          ],
+          "chokingHazardAssessment": "Target labels this 12-piece set for 3 years and up and carries the CPSC small-parts warning. The four flocked sea creatures and the scrub brush are hand-sized; the marker caps are the small parts worth watching, as they are on any marker set. SafeNest has not measured the components. Keep caps accounted for and the scrub tub emptied after use.",
+          "qualifiedAssessment": "Target labels this 12-piece set for 3 years and up and carries the CPSC small-parts warning. The four flocked sea creatures and the scrub brush are hand-sized; the marker caps are the small parts worth watching, as they are on any marker set. SafeNest has not measured the components. Keep caps accounted for and the scrub tub emptied after use.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Crayola%20Scribble%20Scrubbies%20Ocean%20Glow%20Lagoon%20Toy%20Set",
+          "sharedWith": []
+        },
+        {
+          "rank": 7,
+          "_id": "review-learning-resources-wooden-pattern-blocks-250-piece-set",
+          "slug": "learning-resources-wooden-pattern-blocks-250-piece-set",
+          "productName": "Learning Resources Wooden Pattern Blocks 250-Piece Set",
+          "brand": "Learning Resources",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 96,
+            "minMonths": 36
+          },
+          "ageLabel": "3–8 years",
+          "fit": 0.25,
+          "fitTier": 1,
+          "safetyScore": 72,
+          "developmentScore": 84,
+          "motorSkills": 84,
+          "cognitiveSkills": 90,
+          "sensoryEngagement": 74,
+          "materials": [
+            "wood",
+            "water-based paint"
+          ],
+          "pros": [
+            "Six shapes and colours cover symmetry, tessellation and fractions",
+            "250 pieces is enough for two children to work at once",
+            "Wood holds its edge far better than foam or thin plastic",
+            "Storage tub included, which matters for a set this size"
+          ],
+          "cons": [
+            "Small parts make it unsuitable around children under 3",
+            "Pieces scatter and are easy to lose without a dedicated tray",
+            "No pattern cards included, so you supply the prompts"
+          ],
+          "chokingHazardAssessment": "This is a 250-piece set of small, flat wooden shapes. The retailer states it is not for children under 3, and the listing is labelled for ages 3 and older. Individual blocks are around 1 cm thick and small enough to be a choking risk for a child who still mouths objects. SafeNest has not physically measured them. Keep the set away from younger siblings and count pieces back into the tub after use.",
+          "qualifiedAssessment": "This is a 250-piece set of small, flat wooden shapes. The retailer states it is not for children under 3, and the listing is labelled for ages 3 and older. Individual blocks are around 1 cm thick and small enough to be a choking risk for a child who still mouths objects. SafeNest has not physically measured them. Keep the set away from younger siblings and count pieces back into the tub after use.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Learning%20Resources%20Wooden%20Pattern%20Blocks%20250-Piece%20Set",
+          "sharedWith": []
+        }
+      ]
+    },
+    {
+      "slug": "christmas-gifts-for-5-year-old-girls",
+      "ageYears": 5,
+      "audience": "girls",
+      "poolSize": 36,
+      "picks": [
+        {
+          "rank": 1,
+          "_id": "review-educational-insights-kanoodle-jr-spatial-reasoning-strategy-game",
+          "slug": "educational-insights-kanoodle-jr-spatial-reasoning-strategy-game",
+          "productName": "Educational Insights Kanoodle Jr. Spatial Reasoning Strategy Game",
+          "brand": "Educational Insights",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 84,
+            "minMonths": 48
+          },
+          "ageLabel": "4–7 years",
+          "fit": 0.4,
+          "fitTier": 2,
+          "safetyScore": 79,
+          "developmentScore": 76,
+          "motorSkills": 74,
+          "cognitiveSkills": 92,
+          "sensoryEngagement": 58,
+          "materials": [
+            "plastic"
+          ],
+          "pros": [
+            "The only Kanoodle in the range with no small-parts warning on its Target listing",
+            "60 challenges across three puzzle types, so difficulty climbs with the child",
+            "Single-player, which makes it a genuine quiet-time toy rather than one needing a partner",
+            "Case doubles as the board and holds every piece, so it travels"
+          ],
+          "cons": [
+            "Six pieces and 60 puzzles is a finite set; a quick four-year-old exhausts it",
+            "Solo play by design, so it does nothing for a child who wants a game with someone",
+            "Puzzle cards are paper and will not survive being treated as toys"
+          ],
+          "chokingHazardAssessment": "Target labels this for 4 years and up and shows no small-parts warning, which separates Kanoodle Jr. from the adult Kanoodle sets: the listing describes six large pieces sized for small hands rather than twelve standard ones. SafeNest has not measured them. The case closes over the pieces, which is what keeps a six-piece set from becoming a five-piece set.",
+          "qualifiedAssessment": "Target labels this for 4 years and up and shows no small-parts warning, which separates Kanoodle Jr. from the adult Kanoodle sets: the listing describes six large pieces sized for small hands rather than twelve standard ones. SafeNest has not measured them. The case closes over the pieces, which is what keeps a six-piece set from becoming a five-piece set.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Educational%20Insights%20Kanoodle%20Jr.%20Spatial%20Reasoning%20Strategy%20Game",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "_id": "review-hape-string-along-shapes",
+          "slug": "hape-string-along-shapes",
+          "productName": "Hape String-Along Shapes Stacking Game",
+          "brand": "Hape",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 96,
+            "minMonths": 36
+          },
+          "ageLabel": "3–8 years",
+          "fit": 0.25,
+          "fitTier": 1,
+          "safetyScore": 89,
+          "developmentScore": 85,
+          "motorSkills": 90,
+          "cognitiveSkills": 86,
+          "sensoryEngagement": 74,
+          "materials": [
+            "wood",
+            "cotton lace",
+            "child-safe paint"
+          ],
+          "pros": [
+            "Two ways to play: lace or stack",
+            "Teaches sorting, counting, and color recognition",
+            "Develops fine motor and hand-eye coordination",
+            "Sturdy long-lasting wood construction"
+          ],
+          "cons": [
+            "Lace is a strangulation risk without supervision",
+            "Not for children under 3",
+            "Blocks can scatter easily"
+          ],
+          "chokingHazardAssessment": "Thirty-two colored wooden blocks with two laces. Labeled choking hazard for small parts; not for children under 3. Includes a lace, so adult supervision recommended for ages 3+.",
+          "qualifiedAssessment": "Thirty-two colored wooden blocks with two laces. Labeled choking hazard for small parts; not for children under 3. Includes a lace, so adult supervision recommended for ages 3+.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Hape%20String-Along%20Shapes%20Stacking%20Game",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-school-age-kids",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "_id": "review-sensory-bin",
+          "slug": "learning-resources-playfoam-sensory",
+          "productName": "Learning Resources Playfoam Sensory Set",
+          "brand": "Learning Resources",
+          "category": "Sensory Toys",
+          "ageRange": {
+            "maxMonths": 96,
+            "minMonths": 36
+          },
+          "ageLabel": "3–8 years",
+          "fit": 0.25,
+          "fitTier": 1,
+          "safetyScore": 88,
+          "developmentScore": 86,
+          "motorSkills": 85,
+          "cognitiveSkills": 78,
+          "sensoryEngagement": 95,
+          "materials": [
+            "non-toxic foam compound",
+            "recyclable packaging"
+          ],
+          "pros": [
+            "Mess-free sensory play",
+            "Never dries out",
+            "Multiple colors included",
+            "Encourages fine motor skills"
+          ],
+          "cons": [
+            "Not suitable for children who mouth toys",
+            "Can stick to carpet if pressed in"
+          ],
+          "chokingHazardAssessment": "Foam pieces can break into small chunks. Recommended for 3+ years with supervision.",
+          "qualifiedAssessment": "Foam pieces can break into small chunks. Recommended for 3+ years with supervision.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Learning%20Resources%20Playfoam%20Sensory%20Set",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-school-age-kids",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "_id": "review-melissa-and-doug-magnetic-wooden-puzzle-game-set",
+          "slug": "melissa-and-doug-magnetic-wooden-puzzle-game-set",
+          "productName": "Melissa & Doug Magnetic Wooden Puzzle Game Set",
+          "brand": "Melissa & Doug",
+          "category": "Educational Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.333,
+          "fitTier": 1,
+          "safetyScore": 86,
+          "developmentScore": 85,
+          "motorSkills": 90,
+          "cognitiveSkills": 86,
+          "sensoryEngagement": 74,
+          "materials": [
+            "wood",
+            "magnets",
+            "non-toxic paint"
+          ],
+          "pros": [
+            "Magnetic catch-and-lift play",
+            "Two themed boards (fishing and bugs)",
+            "Builds hand-eye coordination",
+            "Durable wood pieces"
+          ],
+          "cons": [
+            "Small magnetic parts not for under 3",
+            "Pieces can be misplaced"
+          ],
+          "chokingHazardAssessment": "Includes small magnetic pieces and wands; labeled for ages 3 and up due to small parts and magnets. Keep away from children under 3; magnets must not be swallowed.",
+          "qualifiedAssessment": "Includes small magnetic pieces and wands; labeled for ages 3 and up due to small parts and magnets. Keep away from children under 3; magnets must not be swallowed.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Magnetic%20Wooden%20Puzzle%20Game%20Set",
+          "sharedWith": [
+            {
+              "page": "gift-guide:gifts-for-4-to-6-year-olds",
+              "shared": 2
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "_id": "review-melissa-and-doug-sunny-patch-spark-shark-fish-hunt-pool-game",
+          "slug": "melissa-and-doug-sunny-patch-spark-shark-fish-hunt-pool-game",
+          "productName": "Melissa & Doug Sunny Patch Spark Shark Fish Hunt Pool Game",
+          "brand": "Melissa & Doug",
+          "category": "Outdoor Toys",
+          "ageRange": {
+            "maxMonths": 72,
+            "minMonths": 36
+          },
+          "ageLabel": "3–6 years",
+          "fit": 0.333,
+          "fitTier": 1,
+          "safetyScore": 86,
+          "developmentScore": 83,
+          "motorSkills": 88,
+          "cognitiveSkills": 78,
+          "sensoryEngagement": 82,
+          "materials": [
+            "BPA-free plastic"
+          ],
+          "pros": [
+            "Active pool and water play",
+            "Two nets for cooperative play",
+            "Builds gross-motor coordination",
+            "Durable for outdoor use"
+          ],
+          "cons": [
+            "Requires water and supervision",
+            "Fish sinkers can be misplaced"
+          ],
+          "chokingHazardAssessment": "Includes two nets and six sinker fish sized above the small-parts gauge; labeled for ages 3 and up. Adult supervision required near water at all times.",
+          "qualifiedAssessment": "Includes two nets and six sinker fish sized above the small-parts gauge; labeled for ages 3 and up. Adult supervision required near water at all times.",
+          "affiliateUrl": "https://www.amazon.com/s?k=Melissa%20%26%20Doug%20Sunny%20Patch%20Spark%20Shark%20Fish%20Hunt%20Pool%20Game",
+          "sharedWith": [
+            {
+              "page": "blog:top-7-toys-safe-fourth-of-july",
+              "shared": 1
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "_id": "review-gravitrax-junior-starter-set-my-planet-xxl",
+          "slug": "gravitrax-junior-starter-set-my-planet-xxl",
+          "productName": "GraviTrax Junior Starter Set My Planet XXL",
+          "brand": "GraviTrax (Ravensburger)",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 84,
+            "minMonths": 36
+          },
+          "ageLabel": "3–7 years",
+          "fit": 0.286,
+          "fitTier": 1,
+          "safetyScore": 75,
+          "developmentScore": 86,
+          "motorSkills": 86,
+          "cognitiveSkills": 90,
+          "sensoryEngagement": 80,
+          "materials": [
+            "wood bioplastic",
+            "metal",
+            "cardboard",
+            "plastic"
+          ],
+          "pros": [
+            "Target states an age range rather than an open-ended minimum, so the labelling is unusually specific",
+            "200 components make four themed worlds, which gives a three-year-old something to decorate as well as build",
+            "Cause and effect is immediate, so a failed track teaches without an adult explaining",
+            "Expansion sets extend the same system rather than replacing it"
+          ],
+          "cons": [
+            "Marbles carry a small-parts warning and need counting in and out every session",
+            "A tall run collapses easily, which frustrates at the younger end of the range",
+            "Takes more floor or table area than the box suggests"
+          ],
+          "chokingHazardAssessment": "Target states a suggested age of 3 to 7 years and carries the CPSC small-parts warning. A marble run is the clearest case of that warning mattering: the marbles are the whole point of the toy and they are exactly the size a toddler mouths. SafeNest has not measured them. Count the marbles back into the box at the end of play, and keep the set on a table rather than on a floor a baby crawls across.",
+          "qualifiedAssessment": "Target states a suggested age of 3 to 7 years and carries the CPSC small-parts warning. A marble run is the clearest case of that warning mattering: the marbles are the whole point of the toy and they are exactly the size a toddler mouths. SafeNest has not measured them. Count the marbles back into the box at the end of play, and keep the set on a table rather than on a floor a baby crawls across.",
+          "affiliateUrl": "https://www.amazon.com/s?k=GraviTrax%20Junior%20Starter%20Set%20My%20Planet%20XXL",
+          "sharedWith": []
+        },
+        {
+          "rank": 7,
+          "_id": "review-gravitrax-dino-starter-set",
+          "slug": "gravitrax-dino-starter-set",
+          "productName": "GraviTrax Dino Starter Set",
+          "brand": "GraviTrax (Ravensburger)",
+          "category": "Building Toys",
+          "ageRange": {
+            "maxMonths": 84,
+            "minMonths": 36
+          },
+          "ageLabel": "3–7 years",
+          "fit": 0.286,
+          "fitTier": 1,
+          "safetyScore": 75,
+          "developmentScore": 84,
+          "motorSkills": 84,
+          "cognitiveSkills": 88,
+          "sensoryEngagement": 80,
+          "materials": [
+            "wood bioplastic",
+            "metal",
+            "plastic"
+          ],
+          "pros": [
+            "Target states a 3 to 7 year range rather than an open minimum, which is rare on a construction set",
+            "Dinosaur figures give the marble run a story, which holds attention longer at three and four",
+            "Smaller than the XXL set, so it suits a child who has not built a run before",
+            "Part of the GraviTrax Junior system, so it combines with other Junior sets"
+          ],
+          "cons": [
+            "Marbles carry a small-parts warning and need supervision in a mixed-age household",
+            "Fewer components than the XXL starter set, so the runs are short",
+            "Dinosaur figures are decorative, which disappoints a child expecting them to do something"
+          ],
+          "chokingHazardAssessment": "Target states a suggested age of 3 to 7 years and carries the CPSC small-parts warning. The marbles are small and are the moving part of the toy, so this belongs on a table and not on a floor shared with a child under three. SafeNest has not measured the components. The dinosaur figures are the next-smallest pieces and should be counted back in with the marbles.",
+          "qualifiedAssessment": "Target states a suggested age of 3 to 7 years and carries the CPSC small-parts warning. The marbles are small and are the moving part of the toy, so this belongs on a table and not on a floor shared with a child under three. SafeNest has not measured the components. The dinosaur figures are the next-smallest pieces and should be counted back in with the marbles.",
+          "affiliateUrl": "https://www.amazon.com/s?k=GraviTrax%20Dino%20Starter%20Set",
+          "sharedWith": []
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "_id": "review-hape-rainbow-bead-abacus",
+      "slug": "hape-rainbow-bead-abacus",
+      "reason": "pending-recall-lead"
+    },
+    {
+      "_id": "review-hape-shape-sorter-xylophone",
+      "slug": "hape-shape-sorter-xylophone",
+      "reason": "direct-link-blocked"
+    },
+    {
+      "_id": "review-lego-duplo-brick-box",
+      "slug": "lego-duplo-classic-brick-box",
+      "reason": "direct-link-blocked"
+    },
+    {
+      "_id": "review-lego-duplo-steam-train",
+      "slug": "lego-duplo-steam-train",
+      "reason": "direct-link-blocked"
+    },
+    {
+      "_id": "review-little-tikes-first-slide",
+      "slug": "little-tikes-first-slide",
+      "reason": "direct-link-unavailable"
+    },
+    {
+      "_id": "review-magna-tiles-100",
+      "slug": "magna-tiles-clear-colors-100pc",
+      "reason": "direct-link-blocked"
+    },
+    {
+      "_id": "review-mega-bloks",
+      "slug": "mega-bloks-first-builders",
+      "reason": "stranded-qualifier-fragment"
+    },
+    {
+      "_id": "review-melissa-and-doug-shape-sorting-wooden-dump-truck",
+      "slug": "melissa-and-doug-shape-sorting-wooden-dump-truck",
+      "reason": "pending-recall-lead"
+    },
+    {
+      "_id": "review-melissa-and-doug-standard-unit-solid-wood-building-blocks",
+      "slug": "melissa-and-doug-standard-unit-solid-wood-building-blocks",
+      "reason": "pending-recall-lead"
+    },
+    {
+      "_id": "review-picassotiles-100pc-magnet-tiles",
+      "slug": "picassotiles-100-piece-magnetic-tiles",
+      "reason": "pending-recall-lead"
+    },
+    {
+      "_id": "review-plantoys-stacking-ring",
+      "slug": "plantoys-stacking-ring",
+      "reason": "direct-link-unavailable"
+    },
+    {
+      "_id": "review-step2-ball-buddies-adventure-center-water-table",
+      "slug": "step2-ball-buddies-adventure-center-water-table",
+      "reason": "pending-recall-lead"
+    },
+    {
+      "_id": "review-water-table",
+      "slug": "step2-rain-showers-water-table",
+      "reason": "direct-link-blocked"
+    }
+  ]
+}

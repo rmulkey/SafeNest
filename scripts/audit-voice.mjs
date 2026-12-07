@@ -23,6 +23,9 @@
  * Usage:
  *   node scripts/audit-voice.mjs            # CMS content
  *   node scripts/audit-voice.mjs --verbose  # with the offending sentence
+ *   node scripts/audit-voice.mjs --posts-json <file>
+ *       # also scan unpublished posts: a JSON array of { slug, title, excerpt,
+ *       # body }, e.g. a seed's dry-run preview, checked before anything is written
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -215,6 +218,25 @@ if (TOKEN) {
 } else {
   console.log("(no SANITY_API_TOKEN — scanned codebase copy only)\n");
 }
+// ── Unpublished posts (--posts-json) ─────────────────────────────────────────
+const postsJsonAt = process.argv.indexOf("--posts-json");
+let previewFindings = null;
+if (postsJsonAt >= 0) {
+  const file = process.argv[postsJsonAt + 1];
+  const previews = JSON.parse(readFileSync(file, "utf-8"));
+  const before = findings.length;
+  for (const p of previews) {
+    const slug = typeof p.slug === "string" ? p.slug : p.slug?.current;
+    // Same text and checks as a CMS blog post; the title is scanned too, since
+    // nothing has reviewed it yet.
+    scan(p.title, `preview:blogPost/${slug}`, findings);
+    const t = [p.excerpt, blocksToText(p.body)].filter(Boolean).join("\n");
+    scan(t, `preview:blogPost/${slug}`, findings);
+    const r = rhythm(t);
+    if (r) rhythms.push({ what: `preview/${slug}`, ...r });
+  }
+  previewFindings = { posts: previews.length, found: findings.slice(before) };
+}
 
 // ── Report ───────────────────────────────────────────────────────────────────
 const order = { ACCURACY: 0, FIRSTHAND: 1, VOICE: 2 };
@@ -238,6 +260,12 @@ console.log(
   `accuracy ${counts.ACCURACY || 0} · firsthand ${counts.FIRSTHAND || 0} · voice ${counts.VOICE || 0}`
 );
 
+if (previewFindings) {
+  const c = previewFindings.found.reduce((a, f) => ((a[f.group] = (a[f.group] || 0) + 1), a), {});
+  console.log(
+    `preview (${previewFindings.posts} posts): accuracy ${c.ACCURACY || 0} · firsthand ${c.FIRSTHAND || 0} · voice ${c.VOICE || 0}`
+  );
+}
 if (rhythms.length) {
   // Coefficient of variation under ~0.45 means suspiciously even sentence
   // lengths — human writing varies far more than that.
