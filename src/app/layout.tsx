@@ -70,6 +70,9 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        {/* The cookie banner portals here, so it is reached right after the
+            skip link instead of after every link on the page. */}
+        <div id="consent-banner-root" />
         <Suspense>
           <AnalyticsProvider>
             <Header />

@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { SITE_URL } from "@/lib/seo/site-config";
+import {
+  CONSENT_GATED_TOOLS,
+  formatToolList,
+} from "@/lib/analytics/consent-tools";
 
 /**
  * Privacy page.
@@ -12,8 +16,11 @@ import { SITE_URL } from "@/lib/seo/site-config";
  *    SHA-256 of `${ip}:${userAgent}` — described as a pseudonymous identifier
  *    rather than "anonymous", because a hash derived from an IP is not the same
  *    thing as not collecting one
- *  - GA4 / PostHog / Meta Pixel load only after consent is granted and are
- *    removed on withdrawal (AnalyticsProvider)
+ *  - GA4 / PostHog / Meta Pixel load only after consent is granted, are
+ *    removed on withdrawal (AnalyticsProvider), and load at all only when their
+ *    NEXT_PUBLIC_* ID is set. Production sets none of them, so the analytics
+ *    and cookies sections name only the tools in CONSENT_GATED_TOOLS, which
+ *    reads the same env vars at build time.
  *  - Vercel Analytics + Speed Insights load outside that gate
  *  - Klaviyo is NOT used: KLAVIYO_API_KEY is unreferenced by any code path
  *  - Clerk is NOT used: no @clerk package is installed and nothing calls it
@@ -39,7 +46,13 @@ export const metadata: Metadata = {
 };
 
 /** Last substantive edit to this page. Update when the content changes. */
-const LAST_UPDATED = "2026-08-17";
+const LAST_UPDATED = "2026-12-07";
+
+const GATED_NAMES = CONSENT_GATED_TOOLS.map((tool) => tool.name);
+const GATED_LIST = formatToolList(GATED_NAMES);
+const GATED_VENDORS = formatToolList(CONSENT_GATED_TOOLS.map((tool) => tool.vendor));
+const ONE_GATED_TOOL = CONSENT_GATED_TOOLS.length === 1;
+const HAS_META_PIXEL = CONSENT_GATED_TOOLS.some((tool) => tool.vendor === "Meta");
 
 function Section({
   id,
@@ -143,36 +156,63 @@ export default function PrivacyPage() {
 
       <Section id="analytics" heading="Analytics, and what only runs with consent">
         <p>
-          Google Analytics 4, PostHog and the Meta Pixel load{" "}
-          <strong className="font-medium text-foreground">
-            only after you accept
-          </strong>{" "}
-          on the cookie banner. Decline, and they are not loaded; withdraw
-          consent after accepting, and they are removed. While consent is
-          declined, page views are counted locally in your own browser and are
-          not sent anywhere.
+          We use Vercel Web Analytics and Vercel Speed Insights to measure
+          aggregate traffic and page performance. They do not use cookies and do
+          not build a per-person profile. They run whether or not you answer the
+          cookie banner, because they do not identify you.
         </p>
+        {CONSENT_GATED_TOOLS.length === 0 ? (
+          <p>
+            No other analytics or advertising tools are switched on. If one is
+            added, it will load only after you accept on the cookie banner, and
+            it will be named here.
+          </p>
+        ) : (
+          <>
+            <p>
+              {GATED_LIST.charAt(0).toUpperCase() + GATED_LIST.slice(1)}{" "}
+              {ONE_GATED_TOOL ? "loads" : "load"}{" "}
+              <strong className="font-medium text-foreground">
+                only after you accept
+              </strong>{" "}
+              on the cookie banner. Decline, and {ONE_GATED_TOOL ? "it is" : "they are"}{" "}
+              not loaded; withdraw consent after accepting, and{" "}
+              {ONE_GATED_TOOL ? "it is" : "they are"} removed.
+            </p>
+            <p>
+              Where {ONE_GATED_TOOL ? "that tool is" : "those tools are"} active,
+              data goes to {GATED_VENDORS}
+              {ONE_GATED_TOOL ? "" : " respectively"} under their own policies.
+              {HAS_META_PIXEL && (
+                <>
+                  {" "}The Meta Pixel in particular allows Meta to associate the
+                  visit with its own advertising profile of you — that is
+                  Meta&apos;s processing, not ours, and declining consent
+                  prevents it.
+                </>
+              )}
+            </p>
+          </>
+        )}
         <p>
-          Where those tools are active, data goes to Google, PostHog and Meta
-          respectively under their own policies. The Meta Pixel in particular
-          allows Meta to associate the visit with its own advertising profile of
-          you — that is Meta&apos;s processing, not ours, and declining consent
-          prevents it.
-        </p>
-        <p>
-          Separately, we use Vercel Web Analytics and Vercel Speed Insights to
-          measure aggregate traffic and page performance. These do not use
-          cookies and do not build a per-person profile. They are not part of the
-          consent gate, because they do not identify you.
+          While consent is declined or unanswered, page views are counted
+          locally in your own browser and are not sent anywhere.
         </p>
       </Section>
 
       <Section id="cookies" heading="Cookies">
-        <p>
-          The site stores your cookie choice so it does not have to ask again.
-          Beyond that, cookies are only set by the analytics tools listed above,
-          and only once you have accepted them.
-        </p>
+        {CONSENT_GATED_TOOLS.length === 0 ? (
+          <p>
+            The site stores your cookie choice in your browser so it does not
+            have to ask again. No other cookies are set.
+          </p>
+        ) : (
+          <p>
+            The site stores your cookie choice so it does not have to ask again.
+            Beyond that, cookies are only set by the analytics tools listed
+            above, and only once you have accepted them.
+          </p>
+        )}
       </Section>
 
       <Section id="children" heading="Children">

@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import {
+  CONSENT_GATED_TOOLS,
+  formatToolList,
+} from "@/lib/analytics/consent-tools";
 
 const CONSENT_COOKIE_KEY = "safenest_cookie_consent";
 const CONSENT_META_KEY = `${CONSENT_COOKIE_KEY}_meta`;
@@ -231,32 +237,53 @@ export function CookieConsentBanner() {
   // agree on rendering nothing; "granted"/"declined" means the choice is made.
   if (consent !== null) return null;
 
-  return (
+  /*
+   * Compact, and portalled to #consent-banner-root right after the skip link.
+   * The old banner was 205 px tall on a 375 px phone (31% of the screen), was
+   * the largest paint on / and /recalls, and sat last in the tab order, 45-59
+   * Tabs from the top. The portal is safe here: the early return above means
+   * this only runs after hydration, when `document` exists.
+   *
+   * The copy names only what runs. Vercel Web Analytics and Speed Insights
+   * always run and set no cookies; consent-gated tools are named only when
+   * this build has their IDs (see consent-tools.ts).
+   */
+  const gated = formatToolList(CONSENT_GATED_TOOLS.map((tool) => tool.name));
+  const banner = (
     <div
       ref={bannerRef}
       role="dialog"
       aria-label="Cookie consent"
       aria-describedby="cookie-consent-description"
-      className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg p-4 md:p-6"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card px-4 py-3 shadow-lg"
     >
-      <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <p id="cookie-consent-description" className="text-sm text-gray-700 flex-1">
-          We use cookies and analytics tools (Google Analytics, PostHog, Meta Pixel) to
-          understand how visitors use our site and improve our content. You can accept or
-          decline analytics cookies. Declining means we only track anonymous page view
-          counts with no personal data collected.
+      <div className="mx-auto flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+        <p
+          id="cookie-consent-description"
+          className="flex-1 text-xs leading-snug text-muted-foreground sm:text-sm"
+        >
+          We count visits and page speed with Vercel Web Analytics and Speed
+          Insights, which set no cookies.
+          {CONSENT_GATED_TOOLS.length > 0 && (
+            <>
+              {" "}Accept to also load {gated}, which set cookies.
+            </>
+          )}{" "}
+          <Link href="/privacy#analytics" className="underline underline-offset-2">
+            Privacy details
+          </Link>
         </p>
-        <div className="flex gap-3 shrink-0">
+        <div className="flex shrink-0 gap-2">
           <button
             onClick={decline}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+            className="rounded-md bg-muted px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted/70"
             aria-label="Decline analytics cookies"
           >
             Decline
           </button>
           <button
             onClick={grant}
-            className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
+            className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700"
             aria-label="Accept analytics cookies"
           >
             Accept
@@ -264,5 +291,10 @@ export function CookieConsentBanner() {
         </div>
       </div>
     </div>
+  );
+
+  return createPortal(
+    banner,
+    document.getElementById("consent-banner-root") ?? document.body
   );
 }
