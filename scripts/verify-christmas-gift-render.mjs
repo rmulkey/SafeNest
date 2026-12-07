@@ -97,7 +97,9 @@ function resolveStreamed(html) {
   const texts = new Map();
   let doc = "";
   let at = 0;
-  const open = /<div hidden id="(S:\d+)">/g;
+  // React numbers segments in hex (S:9, S:a, S:1f): a page with more than ten
+  // segments, as an uncached local render produces, has ids \d+ would miss.
+  const open = /<div hidden id="(S:[0-9a-f]+)">/g;
   for (let m; (m = open.exec(html)); ) {
     const end = closingDiv(html, m.index + m[0].length);
     doc += html.slice(at, m.index);
