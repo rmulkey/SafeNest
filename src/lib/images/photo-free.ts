@@ -1,7 +1,7 @@
 import { BookOpen, Hand, LayoutGrid, Shapes, Sun, type LucideIcon } from "lucide-react";
 
 /**
- * The photo-free product card switch (expert panel idea 6, item 4).
+ * The photo-free product card switch (panel idea 6, item 4).
  *
  * OFF in production. It is on only when NEXT_PUBLIC_PHOTO_FREE_CARDS is exactly
  * "on" at build time; the variable is set nowhere (not in .env.local, not on
