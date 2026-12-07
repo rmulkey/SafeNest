@@ -45,6 +45,7 @@ import { formatAgeRange } from "@/lib/content/format-age";
 import { buildReviewDescription } from "@/lib/seo/review-description";
 import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
 import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
+import { FeaturedIn } from "@/components/seo/FeaturedIn";
 
 interface ToyReview {
   _id: string;
@@ -394,6 +395,7 @@ export default async function ToyReviewPage({ params }: PageProps) {
         </div>
       )}
       <GiftGuideLink ageRange={review.ageRange} className="-mt-4 mb-8" />
+      <FeaturedIn reviewId={review._id} className="-mt-6 mb-8" />
 
       {/* Score Displays */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">

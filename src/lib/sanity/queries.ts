@@ -561,3 +561,27 @@ export const approvedEndorsementsQuery = groq`
     profileUrl
   }
 `;
+
+// ─── Christmas surfacing ───────────────────────────────────────────────────────
+
+/**
+ * Everything that features one review, for its "Featured in" line: buying
+ * guides that reference it anywhere (not only in reviews[]) and the Christmas
+ * lists among $christmasSlugs that reference it. Gift guides are code, not
+ * documents, so their membership comes from getGiftGuideMembership instead.
+ */
+export const featuredInQuery = groq`{
+  "buyingGuides": *[_type == "buyingGuide" && defined(slug.current) && references($id)] | order(title asc) {
+    title, "slug": slug.current
+  },
+  "christmasLists": *[_type == "blogPost" && slug.current in $christmasSlugs && references($id)] {
+    title, "slug": slug.current
+  }
+}`;
+
+/** The stored titles and pick counts of the posts in $slugs (the Christmas lists). */
+export const christmasListTitlesQuery = groq`
+  *[_type == "blogPost" && slug.current in $slugs] {
+    title, "slug": slug.current, "pickCount": count(body[_type == "reviewPick"])
+  }
+`;
