@@ -137,11 +137,6 @@ export default async function GiftGuideDetailPage({
                     {index + 1}
                   </span>
                   <div className="relative size-28 overflow-hidden rounded-lg bg-muted">
-                    {award && (
-                      <span className="absolute left-1.5 top-1.5 z-10">
-                        <AwardBadge variant={award} size="sm" />
-                      </span>
-                    )}
                     {product.mainImage ? (
                       <Image
                         src={urlForImage(product.mainImage)
@@ -163,6 +158,9 @@ export default async function GiftGuideDetailPage({
 
                 {/* Details */}
                 <div className="flex min-w-0 flex-1 flex-col">
+                  {award && (
+                    <AwardBadge variant={award} size="sm" className="mb-1 self-start" />
+                  )}
                   <Link
                     href={`/reviews/${product.slug.current}`}
                     className="group"

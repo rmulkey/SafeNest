@@ -42,7 +42,7 @@ export function AwardBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full font-semibold shadow-sm ${sizeClasses} ${classes} ${className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full font-semibold shadow-sm ${sizeClasses} ${classes} ${className}`}
     >
       {label}
     </span>

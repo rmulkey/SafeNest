@@ -24,8 +24,12 @@ function primaryAffiliateLink(review: ToyReviewSummary) {
 }
 
 /**
- * Responsive comparison table for best-of pages. Renders a real table on sm+
- * screens and a stacked card list on small screens. Sorted by safetyScore desc.
+ * Responsive comparison table for best-of pages. Renders a real table on lg+
+ * screens and a stacked card list below that. Sorted by safetyScore desc.
+ *
+ * Why lg, not sm: between 640 and 1023 px the product column of the table
+ * computed to well under 200 px, the buy button wrapped to three lines and the
+ * award badge to four. The stacked cards are the readable layout there.
  */
 export function ComparisonTable({ reviews, awards, caption }: ComparisonTableProps) {
   const sorted = [...reviews].sort((a, b) => b.safetyScore - a.safetyScore);
@@ -33,9 +37,9 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
   return (
     <div className="rounded-xl border border-border bg-card shadow-sm">
       {/*
-        Table view — sm screens and up.
+        Table view — lg screens and up.
 
-        The scroll container is focusable and labelled. Six columns including a
+        The scroll container is focusable and labelled. Five columns including a
         thumbnail and a button overflow on small tablets, and an `overflow-x-auto`
         div with no tabindex leaves keyboard-only users unable to reach the
         off-screen columns at all (WCAG 2.1.1). `tabIndex={0}` makes the region
@@ -43,14 +47,14 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
         rather than an anonymous scroll box.
       */}
       <div
-        className="hidden sm:block overflow-x-auto"
+        className="hidden lg:block overflow-x-auto"
         tabIndex={0}
         role="region"
         aria-label={`Comparison of ${caption}, scrollable`}
       >
         <table className="w-full text-sm">
           <caption className="sr-only">
-            {`Comparison of ${caption}. Columns: product, age range, safety score, development score, award, price. Sorted by safety score, highest first.`}
+            {`Comparison of ${caption}. Columns: product (with any award), age range, safety score, development score, buy link. Sorted by safety score, highest first.`}
           </caption>
           <thead>
             <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted-foreground">
@@ -72,11 +76,10 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
               <th scope="col" className="px-4 py-3 text-center font-medium">
                 Development
               </th>
-              <th scope="col" className="px-4 py-3 font-medium">
-                Award
-              </th>
+              {/* "Buy", not "Price": the site shows no prices (see BUY_CTA_LABEL),
+                  so a "Price" column with no price in it read as broken. */}
               <th scope="col" className="px-4 py-3 text-right font-medium">
-                Price
+                Buy
               </th>
             </tr>
           </thead>
@@ -89,7 +92,7 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
                   key={review._id}
                   className="border-b border-border/60 last:border-0 hover:bg-muted/40 transition-colors"
                 >
-                  {/* th scope="row", not td: in a six-column table the product
+                  {/* th scope="row", not td: in a five-column table the product
                       name is the label every other cell is read against. As a
                       td, cell announcements lost that context entirely. */}
                   <th scope="row" className="px-4 py-4 text-left font-normal">
@@ -104,6 +107,11 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
                       />
                       <span className="font-medium text-foreground group-hover:text-primary-600 transition-colors">
                         {review.productName}
+                        {award && (
+                          <span className="mt-1 block">
+                            <AwardBadge variant={award} size="sm" />
+                          </span>
+                        )}
                         {review.hasActiveRecall && (
                           <span className="mt-1 block">
                             <RecallFlag />
@@ -130,19 +138,13 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
                     </span>
                     <span className="text-muted-foreground">/100</span>
                   </td>
-                  <td className="px-4 py-4">
-                    {award ? (
-                      <AwardBadge variant={award} size="sm" />
-                    ) : (
-                      <span className="text-muted-foreground">—</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-4 text-right">
+                  <td className="px-4 py-4 text-right whitespace-nowrap">
                     {link ? (
                       <BuyButton
                         url={link.url}
                         tag={link.tag || AMAZON_TAG}
                         size="sm"
+                        className="whitespace-nowrap"
                       />
                     ) : (
                       <Link
@@ -160,8 +162,8 @@ export function ComparisonTable({ reviews, awards, caption }: ComparisonTablePro
         </table>
       </div>
 
-      {/* Stacked cards — below sm */}
-      <ul className="divide-y divide-border sm:hidden">
+      {/* Stacked cards — below lg */}
+      <ul className="divide-y divide-border lg:hidden">
         {sorted.map((review) => {
           const link = primaryAffiliateLink(review);
           const award = awards[review._id];

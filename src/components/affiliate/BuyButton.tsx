@@ -86,7 +86,7 @@ export function AmazonGlyphSprite() {
 function AmazonGlyph({ className = "" }: { className?: string }) {
   return (
     <svg
-      className={className}
+      className={`shrink-0 ${className}`}
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
