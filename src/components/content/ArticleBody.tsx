@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { urlForImage } from "@/lib/sanity/client";
+import { ReviewPickCard, isResolvedReviewPick } from "@/components/content/ReviewPickCard";
 
 export interface PortableMarkDef {
   _type: string;
@@ -26,6 +27,8 @@ export interface PortableBlock {
   // image block fields
   alt?: string;
   asset?: { _ref: string };
+  // reviewPick block field: the dereferenced review, or an unresolved reference
+  review?: unknown;
 }
 
 /**
@@ -154,6 +157,15 @@ export function ArticleBody({
       continue;
     }
 
+    // Inline product pick. An unresolved reference (a query that does not
+    // dereference picks) or a dangling one renders nothing.
+    if (block._type === "reviewPick") {
+      flushList();
+      if (isResolvedReviewPick(block.review)) {
+        elements.push(<ReviewPickCard key={block._key} review={block.review} />);
+      }
+      continue;
+    }
     if (block._type !== "block") continue;
 
     if (block.listItem) {

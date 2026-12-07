@@ -15,6 +15,10 @@ import { BuyButton } from "@/components/affiliate/BuyButton";
 import { AffiliateDisclosure } from "@/components/affiliate/AffiliateDisclosure";
 import { ProductThumb } from "@/components/reviews/ProductThumb";
 import { RecallFlag } from "@/components/recalls/RecallFlag";
+import {
+  isResolvedReviewPick,
+  type ReviewPickData,
+} from "@/components/content/ReviewPickCard";
 
 /** Fallback tag for legacy links stored without one. */
 const AMAZON_TAG = "safeneststore-20";
@@ -113,9 +117,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const postUrl = `${SITE_URL}/blog/${slug}`;
 
+  // Reviews already carded inline (reviewPick blocks) are left out of the shelf
+  // so the same buy button does not appear twice on the page.
+  const inlinePickIds = new Set(
+    (post.body ?? [])
+      .filter((b) => b._type === "reviewPick" && isResolvedReviewPick(b.review))
+      .map((b) => (b.review as ReviewPickData)._id)
+  );
   // Products this post covers. Empty for the explainer articles, which is why the
   // section below is conditional rather than always rendered.
-  const picks = post.relatedReviews ?? [];
+  const picks = (post.relatedReviews ?? []).filter((r) => !inlinePickIds.has(r._id));
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
@@ -180,6 +191,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </header>
 
+        {/* The disclosure precedes the first inline buy link. */}
+        {inlinePickIds.size > 0 && <AffiliateDisclosure className="mb-8" />}
         {/* Rich text body rendering */}
         <ArticleBody body={post.body} className="text-foreground/80" />
       </article>
@@ -193,7 +206,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           rel="nofollow sponsored noopener" instead of the generic external-link
           treatment. Posts without the field — the explainer articles — render
           nothing, which is correct: a piece about button batteries should not
-          try to sell anything. */}
+          try to sell anything. Picks already carded inline in the body
+          (reviewPick blocks, with their own BuyButton) are filtered out, so a
+          post whose every pick is inline renders no shelf. */}
       {picks.length > 0 && (
         <section aria-labelledby="post-picks-heading" className="mt-12">
           <h2

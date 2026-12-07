@@ -361,6 +361,9 @@ export const seasonalBlogPostsQuery = groq`
  * Portable Text renders through the generic external-link path, which does not
  * carry rel="nofollow sponsored" — required by the Associates agreement. Keeping
  * the commerce in a component means it inherits BuyButton's attributes.
+ * `reviewPick` body blocks are dereferenced here for the same reason: the inline
+ * card (ReviewPickCard) renders the pick's BuyButton. Other blocks pass through
+ * unchanged.
  */
 export const blogPostBySlugQuery = groq`
   *[_type == "blogPost" && slug.current == $slug][0] {
@@ -369,7 +372,15 @@ export const blogPostBySlugQuery = groq`
     slug,
     publishedAt,
     excerpt,
-    body,
+    body[]{
+      ...,
+      _type == "reviewPick" => {
+        "review": review->{
+          _id, productName, slug, brand, safetyScore, ageRange, mainImage,
+          hasActiveRecall, recallCheckedAt, affiliateLinks
+        }
+      }
+    },
     author,
     "relatedReviews": relatedReviews[]->{
       _id, productName, slug, brand, safetyScore, developmentScore,

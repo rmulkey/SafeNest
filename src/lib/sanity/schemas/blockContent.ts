@@ -74,5 +74,24 @@ export const blockContent = defineType({
         },
       ],
     }),
+    // A product pick rendered as a card with its own buy button, so a list post
+    // can put the buy path beside each pick. The affiliate URL comes from the
+    // referenced review and renders through BuyButton (rel="nofollow
+    // sponsored"); it never goes in a link mark, which renders without it.
+    defineArrayMember({
+      name: "reviewPick",
+      title: "Review pick",
+      type: "object",
+      fields: [
+        {
+          name: "review",
+          title: "Review",
+          type: "reference",
+          to: [{ type: "toyReview" }],
+          validation: (Rule) => Rule.required(),
+        },
+      ],
+      preview: { select: { title: "review.productName" } },
+    }),
   ],
 });
