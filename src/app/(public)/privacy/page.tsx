@@ -182,7 +182,9 @@ export default function PrivacyPage() {
             <p>
               Where {ONE_GATED_TOOL ? "that tool is" : "those tools are"} active,
               data goes to {GATED_VENDORS}
-              {ONE_GATED_TOOL ? "" : " respectively"} under their own policies.
+              {ONE_GATED_TOOL
+                ? " under its own policy."
+                : " respectively under their own policies."}
               {HAS_META_PIXEL && (
                 <>
                   {" "}The Meta Pixel in particular allows Meta to associate the

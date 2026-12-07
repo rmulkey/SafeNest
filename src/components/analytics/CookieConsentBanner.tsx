@@ -266,7 +266,8 @@ export function CookieConsentBanner() {
           Insights, which set no cookies.
           {CONSENT_GATED_TOOLS.length > 0 && (
             <>
-              {" "}Accept to also load {gated}, which set cookies.
+              {" "}Accept to also load {gated}, which{" "}
+              {CONSENT_GATED_TOOLS.length === 1 ? "sets" : "set"} cookies.
             </>
           )}{" "}
           <Link href="/privacy#analytics" className="underline underline-offset-2">
