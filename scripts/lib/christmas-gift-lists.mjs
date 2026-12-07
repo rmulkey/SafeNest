@@ -157,6 +157,19 @@ export function selectionNote(list) {
   );
 }
 
+/**
+ * The one line every list prints above its picks once "how we chose" moves
+ * below them (expert panel idea 4(a)), followed by a jump link to that section.
+ * Canonical like selectionNote(): this is the only copy, the content patch and
+ * the guards import it, and the copy-overlap check removes it before scoring.
+ */
+export function selectionSummary() {
+  return "Picked on age-label fit and our editorial safety score, not on whether a toy is meant for a boy or a girl.";
+}
+
+/** Link text after selectionSummary(), pointing at #how-we-chose-these-seven. */
+export const SELECTION_SUMMARY_LINK_TEXT = "How we chose these seven ↓";
+
 // ── Text helpers for the copy-overlap guard ──────────────────────────────────
 
 /** Plain text of a Portable Text body: block children only, one line per block. */

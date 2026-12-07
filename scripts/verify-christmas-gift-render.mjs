@@ -14,17 +14,32 @@
  *   - <main> links exactly the 7 review pages of the frozen picks;
  *   - the "Where to find the toys in this post" shelf is absent (every pick is inline);
  *   - every internal link inside <article> returns 200;
+ *   - each pick is a <section id="pick-<slug>"> card, in frozen pick order, with
+ *     one <h3>, and no link inside a card carries an aria-label (open item #3:
+ *     the old card link's aria-label hid the recall line);
  *   - unless --skip-sitemap, /sitemap.xml lists the post.
+ *
+ * With --expect-glance (after the picks-first content patch), also:
+ *   - the "at a glance" box has 7 rows whose #pick- links follow the frozen
+ *     order and resolve to cards on the page; each row's editorial score equals
+ *     its card's "Safety NN", and each row says "(manufacturer)";
+ *   - no amazon link inside the box;
+ *   - the chips nav links the other 7 lists, with one aria-current;
+ *   - the disclosure starts after the box and before the first amazon link;
+ *   - selectionSummary() comes before the first card and selectionNote() after
+ *     the last.
  *
  * Text is compared after stripping tags, decoding entities and collapsing
  * whitespace: React splits text nodes, so exact HTML matching fails falsely.
  *
  * Usage: node --import tsx scripts/verify-christmas-gift-render.mjs <base>
- *          [--slugs a,b] [--skip-sitemap] [--picks scripts/christmas-gift-picks-2026.json]
+ *          [--slugs a,b] [--skip-sitemap] [--expect-glance]
+ *          [--picks scripts/christmas-gift-picks-2026.json]
  */
 import { readFileSync } from "node:fs";
 import { AFFILIATE_DISCLOSURE_TEXT } from "../src/components/affiliate/AffiliateDisclosure.tsx";
-import { CHRISTMAS_LISTS, selectionNote } from "./lib/christmas-gift-lists.mjs";
+import { CHRISTMAS_LISTS, CHRISTMAS_SLUGS, selectionNote, selectionSummary } from "./lib/christmas-gift-lists.mjs";
+import { decode, visible, normalize, resolveStreamed, region, anchors } from "./lib/rendered-html.mjs";
 
 const args = process.argv.slice(2);
 const base = (args.find((a) => /^https?:\/\//.test(a)) ?? "").replace(/\/+$/, "");
@@ -38,6 +53,7 @@ const opt = (name) => {
 };
 const onlySlugs = opt("--slugs")?.split(",").map((s) => s.trim()).filter(Boolean);
 const skipSitemap = args.includes("--skip-sitemap");
+const expectGlance = args.includes("--expect-glance");
 const picksPath = opt("--picks") ?? new URL("./christmas-gift-picks-2026.json", import.meta.url);
 const frozen = JSON.parse(readFileSync(picksPath, "utf8"));
 const picksBySlug = new Map(frozen.lists.map((l) => [l.slug, l.picks.map((p) => p.slug)]));
@@ -46,102 +62,6 @@ const lists = CHRISTMAS_LISTS.filter((l) => !onlySlugs || onlySlugs.includes(l.s
 if (onlySlugs && lists.length !== onlySlugs.length) {
   console.error(`unknown slug in --slugs: ${onlySlugs.filter((s) => !CHRISTMAS_LISTS.some((l) => l.slug === s)).join(", ")}`);
   process.exit(2);
-}
-
-function decode(s) {
-  return s
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&nbsp;/g, " ")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-}
-/** Visible text: scripts, styles and comments dropped, tags to spaces, entities decoded, whitespace collapsed. */
-function visible(html) {
-  return normalize(
-    decode(
-      html
-        .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-        .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-        .replace(/<!--[\s\S]*?-->/g, "")
-        .replace(/<[^>]+>/g, " ")
-    )
-  );
-}
-function normalize(s) {
-  return s.replace(/\s+/g, " ").replace(/ ([.,;:!?])/g, "$1").trim();
-}
-/** Index of the </div> closing a <div> whose open tag ends at `from`. */
-function closingDiv(html, from) {
-  const re = /<div\b|<\/div>/gi;
-  re.lastIndex = from;
-  let depth = 1;
-  for (let m; (m = re.exec(html)); ) {
-    depth += m[0][1] === "/" ? -1 : 1;
-    if (depth === 0) return m.index;
-  }
-  return html.length;
-}
-/**
- * The HTML as the browser shows it once React has streamed in. /blog/[slug] is
- * a Partial Prerender: the static shell's <main> holds only a "Loading"
- * fallback, and the post arrives after </main> in <div hidden id="S:n">
- * segments that inline $RC (boundary) and $RS (placeholder) calls move into
- * place (measured on production 2026-12-07). Without this, checks scoped to
- * <main> see the fallback and none of the post.
- */
-function resolveStreamed(html) {
-  const texts = new Map();
-  let doc = "";
-  let at = 0;
-  // React numbers segments in hex (S:9, S:a, S:1f): a page with more than ten
-  // segments, as an uncached local render produces, has ids \d+ would miss.
-  const open = /<div hidden id="(S:[0-9a-f]+)">/g;
-  for (let m; (m = open.exec(html)); ) {
-    const end = closingDiv(html, m.index + m[0].length);
-    doc += html.slice(at, m.index);
-    texts.set(m[1], html.slice(m.index + m[0].length, end));
-    at = end + "</div>".length;
-    open.lastIndex = at;
-  }
-  texts.set("doc", doc + html.slice(at));
-  for (const [, kind, a, b] of html.matchAll(/\$R([CS])\("([^"]+)","([^"]+)"\)/g)) {
-    const [target, segment] = kind === "C" ? [a, b] : [b, a];
-    const content = texts.get(segment);
-    const marker = `<template id="${target}"></template>`;
-    const host = [...texts.keys()].find((k) => k !== segment && texts.get(k).includes(marker));
-    if (content === undefined || !host) continue;
-    const t = texts.get(host);
-    const start = t.indexOf(marker);
-    let end = start + marker.length;
-    if (kind === "C") {
-      // Replace the fallback up to the boundary's closing <!--/$-->.
-      const re = /<!--\$[?!]?-->|<!--\/\$-->/g;
-      re.lastIndex = end;
-      let depth = 1;
-      for (let m; (m = re.exec(t)); ) {
-        depth += m[0].startsWith("<!--/") ? -1 : 1;
-        if (depth === 0) { end = m.index; break; }
-      }
-    }
-    texts.set(host, t.slice(0, start) + content + t.slice(end));
-    texts.delete(segment);
-  }
-  return texts.get("doc");
-}
-function region(html, tag) {
-  const start = html.search(new RegExp(`<${tag}\\b`, "i"));
-  const end = html.lastIndexOf(`</${tag}>`);
-  return start >= 0 && end > start ? html.slice(start, end) : null;
-}
-function anchors(html) {
-  return [...html.matchAll(/<a\b[^>]*>/gi)].map((m) => {
-    const attr = (n) => m[0].match(new RegExp(`\\s${n}="([^"]*)"`, "i"))?.[1];
-    return { index: m.index, href: decode(attr("href") ?? ""), rel: attr("rel") ?? "" };
-  });
 }
 
 const statusCache = new Map();
@@ -221,6 +141,79 @@ for (const list of lists) {
     }
 
     if (text.includes("Where to find the toys in this post")) reasons.push('"Where to find the toys in this post" shelf is present');
+
+    // Pick cards: a section per pick, in order, each with one h3 and no
+    // aria-label on its links.
+    const cards = [...main.matchAll(/<section\b[^>]*\bid="pick-([^"]+)"[^>]*>/gi)].map((m) => {
+      const end = main.indexOf("</section>", m.index);
+      return { slug: decode(m[1]), index: m.index, end: end < 0 ? main.length : end, html: main.slice(m.index, end < 0 ? main.length : end) };
+    });
+    if (cards.map((c) => c.slug).join(",") !== expected.join(",")) {
+      reasons.push(`pick cards ${cards.map((c) => c.slug).join(", ") || "none"} (need the 7 picks in frozen order)`);
+    }
+    for (const card of cards) {
+      const h3 = (card.html.match(/<h3\b/gi) ?? []).length;
+      if (h3 !== 1) reasons.push(`card ${card.slug}: ${h3} <h3> (need 1)`);
+      if (/<a\b[^>]*\saria-label=/i.test(card.html)) reasons.push(`card ${card.slug}: a link carries aria-label`);
+    }
+
+    if (expectGlance) {
+      const g = main.search(/<section\b[^>]*aria-labelledby="picks-at-a-glance-heading"/i);
+      if (g < 0) {
+        reasons.push("at-a-glance box missing");
+      } else {
+        const gEnd = main.indexOf("</section>", g);
+        const glance = main.slice(g, gEnd);
+        const rows = [...glance.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
+          .map((m) => m[1])
+          .filter((li) => /href="#pick-/.test(li));
+        const rowSlugs = rows.map((li) => li.match(/href="#pick-([^"]+)"/)?.[1]);
+        if (rows.length !== 7 || rowSlugs.join(",") !== expected.join(",")) {
+          reasons.push(`glance rows ${rowSlugs.join(", ") || "none"} (need the 7 picks in frozen order)`);
+        }
+        rows.forEach((li, i) => {
+          const rowText = visible(li);
+          const card = cards.find((c) => c.slug === rowSlugs[i]);
+          if (!card) reasons.push(`glance row ${i + 1}: #pick-${rowSlugs[i]} has no card on the page`);
+          if (!rowText.includes("(manufacturer)")) reasons.push(`glance row ${i + 1}: no "(manufacturer)"`);
+          const score = rowText.match(/Editorial safety score (\d+)\/100/)?.[1];
+          const cardScore = card ? visible(card.html).match(/Safety (\d+)/)?.[1] : undefined;
+          if (!score) reasons.push(`glance row ${i + 1}: no "Editorial safety score NN/100"`);
+          else if (score !== cardScore) reasons.push(`glance row ${i + 1}: score ${score} but card says ${cardScore}`);
+        });
+        if (anchors(glance).some((a) => /amazon\./i.test(a.href))) reasons.push("amazon link inside the glance box");
+
+        const navAt = main.search(/<nav\b[^>]*aria-label="Christmas lists by age"/i);
+        if (navAt < 0) {
+          reasons.push("Christmas lists chips nav missing");
+        } else {
+          const nav = main.slice(navAt, main.indexOf("</nav>", navAt));
+          const chipSlugs = anchors(nav)
+            .map((a) => a.href.replace(base, "").match(/^\/blog\/([^/?#]+)$/)?.[1])
+            .filter(Boolean);
+          const others = CHRISTMAS_SLUGS.filter((s) => s !== list.slug);
+          if (chipSlugs.slice().sort().join(",") !== others.slice().sort().join(",")) {
+            reasons.push(`chips link ${chipSlugs.length} lists (need the other 7)`);
+          }
+          const current = (nav.match(/aria-current="page"/g) ?? []).length;
+          if (current !== 1) reasons.push(`chips have ${current} aria-current (need 1)`);
+        }
+
+        const disclosure = normalize(AFFILIATE_DISCLOSURE_TEXT);
+        if (visible(main.slice(0, gEnd)).includes(disclosure)) reasons.push("disclosure is not after the glance box");
+        if (amazon.length && !visible(main.slice(gEnd, amazon[0].index)).includes(disclosure)) {
+          reasons.push("disclosure is not between the glance box and the first amazon link");
+        }
+        if (cards.length) {
+          if (!visible(main.slice(0, cards[0].index)).includes(normalize(selectionSummary()))) {
+            reasons.push("selection summary is not before the first card");
+          }
+          if (!visible(main.slice(cards[cards.length - 1].end)).includes(normalize(selectionNote(list)))) {
+            reasons.push("selection note is not after the last card");
+          }
+        }
+      }
+    }
 
     const internal = [
       ...new Set(

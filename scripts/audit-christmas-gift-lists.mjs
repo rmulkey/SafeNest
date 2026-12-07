@@ -22,8 +22,14 @@
  *                     entries whose slug is not a Christmas list are ignored
  *   (no flag)         live: the eight published posts, read from Sanity
  *
+ *   --expect-reordered  the picks-first layout (expert panel idea 4(a)) is
+ *                     required: one picksAtAGlance block before the first pick,
+ *                     the selection summary before the first pick, and the
+ *                     selection note after the last. Without it, a body still
+ *                     in the old order is reported as "not reordered yet".
+ *
  * Read-only against Sanity.
- * Usage: node --import tsx scripts/audit-christmas-gift-lists.mjs [--picks f | --preview f]
+ * Usage: node --import tsx scripts/audit-christmas-gift-lists.mjs [--picks f | --preview f] [--expect-reordered]
  */
 import { readFileSync } from "node:fs";
 import {
@@ -38,6 +44,8 @@ import {
   normalizeBrand,
   eligibility,
   selectionNote,
+  selectionSummary,
+  SELECTION_SUMMARY_LINK_TEXT,
   bodyText,
   removeCanonical,
   shingles,
@@ -56,6 +64,7 @@ const flag = (name) => {
 const picksFile = flag("--picks");
 const previewFile = flag("--preview");
 const mode = picksFile ? "picks" : previewFile ? "preview" : "live";
+const expectReordered = args.includes("--expect-reordered");
 
 const client = await readOnlyClient();
 const data = await loadSelectionData(client);
@@ -166,6 +175,8 @@ if (mode !== "picks") {
     REVIEW_METHOD_SENTENCE,
     NO_LAB_TESTING_NOTICE,
     ...CHRISTMAS_LISTS.map(selectionNote),
+    selectionSummary(),
+    SELECTION_SUMMARY_LINK_TEXT,
   ];
   const clean = (body) => removeCanonical(bodyText(body), canonical);
 
@@ -176,6 +187,30 @@ if (mode !== "picks") {
     if (pickRefs.length !== RULES.PICKS) problems.push(`${list.slug}: body has ${pickRefs.length} reviewPick blocks (need ${RULES.PICKS})`);
     if (pickRefs.join(",") !== entry.ids.join(",")) {
       problems.push(`${list.slug}: reviewPick refs do not equal relatedReviews in order`);
+    }
+
+    // Picks-first layout: the glance box and the one-line summary above the
+    // picks, the full selection note below them.
+    const body = entry.body ?? [];
+    const textOf = (b) => (b?._type === "block" ? (b.children ?? []).map((c) => c?.text ?? "").join("") : "");
+    const pickIdx = body.map((b, i) => (b?._type === "reviewPick" ? i : -1)).filter((i) => i >= 0);
+    const firstPick = pickIdx[0] ?? -1;
+    const lastPick = pickIdx[pickIdx.length - 1] ?? -1;
+    const glance = body.map((b, i) => (b?._type === "picksAtAGlance" ? i : -1)).filter((i) => i >= 0);
+    const noteIdx = body.findIndex((b) => textOf(b) === selectionNote(list));
+    const summaryIdx = body.findIndex((b) => textOf(b).startsWith(selectionSummary()));
+    const layout = [];
+    if (glance.length !== 1) layout.push(`${glance.length} picksAtAGlance blocks (need 1)`);
+    else if (!(glance[0] < firstPick)) layout.push("picksAtAGlance is not before the first pick");
+    if (summaryIdx < 0) layout.push("selection summary missing");
+    else if (!(summaryIdx < firstPick)) layout.push("selection summary is not before the first pick");
+    if (noteIdx < 0) layout.push("selection note missing");
+    else if (!(noteIdx > lastPick)) layout.push("selection note is not after the last pick");
+    if (layout.length) {
+      if (expectReordered) problems.push(`${list.slug}: ${layout.join("; ")}`);
+      else console.log(`${list.slug}: not reordered yet (${layout.join("; ")})`);
+    } else {
+      console.log(`${list.slug}: picks-first layout ok`);
     }
   }
 
