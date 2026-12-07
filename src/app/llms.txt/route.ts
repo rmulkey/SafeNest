@@ -15,10 +15,10 @@
  * as content is published. The methodology section mirrors /transparency; if the
  * scoring weights there change, change them here too.
  */
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { groq } from "next-sanity";
 import { sanityClient } from "@/lib/sanity/client";
-import { SITE_URL, SITE_NAME } from "@/lib/seo/site-config";
+import { SITE_URL, SITE_NAME, LLMS_TXT_CACHE_TAG } from "@/lib/seo/site-config";
 import { GIFT_GUIDES } from "@/lib/seo/gift-guides";
 import {
   CANONICAL_AGE_SLUGS,
@@ -61,6 +61,9 @@ const llmsContentQuery = groq`{
 async function getLlmsContent(): Promise<LlmsContent> {
   "use cache";
   cacheLife("days");
+  // Tagged so the Sanity webhook can expire this entry; revalidatePath alone
+  // left a stale list in place after a publish (G-07).
+  cacheTag(LLMS_TXT_CACHE_TAG);
 
   const [content, linkableMaterials] = await Promise.all([
     sanityClient.fetch<CmsContent>(llmsContentQuery),
@@ -138,10 +141,10 @@ function buildLlmsTxt(content: LlmsContent | null): string {
   s.push("");
   s.push(
     "Alongside every score, SafeNest records how well each factor is supported" +
-      " and publishes an overall evidence confidence rating. The full" +
-      " methodology, including the formula and what each evidence status means," +
-      " is at " +
-      `${SITE_URL}/transparency.`
+      " and publishes an overall evidence confidence rating. See " +
+      `${SITE_URL}/transparency` +
+      " for the full methodology, including the formula and what each evidence" +
+      " status means."
   );
   s.push("");
   s.push(

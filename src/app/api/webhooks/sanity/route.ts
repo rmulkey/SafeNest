@@ -16,6 +16,7 @@ import { sanityClient, sanityWriteClient } from "@/lib/sanity/client";
 import { computeSafetyScore } from "@/lib/scoring/safety-score";
 import { computeDevelopmentScore } from "@/lib/scoring/development-score";
 import { getBaseUrl } from "@/lib/seo/sitemap";
+import { LLMS_TXT_CACHE_TAG } from "@/lib/seo/site-config";
 import { submitToIndexNow } from "@/lib/seo/indexnow";
 import { groq } from "next-sanity";
 
@@ -187,6 +188,13 @@ function revalidateForContentChange(type: string, slug?: string): void {
   // with `use cache` at cacheLife("days"), which would otherwise hold a stale
   // list for far longer than the sitemap does.
   revalidatePath("/llms.txt");
+  // G-07: revalidatePath did not expire the `use cache` entry behind /llms.txt;
+  // production still served the old titles at 20:29Z with `age: 624` after the
+  // Sanity patch. The entry is tagged, and an external caller like this webhook
+  // needs it gone now, which is the `{ expire: 0 }` form documented in
+  // node_modules/next/dist/docs/01-app/03-api-reference/04-functions/revalidateTag.md
+  // ("For webhooks or third-party services that need immediate expiration").
+  revalidateTag(LLMS_TXT_CACHE_TAG, { expire: 0 });
 }
 
 /**
