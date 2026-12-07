@@ -140,7 +140,7 @@ export function Footer() {
         {/* Copyright */}
         <div className="mt-10 border-t border-border pt-6">
           <p className="text-xs text-muted-foreground text-center">
-            &copy; {currentYear} SafeNest Toys. All rights reserved. Recall data
+            &copy; {currentYear}{" "}SafeNest Toys. All rights reserved. Recall data
             sourced from the U.S. Consumer Product Safety Commission. Safety
             scores are SafeNest&apos;s own editorial assessment based on publicly
             available information — not laboratory testing or certification.

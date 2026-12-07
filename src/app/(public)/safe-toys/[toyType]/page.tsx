@@ -87,7 +87,7 @@ export default async function SafeToyTypePage({
         {toDisplayType(toyType)} Toys: Safety Reviews
       </h1>
       <p className="text-muted-foreground mb-8">
-        {reviews.length} parent-researched {toyType.toLowerCase()} toys, sorted by
+        {reviews.length} parent-researched {toyType.toLowerCase()}{" "}toys, sorted by
         SafeNest&apos;s editorial safety score. Each entry records what we found on
         choking risk, material information and recall history.
       </p>

@@ -132,14 +132,14 @@ export default async function RecallsPage({ searchParams }: RecallsPageProps) {
       <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400" aria-live="polite">
         {searching ? (
           <>
-            {totalCount} recall{totalCount === 1 ? "" : "s"} matching{" "}
+            {totalCount === 1 ? "1 recall" : `${totalCount} recalls`} matching{" "}
             <strong>{rawQuery}</strong>.{" "}
             <Link href="/recalls" className="text-primary-600 underline">
               Clear search
             </Link>
           </>
         ) : (
-          <>{totalCount} recall{totalCount === 1 ? "" : "s"} on file.</>
+          <>{totalCount === 1 ? "1 recall" : `${totalCount} recalls`} on file.</>
         )}
       </p>
 
