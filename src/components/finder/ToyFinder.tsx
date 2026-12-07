@@ -316,7 +316,7 @@ export function ToyFinder() {
                     return (
                       <li
                         key={r._id}
-                        className="flex items-center gap-3 rounded-xl border border-border p-3 transition-shadow hover:shadow-sm"
+                        className="flex flex-col gap-3 rounded-xl border border-border p-3 transition-shadow hover:shadow-sm sm:flex-row sm:items-center"
                       >
                         <Link
                           href={`/reviews/${r.slug.current}`}
@@ -358,7 +358,7 @@ export function ToyFinder() {
                             url={link.url}
                             tag={link.tag}
                             size="sm"
-                            className="shrink-0"
+                            className="w-full sm:w-auto sm:shrink-0"
                           />
                         )}
                       </li>
