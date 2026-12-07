@@ -29,6 +29,7 @@ import {
   slugifyToyType,
 } from "@/lib/seo/programmatic-pages";
 import {
+  qualifyClaimList,
   qualifyClaimText,
   QUALIFIED_CLAIM_NOTE,
 } from "@/lib/content/qualify-claims";
@@ -246,11 +247,17 @@ export default async function ToyReviewPage({ params }: PageProps) {
     })
   );
 
+  // Pros and cons are seeded from the same marketing copy as the assessment
+  // ("Non-toxic finishes", "Safe from 1 year"), so they get the same
+  // qualification before they reach the purchase panel or the lists (G-08).
+  const pros = qualifyClaimList(review.pros);
+  const cons = qualifyClaimList(review.cons);
+
   // Conservative fallbacks. Each is an existing editorial field, used verbatim;
   // when the field is absent the row is dropped instead of being generated.
-  const bestFor = firstNonEmpty(review.pros);
-  const notIdealFor = firstNonEmpty(review.cons);
-  const mainLimitation = secondNonEmpty(review.cons) ?? notIdealFor;
+  const bestFor = firstNonEmpty(pros);
+  const notIdealFor = firstNonEmpty(cons);
+  const mainLimitation = secondNonEmpty(cons) ?? notIdealFor;
 
   // Recorded provenance for each certification claim, in the order the claims
   // are listed. Looked up rather than assumed: most of the catalog has no source
@@ -507,7 +514,7 @@ export default async function ToyReviewPage({ params }: PageProps) {
           <div>
             <h3 className="text-lg font-semibold mb-2 text-safety-high">Pros</h3>
             <ul className="space-y-1 text-sm">
-              {review.pros.map((pro, i) => (
+              {pros.map((pro, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="text-safety-high mt-0.5" aria-hidden="true">
                     &#10003;
@@ -520,7 +527,7 @@ export default async function ToyReviewPage({ params }: PageProps) {
           <div>
             <h3 className="text-lg font-semibold mb-2 text-safety-low">Cons</h3>
             <ul className="space-y-1 text-sm">
-              {review.cons.map((con, i) => (
+              {cons.map((con, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="text-safety-low mt-0.5" aria-hidden="true">
                     &#10007;

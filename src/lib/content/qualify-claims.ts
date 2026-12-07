@@ -28,6 +28,8 @@
  * manufacturer-reported'. This matters because qualified text can be re-fed
  * through the helper by callers that cache rendered output.
  */
+// Relative, not "@/": scripts import this file under plain `node --import tsx`.
+import { formatAge } from "./format-age";
 
 export interface QualificationRule {
   /** Matches the absolute phrasing. */
@@ -53,8 +55,24 @@ export interface QualificationRule {
    * can only start a sentence may omit this.
    */
   fragment?: string;
+  /**
+   * Rewrites the capture groups before they are expanded into `replacement` or
+   * `fragment`, e.g. turning "18" + "m" into "18 months".
+   */
+  transform?: (groups: (string | undefined)[]) => (string | undefined)[];
   /** Why this is qualified, for documentation and tests. */
   reason: string;
+}
+
+/**
+ * An age number and optional unit ("18", "m") as natural text ("18 months").
+ * A missing unit means years, which is how "ages 1+" is written on packaging.
+ */
+function ageGroups([n, unit]: (string | undefined)[]): (string | undefined)[] {
+  const value = Number(n);
+  if (!Number.isFinite(value)) return [n];
+  const months = unit && /^m/i.test(unit) ? value : value * 12;
+  return [formatAge(months)];
 }
 
 /**
@@ -63,6 +81,24 @@ export interface QualificationRule {
  */
 export const QUALIFICATION_RULES: QualificationRule[] = [
   // ─── Absolute safety verdicts: attribute to the manufacturer ──────────────
+  /*
+   * The age tail has to be absorbed whole. The general rule below matches
+   * "for ..." lazily up to a word boundary, so it consumed "for 18m" and left
+   * "+." on lego-duplo-classic-brick-box, and consumed "for ages" and left
+   * " 1+." on mega-bloks-first-builders. Both shipped as
+   * "...small-parts testing.+." and "...small-parts testing. 1+." (G-01).
+   */
+  {
+    pattern:
+      /\bno choking hazard\s+for\s+(?:ages?\s+)?(\d+(?:\.\d+)?)\s*(m|mo|mos|months?|y|yrs?|years?)?\s*\+?(?:\s*(?:and|or)\s+(?:up|older|over|above|more))?\s*\.?/gi,
+    transform: ageGroups,
+    replacement:
+      "SafeNest did not identify a small-parts concern in the published product information. SafeNest has not physically measured the product or performed small-parts testing. The manufacturer labels this product for ages $1 and older.",
+    fragment:
+      "no small-parts concern identified in the published product information, and labeled by the manufacturer for ages $1 and older",
+    reason:
+      "Absorbs the age tail so it cannot strand '+.' or ' 1+.' (G-01, 2026-12-07).",
+  },
   {
     pattern: /\bno choking hazard(?:\s+for\s+[\w+\s]+?)?\b\.?/gi,
     replacement:
@@ -77,6 +113,15 @@ export const QUALIFICATION_RULES: QualificationRule[] = [
     replacement:
       "The manufacturer labels this product for use from birth.",
     fragment: "labeled by the manufacturer for use from birth",
+    reason: "Age suitability is the manufacturer's labelling, not a SafeNest finding.",
+  },
+  {
+    // "Safe from 3 months." and the pro "Safe from 1 year" (G-08).
+    pattern:
+      /\bsafe from\s+(\d+)\s*(m(?:onths?|os|o)?|y(?:ears?|rs?)?)\b\s*\+?(?:\s*(?:and|or)\s+(?:up|older|over|above|more))?\s*\.?/gi,
+    transform: ageGroups,
+    replacement: "The manufacturer labels this product for ages $1 and older.",
+    fragment: "labeled by the manufacturer for ages $1 and older",
     reason: "Age suitability is the manufacturer's labelling, not a SafeNest finding.",
   },
   /*
@@ -152,6 +197,9 @@ export const QUALIFICATION_RULES: QualificationRule[] = [
   // ─── Property claims: mark as manufacturer-reported ───────────────────────
   {
     pattern: /(?<!manufacturer-reported\s)\b(non-?toxic)\b/gi,
+    // Lowercased so a pro that starts "Non-toxic finishes" does not read
+    // "Manufacturer-reported Non-toxic finishes".
+    transform: ([w]) => [w?.toLowerCase()],
     replacement: "manufacturer-reported $1",
     reason:
       "Toxicity is a laboratory determination. SafeNest holds no test reports, so the claim is attributed.",
@@ -219,7 +267,7 @@ function applyRule(sentence: string, rule: QualificationRule): string {
     const midClause = /[A-Za-z0-9]/.test(whole.slice(0, offset));
     const template =
       midClause && rule.fragment ? rule.fragment : (rule.replacement as string);
-    return expandTemplate(template, groups);
+    return expandTemplate(template, rule.transform ? rule.transform(groups) : groups);
   });
 }
 
@@ -322,12 +370,24 @@ export function qualifyClaimText(input: string | null | undefined): QualifyResul
   };
 }
 
-/** Convenience for arrays such as `materials`, `pros`, and `cons`. */
+/**
+ * Convenience for arrays such as `materials`, `pros`, and `cons`.
+ *
+ * List items are usually written without a full stop ("Non-toxic finishes").
+ * Qualification closes every sentence with one, so for an item whose source has
+ * no terminal mark the final full stop is removed again, and the list keeps the
+ * style it was written in.
+ */
 export function qualifyClaimList(
   items: readonly string[] | null | undefined
 ): string[] {
   if (!Array.isArray(items)) return [];
-  return items.map((i) => qualifyClaimText(i).text).filter(Boolean);
+  return items
+    .map((i) => {
+      const out = qualifyClaimText(i).text;
+      return typeof i === "string" && !/[.!?]\s*$/.test(i) ? out.replace(/\.$/, "") : out;
+    })
+    .filter(Boolean);
 }
 
 /**

@@ -243,6 +243,51 @@ describe("qualifyClaimList", () => {
   it("drops entries emptied by qualification", () => {
     expect(qualifyClaimList(["Completely safe"])).toEqual([]);
   });
+
+  it("keeps list items without a full stop when the source had none (G-08)", () => {
+    expect(qualifyClaimList(["Non-toxic finishes", "Safe from 1 year"])).toEqual([
+      "Manufacturer-reported non-toxic finishes",
+      "The manufacturer labels this product for ages 1 year and older",
+    ]);
+  });
+});
+
+/**
+ * G-01 (grammar review, 2026-11-25): the stored assessments of two live reviews.
+ * The general "no choking hazard" rule stopped at the first word boundary and
+ * stranded "+." and " 1+." after its replacement.
+ */
+describe("qualifyClaimText — age-tailed choking verdicts (G-01)", () => {
+  const SMALL_PARTS =
+    "SafeNest did not identify a small-parts concern in the published product information. SafeNest has not physically measured the product or performed small-parts testing.";
+
+  it("turns 'for 18m+' into the manufacturer's age label", () => {
+    const input =
+      "All DUPLO bricks are 8x larger than standard LEGO. No choking hazard for 18m+. Designed specifically for toddler hands.";
+    const { text } = qualifyClaimText(input);
+    expect(text).toBe(
+      `All DUPLO bricks are 8x larger than standard LEGO. ${SMALL_PARTS} The manufacturer labels this product for ages 18 months and older. Designed specifically for toddler hands.`
+    );
+    expect(text).not.toContain("+.");
+    expect(qualifyClaimText(text).text).toBe(text);
+  });
+
+  it("turns 'for ages 1+' into the manufacturer's age label", () => {
+    const input =
+      "Large oversized blocks designed specifically for small hands. No choking hazard for ages 1+.";
+    const { text } = qualifyClaimText(input);
+    expect(text).toBe(
+      `Large oversized blocks designed specifically for small hands. ${SMALL_PARTS} The manufacturer labels this product for ages 1 year and older.`
+    );
+    expect(text).not.toContain(" 1+.");
+    expect(qualifyClaimText(text).text).toBe(text);
+  });
+
+  it("attributes 'safe from N months' to the manufacturer (G-08)", () => {
+    expect(qualifyClaimText("Safe from 3 months.").text).toBe(
+      "The manufacturer labels this product for ages 3 months and older."
+    );
+  });
 });
 
 /**
