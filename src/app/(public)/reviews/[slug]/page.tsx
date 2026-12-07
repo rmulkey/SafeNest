@@ -8,6 +8,7 @@
  * Requirements: 1.1, 3.4, 11.2
  */
 
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -40,6 +41,10 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { generateReviewJsonLd } from "@/lib/seo/structured-data";
 import { BuyButton } from "@/components/affiliate/BuyButton";
+import {
+  sellerTip,
+  type StoredAffiliateLink,
+} from "@/lib/affiliate/hand-verified";
 import { StickyBuyBar } from "@/components/affiliate/StickyBuyBar";
 import { formatAgeRange } from "@/lib/content/format-age";
 import { buildReviewDescription } from "@/lib/seo/review-description";
@@ -78,7 +83,7 @@ interface ToyReview {
         developmentScore: number;
       }[]
     | null;
-  affiliateLinks: { partnerId: string; url: string; tag: string }[] | null;
+  affiliateLinks: (StoredAffiliateLink & { partnerId: string; tag: string })[] | null;
   body: unknown;
   hasActiveRecall: boolean;
   factorEvidence?: Record<string, string> | null;
@@ -383,15 +388,20 @@ export default async function ToyReviewPage({ params }: PageProps) {
             </p>
             <AffiliateDisclosure className="mt-0.5" />
           </div>
-          {review.affiliateLinks.map((link, i) => (
-            <BuyButton
-              key={i}
-              url={link.url}
-              tag={link.tag}
-              size="lg"
-              productId={review.slug?.current ?? review.productName}
-            />
-          ))}
+          {review.affiliateLinks.map((link, i) => {
+            const tip = sellerTip(link, review.brand);
+            return (
+              <Fragment key={i}>
+                <BuyButton
+                  url={link.url}
+                  tag={link.tag}
+                  size="lg"
+                  productId={review.slug?.current ?? review.productName}
+                />
+                {tip && <p className="text-xs text-muted-foreground sm:max-w-48">{tip}</p>}
+              </Fragment>
+            );
+          })}
         </div>
       )}
       <GiftGuideLink ageRange={review.ageRange} className="-mt-4 mb-8" />

@@ -20,6 +20,8 @@
  * the strength of a 503.
  */
 
+import { isHandVerified } from "./hand-verified";
+
 /** Classification for a single audited link. */
 export type LinkVerdict = "ok" | "dead" | "inconclusive" | "skipped";
 
@@ -200,7 +202,15 @@ export interface ReviewWithLinks {
   productName: string;
   brand?: string;
   slug: string;
-  affiliateLinks?: Array<{ _key?: string; url?: string; partnerId?: string; tag?: string }>;
+  affiliateLinks?: Array<{
+    _key?: string;
+    url?: string;
+    partnerId?: string;
+    tag?: string;
+    verifiedBy?: string;
+    verifiedAt?: string;
+    noExactListing?: boolean;
+  }>;
 }
 
 export interface AuditOptions {
@@ -290,6 +300,21 @@ export async function auditReviewLinks(
       const link = links[i];
       const url = link?.url;
       if (!url) continue;
+
+      // A person checked this page by hand. It is never fetched (Amazon's IP
+      // License excludes robots) and never rewritten by autoFix.
+      if (isHandVerified(link)) {
+        results.push({
+          reviewId: review._id,
+          productName: review.productName,
+          slug: review.slug,
+          url,
+          verdict: "skipped",
+          httpStatus: null,
+          note: "hand-verified by the owner; not fetched (Amazon IP License excludes robots)",
+        });
+        continue;
+      }
 
       // Search URLs are always valid — no network call needed.
       if (isSearchUrl(url)) {

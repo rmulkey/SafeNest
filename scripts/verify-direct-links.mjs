@@ -47,10 +47,11 @@ async function groqFetch(query) {
   return (await res.json()).result;
 }
 
+// Hand-verified links (verifiedBy set) are never fetched: Amazon's IP License excludes robots.
 const rows = await groqFetch(
-  `*[_type=="toyReview" && count(affiliateLinks[url match "*/dp/*"])>0]{
+  `*[_type=="toyReview" && count(affiliateLinks[url match "*/dp/*" && !defined(verifiedBy)])>0]{
      productName, "slug": slug.current,
-     "urls": affiliateLinks[url match "*/dp/*"].url
+     "urls": affiliateLinks[url match "*/dp/*" && !defined(verifiedBy)].url
    } | order(slug asc)`
 );
 

@@ -7,6 +7,7 @@ import {
   auditReviewLinks,
   type ReviewWithLinks,
 } from "./audit-sanity-links";
+import { amazonProductUrl, PLACEHOLDER_ASIN } from "./hand-verified";
 
 /** Build a fake fetch returning a given status/body. */
 function fakeFetch(status: number, body = "") {
@@ -264,6 +265,32 @@ describe("auditReviewLinks", () => {
     expect(summary.checked).toBe(2);
     expect(summary.skipped).toBe(1);
     expect(summary.dead).toBe(1);
+  });
+  it("never fetches or rewrites a hand-verified link, even with autoFix on", async () => {
+    // Amazon's IP License excludes robots, so a page a person checked is
+    // never probed, and a fetch answer can never overwrite their check.
+    const spy = fakeFetch(404);
+    const applyFix = vi.fn();
+    const summary = await auditReviewLinks(
+      [
+        review({
+          affiliateLinks: [
+            {
+              _key: "amazon",
+              partnerId: "amazon",
+              url: amazonProductUrl(PLACEHOLDER_ASIN),
+              verifiedBy: "Owner",
+              verifiedAt: "2026-12-07",
+            },
+          ],
+        }),
+      ],
+      { fetchImpl: spy, delayMs: 0, autoFix: true, applyFix }
+    );
+    expect(spy).not.toHaveBeenCalled();
+    expect(applyFix).not.toHaveBeenCalled();
+    expect(summary.results[0].verdict).toBe("skipped");
+    expect(summary.fixed).toBe(0);
   });
 });
 

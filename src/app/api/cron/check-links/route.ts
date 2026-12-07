@@ -6,6 +6,7 @@ import {
   isSearchUrl,
   type ReviewWithLinks,
 } from "@/lib/affiliate/audit-sanity-links";
+import { isHandVerified } from "@/lib/affiliate/hand-verified";
 import {
   notifyAdminUnhealthyLinks,
   UnhealthyLinkAlert,
@@ -70,12 +71,18 @@ export async function GET(request: NextRequest) {
   let okCount = 0;
   let deadCount = 0;
   let inconclusiveCount = 0;
+  let handVerifiedSkipped = 0;
 
   for (const review of reviews) {
     for (const link of review.affiliateLinks ?? []) {
       const url = link?.url;
       const partnerId = link?.partnerId ?? "amazon";
       if (!url) continue;
+      // Checked by a person; never fetched (Amazon's IP License excludes robots).
+      if (isHandVerified(link)) {
+        handVerifiedSkipped++;
+        continue;
+      }
 
       // Search URLs cannot 404, so record them healthy without a request.
       const probe = isSearchUrl(url)
@@ -166,7 +173,7 @@ export async function GET(request: NextRequest) {
   }
 
   console.log(
-    `[cron/check-links] ${results.length} link(s): ${okCount} ok, ${deadCount} dead, ${inconclusiveCount} inconclusive`
+    `[cron/check-links] ${results.length} link(s): ${okCount} ok, ${deadCount} dead, ${inconclusiveCount} inconclusive, ${handVerifiedSkipped} hand-verified skipped`
   );
 
   let notificationSent = false;
@@ -182,6 +189,7 @@ export async function GET(request: NextRequest) {
     ok: okCount,
     dead: deadCount,
     inconclusive: inconclusiveCount,
+    skippedHandVerified: handVerifiedSkipped,
     notificationSent,
     results,
   });

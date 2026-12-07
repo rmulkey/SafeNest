@@ -5,6 +5,7 @@ import { ProductThumb } from "@/components/reviews/ProductThumb";
 import { RecallFlag } from "@/components/recalls/RecallFlag";
 import { manufacturerAgeGuidance } from "@/lib/content/format-age";
 import { recallSearchStatement } from "@/lib/content/evidence";
+import { sellerTip, type StoredAffiliateLink } from "@/lib/affiliate/hand-verified";
 
 /** Fallback tag for legacy links stored without one. */
 const AMAZON_TAG = "safeneststore-20";
@@ -20,7 +21,7 @@ export interface ReviewPickData {
   mainImage?: { asset: { _ref: string }; alt?: string } | null;
   hasActiveRecall?: boolean;
   recallCheckedAt?: string | null;
-  affiliateLinks?: { partnerId?: string; url: string; tag?: string }[] | null;
+  affiliateLinks?: StoredAffiliateLink[] | null;
 }
 
 /**
@@ -74,6 +75,7 @@ export function ReviewPickCard({
   const link = review.affiliateLinks?.[0];
   const anchorId = pickAnchorId(slug);
   const headingId = `${anchorId}-heading`;
+  const tip = sellerTip(link, review.brand);
   return (
     <section
       id={anchorId}
@@ -128,6 +130,7 @@ export function ReviewPickCard({
             size="sm"
             productId={slug}
           />
+          {tip && <p className="mt-2 text-xs text-muted-foreground">{tip}</p>}
         </div>
       )}
     </section>
