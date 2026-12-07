@@ -35,8 +35,14 @@ const nextConfig: NextConfig = {
    * Setting this option replaces the default list, so it is extended here, not
    * restated. Cost: Googlebot requests skip the CDN cache and are each a full
    * server render.
+   *
+   * The cache-bypass rule matches the pattern as `^${pattern}$` without a group,
+   * so `^` binds only to the first alternative and `$` only to the last. A bare
+   * trailing `|Googlebot` therefore matched only UAs ending in "Googlebot", and
+   * the real UA (ending "bot.html)") still got the cached shell on production.
+   * `.*Googlebot.*` matches anywhere in the UA under either reading.
    */
-  htmlLimitedBots: new RegExp(`${HTML_LIMITED_BOT_UA_RE.source}|Googlebot`, "i"),
+  htmlLimitedBots: new RegExp(`${HTML_LIMITED_BOT_UA_RE.source}|.*Googlebot.*`, "i"),
   compress: true,
   images: {
     // Serve images directly from Sanity's CDN via a custom loader instead of
