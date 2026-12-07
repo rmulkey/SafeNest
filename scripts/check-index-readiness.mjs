@@ -13,7 +13,7 @@
  *   3. <lastmod>, when present, is a real timestamp and not in the future.
  *   4. The www host permanently redirects to the canonical host.
  *   5. Every sitemap URL returns 200, is not noindex'd, and carries a
- *      self-referencing canonical.
+ *      self-referencing canonical, both for this script's UA and for Googlebot.
  *   6. Known duplicate URL spellings canonicalise to one preferred URL.
  *   7. Programmatic listing families are present in the sitemap (otherwise they
  *      are orphans that no crawler can discover).
@@ -33,6 +33,7 @@ const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(BASE_URL.hostname);
 /** How many sitemap URLs to page-check. `SAMPLE=all` checks every one. */
 const SAMPLE = process.env.SAMPLE === "all" ? Infinity : Number(process.env.SAMPLE || 24);
 const CONCURRENCY = 6;
+const GOOGLEBOT_UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
 
 /**
  * URL spellings that must not compete with a canonical URL. Each entry is
@@ -293,10 +294,19 @@ if (locs.length > 0) {
   const sampled = SAMPLE === Infinity ? locs : locs.filter((_, i) => i % step === 0);
   const sitemapPaths = new Set(locs.map((u) => new URL(u).pathname.replace(/\/$/, "") || "/"));
 
-  const results = await mapLimit(sampled, CONCURRENCY, async (url) => {
-    const res = await request(url, { redirect: "manual" });
-    return { url, ...res };
-  });
+  // Each URL is fetched twice, with this script's own UA and as Googlebot.
+  // Next gives bots a different rendering path, and on Vercel the Googlebot
+  // variant of every dynamic route once had no title, description, canonical or
+  // OG tags while every other UA was fine (QA F-01, 2026-12-07). Checking only
+  // the default UA is how that went unnoticed.
+  const results = await mapLimit(
+    sampled.flatMap((url) => [{ url }, { url, ua: GOOGLEBOT_UA }]),
+    CONCURRENCY,
+    async ({ url, ua }) => {
+      const res = await request(url, { redirect: "manual", ua });
+      return { url, as: ua ? " (as Googlebot)" : "", ...res };
+    }
+  );
 
   let notOk = 0;
   let noindexed = 0;
@@ -305,24 +315,25 @@ if (locs.length > 0) {
   let missingTitle = 0;
   let missingDescription = 0;
 
-  for (const { url, status, body } of results) {
+  for (const { url, as, status, body } of results) {
     const pathname = new URL(url).pathname;
+    const label = `${pathname}${as}`;
     if (status !== 200) {
       notOk++;
-      fail("sitemap URL returns 200", `${pathname} -> HTTP ${status}`);
+      fail("sitemap URL returns 200", `${label} -> HTTP ${status}`);
       continue;
     }
 
     const robotsMeta = robotsMetaOf(body);
     if (robotsMeta && /noindex/i.test(robotsMeta)) {
       noindexed++;
-      fail("sitemap URL is indexable", `${pathname} is noindex ("${robotsMeta}")`);
+      fail("sitemap URL is indexable", `${label} is noindex ("${robotsMeta}")`);
     }
 
     const canonical = canonicalOf(body);
     if (!canonical) {
       missingCanonical++;
-      fail("sitemap URL declares a canonical", `${pathname} has no <link rel="canonical">`);
+      fail("sitemap URL declares a canonical", `${label} has no <link rel="canonical">`);
     } else {
       const canonicalPath = new URL(canonical, BASE).pathname.replace(/\/$/, "") || "/";
       const ownPath = pathname.replace(/\/$/, "") || "/";
@@ -332,23 +343,25 @@ if (locs.length > 0) {
         wrongCanonical++;
         fail(
           "sitemap URL canonical resolves",
-          `${ownPath} canonicalises to ${canonicalPath}, which is not in the sitemap`
+          `${ownPath}${as} canonicalises to ${canonicalPath}, which is not in the sitemap`
         );
       }
     }
 
     if (!/<title>[^<]+<\/title>/i.test(body)) {
       missingTitle++;
-      warn("page has a title", `${pathname} has no non-empty <title>`);
+      warn("page has a title", `${label} has no non-empty <title>`);
     }
     const description = firstMatch(body, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i);
     if (!description) {
       missingDescription++;
-      warn("page has a meta description", `${pathname} has none`);
+      warn("page has a meta description", `${label} has none`);
     }
   }
 
-  if (notOk === 0) pass("sampled sitemap URLs return 200", `${results.length} checked`);
+  if (notOk === 0) {
+    pass("sampled sitemap URLs return 200", `${sampled.length} URLs, each also as Googlebot`);
+  }
   if (noindexed === 0) pass("sampled sitemap URLs are indexable");
   if (missingCanonical === 0) pass("sampled sitemap URLs declare a canonical");
   if (wrongCanonical === 0) pass("sampled canonicals resolve to sitemap URLs");
@@ -442,7 +455,7 @@ if (keyFile.status !== 200) {
 // Googlebot must see the same page a browser does.
 const asGooglebot = await request(`${BASE}/`, {
   redirect: "follow",
-  ua: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  ua: GOOGLEBOT_UA,
 });
 if (asGooglebot.status !== 200) {
   fail("Googlebot can fetch the homepage", `HTTP ${asGooglebot.status}`);

@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+// Next's own default HTML-limited bot list, so htmlLimitedBots below extends it
+// instead of a hand-copied list that would drift on every Next upgrade.
+import { HTML_LIMITED_BOT_UA_RE } from "next/dist/shared/lib/router/utils/html-bots";
 
 /**
  * Canonical host for the site, derived from the same env var that drives
@@ -17,6 +20,23 @@ const CANONICAL_HOST = (() => {
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  /*
+   * Googlebot must get <title>, description, canonical and OG tags in the HTML
+   * itself, not only in the RSC payload (QA F-01, 2026-12-07).
+   *
+   * Next's default list leaves Googlebot out because it runs JavaScript. On
+   * Vercel, Googlebot was therefore served the cached partial-prerender shell
+   * plus a resume, and Next turns streaming metadata off for any bot on a
+   * partial-prerender route, so the metadata boundary was never filled on any
+   * dynamic route. UAs on this list are written into the prerender manifest's
+   * cache-bypass rules instead, so they get a full render with blocking
+   * metadata in <head>, as facebookexternalhit and Google-InspectionTool did.
+   *
+   * Setting this option replaces the default list, so it is extended here, not
+   * restated. Cost: Googlebot requests skip the CDN cache and are each a full
+   * server render.
+   */
+  htmlLimitedBots: new RegExp(`${HTML_LIMITED_BOT_UA_RE.source}|Googlebot`, "i"),
   compress: true,
   images: {
     // Serve images directly from Sanity's CDN via a custom loader instead of

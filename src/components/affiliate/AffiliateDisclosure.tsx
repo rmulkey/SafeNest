@@ -19,11 +19,25 @@
  * affiliate links, buying through one costs the reader nothing extra, and the
  * money does not move the scores. The long-form explanations on /about, /terms
  * and /privacy stay as they are — those are prose in context, not microcopy.
+ *
+ * It is followed by AMAZON_ASSOCIATE_STATEMENT, which is a separate obligation:
+ * the FTC sentence says what an affiliate link is, the Amazon sentence is the
+ * one Amazon's contract requires. The footer renders this component, so every
+ * page carries both.
  */
 
 /** Canonical wording, exported so tests and audits can assert against it. */
 export const AFFILIATE_DISCLOSURE_TEXT =
   "Some links here are affiliate links. If you buy through one we may earn a commission, at no extra cost to you — it never changes our scores or which toys we include.";
+
+/**
+ * Verbatim from the Amazon Associates Program Operating Agreement §5 ("You must
+ * clearly and prominently state the following … on your Site"). Do not reword
+ * it to match the site's "we" voice: §5 accepts only this sentence or one Amazon
+ * previously allowed, and a §5 breach is a material breach under §6.
+ */
+export const AMAZON_ASSOCIATE_STATEMENT =
+  "As an Amazon Associate I earn from qualifying purchases.";
 
 export function AffiliateDisclosure({
   className = "",
@@ -39,7 +53,7 @@ export function AffiliateDisclosure({
         align === "center" ? "text-center" : ""
       } ${className}`}
     >
-      {AFFILIATE_DISCLOSURE_TEXT}
+      {`${AFFILIATE_DISCLOSURE_TEXT} ${AMAZON_ASSOCIATE_STATEMENT}`}
     </p>
   );
 }
