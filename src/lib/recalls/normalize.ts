@@ -27,7 +27,14 @@ export interface NormalizedRecall {
   /** Direct link to the official CPSC notice. */
   officialNoticeUrl: string;
   hazards: string[];
+  /** CPSC `Remedies[].Name`: the remedy sentence(s), verbatim. */
   remedies: string[];
+  /**
+   * CPSC `RemedyOptions[].Option`: short labels such as "Refund" or "Replace".
+   * Kept apart from `remedies` (G-13): joining the two with "; " rendered
+   * "…email it to the firm.; Replace" on /recalls.
+   */
+  remedyOptions: string[];
   productNames: string[];
   models: string[];
   manufacturers: string[];
@@ -85,6 +92,7 @@ export function normalizeRecall(raw: CpscRawRecall): NormalizedRecall | null {
   if (!recallNumber || !recallDate || !url || !title) return null;
 
   const products = Array.isArray(raw.Products) ? raw.Products : [];
+  const remedies = names(raw.Remedies);
 
   return {
     recallNumber,
@@ -94,14 +102,14 @@ export function normalizeRecall(raw: CpscRawRecall): NormalizedRecall | null {
     lastPublishDate: isoDate(raw.LastPublishDate),
     officialNoticeUrl: url,
     hazards: names(raw.Hazards),
-    remedies: [
-      ...names(raw.Remedies),
-      ...(Array.isArray(raw.RemedyOptions)
-        ? raw.RemedyOptions.map((o) => cleanText(o?.Option)).filter(
-            (x): x is string => Boolean(x)
-          )
-        : []),
-    ].filter((v, i, a) => a.indexOf(v) === i),
+    remedies,
+    remedyOptions: Array.from(
+      new Set(
+        (Array.isArray(raw.RemedyOptions) ? raw.RemedyOptions : [])
+          .map((o) => cleanText(o?.Option))
+          .filter((x): x is string => Boolean(x) && !remedies.includes(x as string))
+      )
+    ),
     productNames: Array.from(
       new Set(
         products

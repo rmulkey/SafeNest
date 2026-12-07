@@ -83,6 +83,15 @@ export const recallAlert = defineType({
       of: [{ type: "string" }],
     }),
     defineField({
+      name: "remedyOptions",
+      title: "Remedy options (CPSC)",
+      type: "array",
+      of: [{ type: "string" }],
+      description:
+        "CPSC RemedyOptions labels (e.g. Refund, Replace). Written by the CPSC sync; the remedy sentence stays in Recommended Action.",
+      readOnly: true,
+    }),
+    defineField({
       name: "affectedModels",
       title: "Affected Models (as published by CPSC)",
       type: "array",

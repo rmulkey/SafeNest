@@ -7,6 +7,7 @@ export interface RecallEntry {
   recallReason: string;
   issuingAuthority: string;
   recommendedAction?: string;
+  remedyOptions?: string[];
   officialNoticeUrl?: string;
   publishedAt: string;
   affectedReviews?: { _id: string; productName: string; slug: { current: string } }[];
@@ -18,6 +19,11 @@ export interface RecallEntry {
   manufacturers?: string[];
   sourceAttribution?: string;
 }
+
+// Hazard, remedy and remedy-option values are CPSC's words, republished
+// verbatim and never edited (F-04). data-quote-source="cpsc" marks them so
+// scripts/scan-output-claims.mjs and scripts/audit-stale-claims.mjs can tell
+// CPSC's "CPSC-approved" apart from a claim SafeNest makes.
 
 interface RecallListProps {
   recalls: RecallEntry[];
@@ -96,7 +102,12 @@ export function RecallList({ recalls }: RecallListProps) {
                   <dt className="shrink-0 font-medium text-zinc-700 dark:text-zinc-300">
                     Hazard:
                   </dt>
-                  <dd className="min-w-0 break-words text-zinc-600 dark:text-zinc-400">{hazard}</dd>
+                  <dd
+                    data-quote-source="cpsc"
+                    className="min-w-0 break-words text-zinc-600 dark:text-zinc-400"
+                  >
+                    {hazard}
+                  </dd>
                 </div>
 
                 {recall.recommendedAction && (
@@ -104,8 +115,25 @@ export function RecallList({ recalls }: RecallListProps) {
                     <dt className="shrink-0 font-medium text-zinc-700 dark:text-zinc-300">
                       Remedy:
                     </dt>
-                    <dd className="min-w-0 break-words text-zinc-600 dark:text-zinc-400">
+                    <dd
+                      data-quote-source="cpsc"
+                      className="min-w-0 break-words text-zinc-600 dark:text-zinc-400"
+                    >
                       {recall.recommendedAction}
+                    </dd>
+                  </div>
+                )}
+
+                {recall.remedyOptions && recall.remedyOptions.length > 0 && (
+                  <div className="flex min-w-0 gap-2">
+                    <dt className="shrink-0 font-medium text-zinc-700 dark:text-zinc-300">
+                      Remedy options:
+                    </dt>
+                    <dd
+                      data-quote-source="cpsc"
+                      className="min-w-0 break-words text-zinc-600 dark:text-zinc-400"
+                    >
+                      {recall.remedyOptions.join(", ")}
                     </dd>
                   </div>
                 )}

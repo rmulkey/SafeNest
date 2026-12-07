@@ -64,9 +64,12 @@ function buildRecallDoc(r: NormalizedRecall, syncedAt: string) {
     recallDate: r.recallDate,
     recallReason: r.hazards.join(" ") || r.description || r.title,
     issuingAuthority: CPSC_ATTRIBUTION,
+    // CPSC's remedy sentences, verbatim; the option labels go to remedyOptions
+    // (G-13). A "; " join of both read "…the firm.; Replace" on /recalls.
     recommendedAction:
-      r.remedies.join("; ") ||
+      r.remedies.join(" ") ||
       "See the official CPSC notice for remedy instructions.",
+    remedyOptions: r.remedyOptions,
     officialNoticeUrl: r.officialNoticeUrl,
     isResolved: false,
     publishedAt: `${r.recallDate}T00:00:00Z`,
