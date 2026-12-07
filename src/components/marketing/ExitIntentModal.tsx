@@ -2,9 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Shield, X } from "lucide-react";
+import { useConsentState } from "@/components/analytics/CookieConsentBanner";
+import {
+  NEWSLETTER_ALREADY,
+  NEWSLETTER_CTA,
+  NEWSLETTER_FINE_PRINT,
+  NEWSLETTER_HEADING,
+  NEWSLETTER_PITCH,
+  NEWSLETTER_SUCCESS,
+} from "@/lib/content/newsletter-copy";
 
 const SESSION_KEY = "exit_intent_shown";
-const MOBILE_DELAY_MS = 45_000;
+/** Mobile: open once the reader has scrolled through this share of the page. */
+const MOBILE_SCROLL_DEPTH = 0.75;
 const MOBILE_BREAKPOINT = 768;
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -31,7 +41,14 @@ export function shouldTrigger(sessionShown: boolean): boolean {
  * Calm, trust-first exit-intent email capture.
  *
  * - Desktop: triggers on mouseleave at the top of the viewport (clientY <= 0).
- * - Mobile: triggers after a delay, or on a fast scroll-up near the top.
+ * - Mobile: triggers once the reader has scrolled through three quarters of the
+ *   page, or on a fast scroll-up near the top. It used to fire on a 45-second
+ *   timer, interrupting someone who was still reading.
+ * - Never opens while the cookie banner is unanswered. Both sat at z-50, so the
+ *   two dialogs stacked. A trigger that arrives first is ignored rather than
+ *   used up, so a later one can still open it.
+ * - Modal: the rest of the page is inert while open, Tab wraps inside, and
+ *   focus returns to where it was on close.
  * - Shows at most once per session via sessionStorage.
  * - No urgency, countdowns, or scarcity language.
  */
@@ -44,10 +61,20 @@ export function ExitIntentModal() {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   // Guards against re-triggering after the modal has been shown this session.
   const triggeredRef = useRef(false);
 
+  const { consent } = useConsentState();
+  const answeredRef = useRef(false);
+  useEffect(() => {
+    answeredRef.current = consent === "granted" || consent === "declined";
+  }, [consent]);
+
   const trigger = useCallback(() => {
+    // Before touching triggeredRef or sessionStorage, so this trigger is not
+    // spent while the consent banner is still up.
+    if (!answeredRef.current) return;
     if (triggeredRef.current) return;
     if (typeof window === "undefined") return;
     if (!shouldTrigger(sessionStorage.getItem(SESSION_KEY) !== null)) {
@@ -73,8 +100,7 @@ export function ExitIntentModal() {
       }
     };
 
-    // ── Mobile: timer + fast scroll-up near the top of the page ──
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    // ── Mobile: scroll depth + fast scroll-up near the top of the page ──
     let lastScrollY = window.scrollY;
     let lastScrollTime = Date.now();
 
@@ -90,19 +116,26 @@ export function ExitIntentModal() {
         trigger();
       }
 
+      // Most of the page read.
+      if (
+        (currentY + window.innerHeight) /
+          document.documentElement.scrollHeight >=
+        MOBILE_SCROLL_DEPTH
+      ) {
+        trigger();
+      }
+
       lastScrollY = currentY;
       lastScrollTime = now;
     };
 
     if (mobile) {
-      timer = setTimeout(trigger, MOBILE_DELAY_MS);
       window.addEventListener("scroll", handleScroll, { passive: true });
     } else {
       document.addEventListener("mouseout", handleMouseOut);
     }
 
     return () => {
-      if (timer) clearTimeout(timer);
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mouseout", handleMouseOut);
     };
@@ -110,9 +143,21 @@ export function ExitIntentModal() {
 
   const close = useCallback(() => setOpen(false), []);
 
-  // Focus the email input on open; handle Escape to close.
+  // On open: make the rest of the page inert, focus the email input, handle
+  // Escape. On close: undo exactly that, and put focus back where it was.
   useEffect(() => {
     if (!open) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const root = rootRef.current;
+    const madeInert: HTMLElement[] = [];
+    for (const el of Array.from(document.body.children)) {
+      if (!(el instanceof HTMLElement)) continue;
+      if (root && (el === root || el.contains(root))) continue;
+      if (el.inert) continue;
+      el.inert = true;
+      madeInert.push(el);
+    }
 
     inputRef.current?.focus();
 
@@ -130,8 +175,30 @@ export function ExitIntentModal() {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = prevOverflow;
+      for (const el of madeInert) el.inert = false;
+      if (previouslyFocused?.isConnected) previouslyFocused.focus();
     };
   }, [open, close]);
+
+  // Keep Tab inside the dialog (same approach as SearchDialog).
+  const handleTabKey = useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab") return;
+    const focusables = rootRef.current?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]):not([tabindex="-1"]), input, select, [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusables || focusables.length === 0) return;
+    const list = Array.from(focusables);
+    const first = list[0];
+    const last = list[list.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -148,9 +215,9 @@ export function ExitIntentModal() {
 
       if (res.ok) {
         setStatus("success");
-        setMessage(
-          data?.message || "You're all set. Check your inbox for the checklist."
-        );
+        // Not the API's "Successfully subscribed to the newsletter": there is
+        // no newsletter going out yet, and the copy should say so.
+        setMessage(data?.alreadySubscribed ? NEWSLETTER_ALREADY : NEWSLETTER_SUCCESS);
       } else {
         setStatus("error");
         setMessage(
@@ -167,15 +234,18 @@ export function ExitIntentModal() {
 
   return (
     <div
+      ref={rootRef}
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="exit-intent-title"
+      onKeyDown={handleTabKey}
     >
       {/* Backdrop */}
       <button
         type="button"
         aria-label="Close"
+        tabIndex={-1}
         onClick={close}
         className="absolute inset-0 bg-primary-900/30 backdrop-blur-sm"
       />
@@ -200,12 +270,10 @@ export function ExitIntentModal() {
             id="exit-intent-title"
             className="text-xl font-semibold text-foreground"
           >
-            Get our free Toy Safety Checklist
+            {NEWSLETTER_HEADING}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            A simple, parent-researched checklist to help you choose safe,
-            age-appropriate toys with confidence. We&apos;ll send it straight to
-            your inbox.
+            {NEWSLETTER_PITCH}
           </p>
         </div>
 
@@ -223,7 +291,10 @@ export function ExitIntentModal() {
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-3">
             <div>
-              <label htmlFor="exit-intent-email" className="sr-only">
+              <label
+                htmlFor="exit-intent-email"
+                className="mb-1 block text-left text-sm font-medium text-foreground"
+              >
                 Email address
               </label>
               <input
@@ -239,7 +310,10 @@ export function ExitIntentModal() {
               />
             </div>
             <div>
-              <label htmlFor="exit-intent-age" className="sr-only">
+              <label
+                htmlFor="exit-intent-age"
+                className="mb-1 block text-left text-sm font-medium text-foreground"
+              >
                 Child age range
               </label>
               <select
@@ -271,12 +345,10 @@ export function ExitIntentModal() {
               disabled={status === "submitting"}
               className="w-full rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-60"
             >
-              {status === "submitting"
-                ? "Subscribing…"
-                : "Send me the checklist"}
+              {status === "submitting" ? "Joining…" : NEWSLETTER_CTA}
             </button>
             <p className="text-center text-xs text-muted-foreground">
-              No spam. Unsubscribe anytime.
+              {NEWSLETTER_FINE_PRINT}
             </p>
           </form>
         )}

@@ -18,6 +18,10 @@ import { selectInSeason, type SeasonalWindow } from "@/lib/content/seasonal";
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { SITE_URL } from "@/lib/seo/site-config";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
+import {
+  NEWSLETTER_HEADING,
+  NEWSLETTER_PITCH,
+} from "@/lib/content/newsletter-copy";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 export const metadata: Metadata = {
@@ -192,11 +196,10 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           id="newsletter-heading"
           className="text-lg font-semibold text-zinc-900 dark:text-zinc-50"
         >
-          Stay updated on toy safety
+          {NEWSLETTER_HEADING}
         </h2>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Get the latest safety alerts, reviews, and parenting tips delivered to
-          your inbox.
+          {NEWSLETTER_PITCH}
         </p>
         <div className="mt-4">
           <NewsletterForm variant="inline" />

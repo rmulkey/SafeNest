@@ -16,6 +16,10 @@ import { ToyFinder } from "@/components/finder/ToyFinder";
 import { TrustSection } from "@/components/trust/TrustSection";
 import { FounderStrip } from "@/components/trust/FounderStrip";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
+import {
+  NEWSLETTER_HEADING,
+  NEWSLETTER_PITCH,
+} from "@/lib/content/newsletter-copy";
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { SITE_URL } from "@/lib/seo/site-config";
 import { getReviewCount, reviewCountLabel } from "@/lib/content/site-stats";
@@ -421,11 +425,10 @@ export default async function HomePage() {
             <Shield className="size-7 text-primary-600" />
           </div>
           <h2 className="text-2xl font-semibold text-foreground">
-            Stay informed on toy safety
+            {NEWSLETTER_HEADING}
           </h2>
           <p className="mt-2 text-muted-foreground max-w-xl mx-auto">
-            Get recall alerts, new reviews, and age-appropriate recommendations
-            delivered to your inbox.
+            {NEWSLETTER_PITCH}
           </p>
           <div className="mt-6">
             <NewsletterForm variant="hero" />

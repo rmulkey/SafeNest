@@ -6,6 +6,7 @@ import { sanityClient } from "@/lib/sanity/client";
 import { blogPostBySlugQuery } from "@/lib/sanity/queries";
 import { SITE_URL } from "@/lib/seo/site-config";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
+import { NEWSLETTER_PITCH } from "@/lib/content/newsletter-copy";
 import { generateOpenGraphMeta } from "@/components/seo/OpenGraphMeta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
@@ -287,8 +288,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           Enjoyed this article?
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Subscribe to get the latest toy safety news and reviews delivered to
-          your inbox.
+          {NEWSLETTER_PITCH}
         </p>
         <div className="mt-4">
           <NewsletterForm variant="inline" />

@@ -3,6 +3,12 @@
 import { useState, useId } from "react";
 import { Loader2, CheckCircle2, Mail } from "lucide-react";
 import { trackNewsletterSignup } from "@/lib/analytics/events";
+import {
+  NEWSLETTER_ALREADY,
+  NEWSLETTER_CTA,
+  NEWSLETTER_FINE_PRINT,
+  NEWSLETTER_SUCCESS,
+} from "@/lib/content/newsletter-copy";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -54,9 +60,7 @@ export function NewsletterForm({ variant = "hero", className = "" }: NewsletterF
       if (res.ok && data.success) {
         setStatus("success");
         setMessage(
-          data.alreadySubscribed
-            ? "You're already on the list — thanks for being here!"
-            : "You're in! Check your inbox for safety picks and recall alerts."
+          data.alreadySubscribed ? NEWSLETTER_ALREADY : NEWSLETTER_SUCCESS
         );
         // Fire conversion event (no-ops gracefully if analytics not consented/loaded).
         trackNewsletterSignup({ email, ageRange });
@@ -138,12 +142,12 @@ export function NewsletterForm({ variant = "hero", className = "" }: NewsletterF
           {status === "submitting" ? (
             <>
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              Subscribing
+              Joining
             </>
           ) : (
             <>
               <Mail className="size-4" aria-hidden="true" />
-              Subscribe
+              {NEWSLETTER_CTA}
             </>
           )}
         </button>
@@ -155,7 +159,7 @@ export function NewsletterForm({ variant = "hero", className = "" }: NewsletterF
         </p>
       )}
       <p className="mt-3 text-xs text-muted-foreground">
-        No spam. Unsubscribe anytime.
+        {NEWSLETTER_FINE_PRINT}
       </p>
     </form>
   );
