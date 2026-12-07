@@ -52,6 +52,18 @@ const WINDOWS = {
     startMonthDay: "11-15",
     endMonthDay: "12-28",
   },
+  // The eight Christmas gift lists. Gift buying runs from the start of November
+  // deal season to Christmas Day, a fixed date, so the window is right every
+  // year. Same dates as RULES.SEASON in scripts/lib/christmas-gift-lists.mjs,
+  // written out because that module needs tsx and this script runs on plain node.
+  "christmas-gifts-for-2-year-old-boys": { startMonthDay: "11-01", endMonthDay: "12-25" },
+  "christmas-gifts-for-2-year-old-girls": { startMonthDay: "11-01", endMonthDay: "12-25" },
+  "christmas-gifts-for-3-year-old-boys": { startMonthDay: "11-01", endMonthDay: "12-25" },
+  "christmas-gifts-for-3-year-old-girls": { startMonthDay: "11-01", endMonthDay: "12-25" },
+  "christmas-gifts-for-4-year-old-boys": { startMonthDay: "11-01", endMonthDay: "12-25" },
+  "christmas-gifts-for-4-year-old-girls": { startMonthDay: "11-01", endMonthDay: "12-25" },
+  "christmas-gifts-for-5-year-old-boys": { startMonthDay: "11-01", endMonthDay: "12-25" },
+  "christmas-gifts-for-5-year-old-girls": { startMonthDay: "11-01", endMonthDay: "12-25" },
 };
 
 async function main() {

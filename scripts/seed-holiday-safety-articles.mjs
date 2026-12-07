@@ -479,6 +479,7 @@ async function main() {
   await assertHrefsResolve(docs.map((d) => d.slug.current));
 
   console.log("");
+  // Re-running this replaces christmas-toy-safety-unwrapping-day and drops its xlink-christmas-gift-lists paragraph: re-run scripts/seed-christmas-gift-lists.mjs --write afterwards.
   for (const doc of docs) {
     /*
      * Carry the seasonal window across a re-run.
