@@ -181,3 +181,71 @@ describe("ArticleBody picks at a glance", () => {
     expect(plain.querySelectorAll('section[id^="pick-"]')).toHaveLength(7);
   });
 });
+/**
+ * The magnet post's "Recall lines for reviewed toys" block. The sentence is
+ * recallSearchStatement from each review's stored window, never text in
+ * content, so the block's rendering is checked before the content write.
+ */
+describe("ArticleBody recall lines for reviewed toys", () => {
+  const reviews = [
+    {
+      _id: "review-a",
+      productName: "Tile Set A",
+      slug: { current: "tile-set-a" },
+      hasActiveRecall: false,
+      recallCheckedAt: "2026-12-08T00:11:49Z",
+      recallSearchFrom: "1973-01-01",
+      recallSearchTo: "2026-12-08",
+      pendingRecalls: [],
+      pastRecalls: [],
+    },
+    {
+      _id: "review-b",
+      productName: "Block Set B",
+      slug: { current: "block-set-b" },
+      hasActiveRecall: false,
+      recallCheckedAt: "2026-12-01T10:00:00Z",
+      pendingRecalls: [{ recallNumber: "26999", recallDate: "2026-11-20" }],
+      pastRecalls: [],
+    },
+    {
+      _id: "review-c",
+      productName: "Puzzle C",
+      slug: { current: "puzzle-c" },
+      hasActiveRecall: true,
+      recallCheckedAt: "2026-12-08T00:11:49Z",
+      recallSearchFrom: "1973-01-01",
+      recallSearchTo: "2026-12-08",
+    },
+  ];
+  const body: PortableBlock[] = [
+    block("mag2026-h2", "Two 2026 recalls of magnetic building cubes", "h2"),
+    { _type: "reviewRecallLines", _key: "mag2026-lines", reviews: [...reviews, null] },
+  ];
+  const root = render(body);
+  const list = root.querySelector<HTMLElement>("ul[data-review-recall-lines]");
+  it("renders one item per resolved review, linked to its review", () => {
+    expect(list).not.toBeNull();
+    const items = [...list!.querySelectorAll("li")];
+    expect(items).toHaveLength(3);
+    items.forEach((li, i) => {
+      const a = li.querySelector("a")!;
+      expect(a.getAttribute("href")).toBe(`/reviews/${reviews[i].slug.current}`);
+      expect(norm(a.textContent)).toBe(reviews[i].productName);
+    });
+  });
+  it("prints exactly recallSearchStatement for each review, outside the link", () => {
+    const items = [...list!.querySelectorAll("li")];
+    items.forEach((li, i) => {
+      const expected = recallSearchStatement(reviews[i], recallMatchOnFile(reviews[i]));
+      const line = li.querySelector("[data-recall-line]")!;
+      expect(norm(line.textContent)).toBe(expected);
+      expect(line.closest("a")).toBeNull();
+      expect(norm(li.textContent)).toBe(`${reviews[i].productName}: ${expected}`);
+    });
+  });
+  it("renders nothing when no reference resolves", () => {
+    const empty = render([{ _type: "reviewRecallLines", _key: "x", reviews: [null, { _ref: "review-a" }] }]);
+    expect(empty.querySelector("ul[data-review-recall-lines]")).toBeNull();
+  });
+});

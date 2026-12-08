@@ -393,6 +393,11 @@ export const blogPostBySlugQuery = groq`
           _id, productName, slug, brand, safetyScore, ageRange, mainImage,
           hasActiveRecall, ${RECALL_STATE_PROJECTION}, affiliateLinks
         }
+      },
+      _type == "reviewRecallLines" => {
+        "reviews": reviews[]->{
+          _id, productName, slug, hasActiveRecall, ${RECALL_STATE_PROJECTION}
+        }
       }
     },
     author,
@@ -589,3 +594,24 @@ export const christmasListTitlesQuery = groq`
     title, "slug": slug.current, "pickCount": count(body[_type == "reviewPick"])
   }
 `;
+
+/** One post's stored title, for link text that must match the post. */
+export const blogPostTitleBySlugQuery = groq`
+  *[_type == "blogPost" && slug.current == $slug][0].title
+`;
+/**
+ * /recalls/data "Notices and the toys we review": reviews with an active
+ * recall, named in a snapshot notice's affectedReviews ($affected), or with an
+ * owner-confirmed match to a snapshot notice ($numbers), plus the magnet post's
+ * stored title for the link under the section. Read-only.
+ */
+export const recallDataReviewsQuery = groq`{
+  "reviews": *[_type == "toyReview" && defined(slug.current) && (
+    hasActiveRecall == true ||
+    _id in $affected ||
+    _id in *[_type == "recallMatchCandidate" && status == "confirmed" && recallNumber in $numbers].review._ref
+  )] | order(productName asc) {
+    _id, productName, slug, hasActiveRecall, ${RECALL_STATE_PROJECTION}
+  },
+  "magnetPostTitle": *[_type == "blogPost" && slug.current == $magnetSlug][0].title
+}`;

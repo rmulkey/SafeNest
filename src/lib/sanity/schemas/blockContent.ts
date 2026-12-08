@@ -103,5 +103,23 @@ export const blockContent = defineType({
       fields: [{ name: "note", type: "string", title: "Editor note (not shown)" }],
       preview: { prepare: () => ({ title: "Picks at a glance" }) },
     }),
+    // A list of reviewed toys, each with its dated recall line. The sentence
+    // is rendered from the review's stored recall state by code
+    // (ReviewRecallLines), so no recall sentence is ever typed into an article.
+    defineArrayMember({
+      name: "reviewRecallLines",
+      title: "Recall lines for reviewed toys",
+      type: "object",
+      fields: [
+        {
+          name: "reviews",
+          title: "Reviews",
+          type: "array",
+          of: [{ type: "reference", to: [{ type: "toyReview" }] }],
+          validation: (Rule) => Rule.min(1),
+        },
+      ],
+      preview: { prepare: () => ({ title: "Recall lines for reviewed toys" }) },
+    }),
   ],
 });

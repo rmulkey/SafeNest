@@ -9,6 +9,10 @@ import {
   type ReviewPickData,
 } from "@/components/content/ReviewPickCard";
 import { PicksAtAGlance } from "@/components/content/PicksAtAGlance";
+import {
+  ReviewRecallLines,
+  type RecallLineReview,
+} from "@/components/recalls/ReviewRecallLines";
 
 export interface PortableMarkDef {
   _type: string;
@@ -38,6 +42,8 @@ export interface PortableBlock {
   creditLine?: string;
   // reviewPick block field: the dereferenced review, or an unresolved reference
   review?: unknown;
+  // reviewRecallLines block field: the dereferenced reviews (nulls if dangling)
+  reviews?: unknown;
 }
 
 /**
@@ -241,6 +247,19 @@ export function ArticleBody({
       continue;
     }
     pickHeading = undefined;
+
+    // Reviewed toys with their dated recall lines. Unresolved or dangling
+    // references are dropped; a block with none renders nothing.
+    if (block._type === "reviewRecallLines") {
+      flushList();
+      const reviews = (Array.isArray(block.reviews) ? block.reviews : []).filter(
+        (r): r is RecallLineReview => isResolvedReviewPick(r)
+      );
+      if (reviews.length > 0) {
+        elements.push(<ReviewRecallLines key={block._key} reviews={reviews} />);
+      }
+      continue;
+    }
 
     if (block._type === "picksAtAGlance") {
       flushList();
