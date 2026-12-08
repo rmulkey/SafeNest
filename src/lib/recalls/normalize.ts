@@ -184,7 +184,7 @@ export function recallDocId(recallNumber: string): string {
  * Used only to prioritise what we surface, never to assert a match with a
  * reviewed product.
  */
-const CHILD_KEYWORDS = [
+export const CHILD_KEYWORDS = [
   "toy", "toys", "infant", "baby", "babies", "toddler", "child", "children",
   "kids", "nursery", "crib", "stroller", "teether", "teething", "pacifier",
   "rattle", "playpen", "high chair", "bassinet", "booster", "doll", "puzzle",

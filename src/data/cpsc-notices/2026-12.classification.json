@@ -1,0 +1,2024 @@
+{
+  "edition": "2026-12",
+  "method": "Each notice was classified by reading its CPSC title and hazard text, one notice at a time. Primary hazard: the first hazard CPSC names in the notice title (\"Due to Risk of ... from X\" or \"Due to X Hazard\"), checked against the notice's hazard text. Where the title names only a standard, or the title is garbled, the hazard text decides and the basis is \"title+hazard\". Also named: the other hazards the title names, mapped to the same categories. A notice is flagged for a second check when its title and hazard text disagree, when its hazard text is missing, when the hazards it names have no clear first or no matching category, or when its primary hazard is \"other\". A keyword count was never used as the classification.",
+  "classifiedAt": "2026-12-08",
+  "rows": {
+    "26139": {
+      "primary": "choking",
+      "alsoNamed": [
+        "laceration"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26140": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26141": {
+      "primary": "fall",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26146": {
+      "primary": "drowning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26148": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26151": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26153": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26156": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26157": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26158": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26159": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26162": {
+      "primary": "drowning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "CPSC's record has no hazard text, so the title (drowning) could not be checked against it."
+    },
+    "26163": {
+      "primary": "drowning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26164": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26168": {
+      "primary": "entrapment",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26169": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26170": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26171": {
+      "primary": "drowning",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26172": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26174": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26176": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26178": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26179": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26181": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26182": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26185": {
+      "primary": "fall",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title+hazard",
+      "flag": true,
+      "flagReason": "The CPSC title names head injury and the bicycle helmet standard, but the product is a baby lounger and the hazard text describes the infant sleep product standard (fall and entrapment). Classified from the hazard text: fall, also entrapment."
+    },
+    "26191": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "suffocation"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26193": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26195": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "The title names aspiration and suffocation. Aspiration of milk or formula has no category of its own, and the hazard text says it poses a risk of suffocation, so suffocation was chosen."
+    },
+    "26198": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26204": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26205": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26206": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26207": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26208": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26209": {
+      "primary": "entrapment",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26210": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26215": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26218": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26219": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "CPSC's hazard text for this teething-toy notice is the minoxidil hair-serum text from another notice. Classified from the title: choking."
+    },
+    "26221": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26222": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26226": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26227": {
+      "primary": "drowning",
+      "alsoNamed": [],
+      "basis": "title+hazard",
+      "flag": true,
+      "flagReason": "CPSC's title joins a Hobby Lobby plush-toy title to a Starmatrix above-ground pool title. The notice URL and hazard text describe above-ground pools. Both the title and the hazard text name drowning."
+    },
+    "26229": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26230": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title+hazard",
+      "flag": true,
+      "flagReason": "The title names only an \"ingestion hazard\". The hazard text describes high strontium and aluminum levels in crayons, a content limit, so chemical was chosen over poisoning."
+    },
+    "26231": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26234": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26236": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26238": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26239": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26240": {
+      "primary": "strangulation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26242": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26243": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26246": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26247": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26248": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26249": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26251": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26252": {
+      "primary": "fire-burn",
+      "alsoNamed": [
+        "poisoning"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26254": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26255": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26257": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26261": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26264": {
+      "primary": "entrapment",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26265": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26266": {
+      "primary": "drowning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26272": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26274": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26275": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26276": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26277": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26284": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26285": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26286": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26287": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26288": {
+      "primary": "drowning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26289": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26290": {
+      "primary": "fall",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26291": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26292": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26293": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26294": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26295": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26296": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26297": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26298": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26299": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26300": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26301": {
+      "primary": "strangulation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26302": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26303": {
+      "primary": "choking",
+      "alsoNamed": [
+        "laceration"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26305": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26307": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26308": {
+      "primary": "drowning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26309": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26312": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26315": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26317": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26319": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26320": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26321": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26323": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26324": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26331": {
+      "primary": "choking",
+      "alsoNamed": [
+        "battery-ingestion"
+      ],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "The title names choking first and battery ingestion second, for button cells a child can reach. Classified by the first-named hazard (choking); battery ingestion is listed as also named."
+    },
+    "26332": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26340": {
+      "primary": "tip-over",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26344": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26345": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26346": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26348": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26365": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26368": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26369": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26375": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26380": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26381": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26386": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26389": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26392": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26396": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26398": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26403": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26404": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26408": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26411": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26413": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26414": {
+      "primary": "strangulation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26424": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26427": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26428": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "CPSC's hazard text for this pet laser toy notice is the Montessori teething-toy text from notice 26427. Classified from the title: battery ingestion."
+    },
+    "26429": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title+hazard",
+      "flag": true,
+      "flagReason": "The title names chemical burns and skin and eye irritation from lye. The violation is the child-resistant packaging rule (Poison Prevention Packaging Act), so poisoning was chosen over fire and burns."
+    },
+    "26430": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26432": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26433": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26434": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26436": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26437": {
+      "primary": "suffocation",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26438": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26440": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26445": {
+      "primary": "fire-burn",
+      "alsoNamed": [
+        "poisoning"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26446": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26447": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26448": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26454": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26455": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26456": {
+      "primary": "choking",
+      "alsoNamed": [
+        "laceration"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26457": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26465": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26466": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26469": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26472": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26477": {
+      "primary": "strangulation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26481": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26483": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26484": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26487": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26490": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26493": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26497": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26499": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26502": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26503": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26507": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26508": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26509": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26510": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26514": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26515": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26522": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26525": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26526": {
+      "primary": "other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "Skin and eye irritation from shed fiberglass fibers fits none of the fixed categories, so this notice is classified other."
+    },
+    "26530": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26536": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26538": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26541": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26551": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "suffocation"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26552": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26553": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26554": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title+hazard",
+      "flag": true,
+      "flagReason": "CPSC's title starts with the Arctic Zone cooler title (notice 26553), but the notice URL and hazard text describe The Black Sheep Fam children's pajamas. Both name a burn hazard."
+    },
+    "26561": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26562": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26564": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26565": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "CPSC's hazard text for this vaporizer notice is the children's pajama text from notice 26564. Classified from the title: fire and burns. The pajama text is likely why the sync's children's-product filter kept this notice."
+    },
+    "26567": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26568": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26569": {
+      "primary": "suffocation",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title+hazard",
+      "flag": true,
+      "flagReason": "CPSC's title starts with the Joolz car seat adapter title (notice 26568), but the notice URL and hazard text describe CooCooBaby baby loungers. Both name suffocation and fall."
+    },
+    "26577": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26578": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26579": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26580": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26591": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26593": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26594": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26596": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26598": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26600": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26609": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26617": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26619": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26620": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26622": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26623": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26626": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26628": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26629": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26632": {
+      "primary": "fall",
+      "alsoNamed": [
+        "injury-other"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26633": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26634": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26635": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26638": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26639": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26645": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26646": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26650": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26651": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26654": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26655": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26656": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26657": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26658": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26662": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26663": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26664": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26665": {
+      "primary": "fall",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26667": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26669": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fire-burn"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26670": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26671": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26672": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26673": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26676": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26686": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26688": {
+      "primary": "fall",
+      "alsoNamed": [
+        "strangulation"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26689": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26690": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26691": {
+      "primary": "fire-burn",
+      "alsoNamed": [
+        "poisoning"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26693": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26697": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26698": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26700": {
+      "primary": "fire-burn",
+      "alsoNamed": [
+        "poisoning"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26713": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26718": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26719": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26721": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26722": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26724": {
+      "primary": "entrapment",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "CPSC names an entrapment hazard for clothing drawstrings, which its other drawstring notices call strangulation. Classified as entrapment, as CPSC named it."
+    },
+    "26726": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26727": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26730": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26732": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26736": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26737": {
+      "primary": "other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "Water-bead ingestion (beads that expand after swallowing and can block the intestine) has no category in the fixed list, so this notice is classified other."
+    },
+    "26738": {
+      "primary": "other",
+      "alsoNamed": [
+        "choking"
+      ],
+      "basis": "title+hazard",
+      "flag": true,
+      "flagReason": "Water-bead ingestion (beads that expand after swallowing and can block the intestine) has no category in the fixed list, so this notice is classified other. The title names ingestion, choking and obstruction."
+    },
+    "26739": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26740": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26749": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26752": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26753": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26761": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26764": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26766": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26774": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26775": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26776": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26779": {
+      "primary": "electrical-shock",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26780": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26782": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26786": {
+      "primary": "other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "Water-bead ingestion (beads that expand after swallowing and can block the intestine) has no category in the fixed list, so this notice is classified other."
+    },
+    "26789": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "26790": {
+      "primary": "poisoning",
+      "alsoNamed": [
+        "fire-burn"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26794": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "26799": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27003": {
+      "primary": "other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "Water-bead ingestion (beads that expand after swallowing and can block the intestine) has no category in the fixed list, so this notice is classified other."
+    },
+    "27006": {
+      "primary": "other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "Water-bead ingestion (beads that expand after swallowing and can block the intestine) has no category in the fixed list, so this notice is classified other."
+    },
+    "27008": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27015": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27018": {
+      "primary": "drowning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27020": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "27022": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27027": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "suffocation",
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "27028": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27038": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27040": {
+      "primary": "entrapment",
+      "alsoNamed": [
+        "fall"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "27042": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": true,
+      "flagReason": "CPSC's hazard field reads \"None reported.\", which is injury-report wording, so the title (battery ingestion) could not be checked against it."
+    },
+    "27045": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27047": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27049": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "27058": {
+      "primary": "poisoning",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27059": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "27060": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27066": {
+      "primary": "entrapment",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27068": {
+      "primary": "tip-over",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "27071": {
+      "primary": "suffocation",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27072": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27074": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27076": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27083": {
+      "primary": "choking",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27085": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27090": {
+      "primary": "battery-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27092": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27093": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27094": {
+      "primary": "fire-burn",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27096": {
+      "primary": "magnet-ingestion",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27101": {
+      "primary": "injury-other",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27102": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27103": {
+      "primary": "chemical",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    },
+    "27112": {
+      "primary": "fall",
+      "alsoNamed": [
+        "entrapment"
+      ],
+      "basis": "title",
+      "flag": false
+    },
+    "27115": {
+      "primary": "fall",
+      "alsoNamed": [],
+      "basis": "title",
+      "flag": false
+    }
+  }
+}
