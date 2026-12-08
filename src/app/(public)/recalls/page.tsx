@@ -23,6 +23,7 @@ import { SITE_URL } from "@/lib/seo/site-config";
 import { getRecallSyncStatus } from "@/lib/recalls/sync";
 import { getFreshnessStatus } from "@/lib/recalls/freshness";
 import { CPSC_ATTRIBUTION } from "@/lib/recalls/cpsc-client";
+import { DATA_PAGE_PATH, DATA_PAGE_TITLE } from "@/lib/recalls/notice-data";
 
 const TITLE = "Toy Recall Alerts from the CPSC | SafeNest Toys";
 const DESCRIPTION =
@@ -96,6 +97,16 @@ export default async function RecallsPage({ searchParams }: RecallsPageProps) {
       <p className="mb-6 text-zinc-600 dark:text-zinc-400">
         Recalls affecting children&apos;s products, republished from the{" "}
         {CPSC_ATTRIBUTION} public recall database.
+      </p>
+      <p className="mb-6 text-sm">
+        Monthly counts and hazards:{" "}
+        <Link
+          href={DATA_PAGE_PATH}
+          className="font-medium text-primary-700 underline underline-offset-4 hover:text-primary-900"
+        >
+          {DATA_PAGE_TITLE}
+        </Link>
+        .
       </p>
 
       {/* Truthful freshness, driven by the real last-successful-sync time. */}

@@ -247,6 +247,8 @@ export function createStaticPageEntries(
     entry("/reviews", "daily", 0.9, reviews),
     entry("/categories", "weekly", 0.7, categories),
     entry("/recalls", "daily", 0.8, recalls),
+    // The monthly CPSC notice data page. It changes once per monthly edition.
+    entry("/recalls/data", "monthly", 0.6),
     entry("/guides", "weekly", 0.8, guides),
     entry("/blog", "daily", 0.7, blogPosts),
     entry("/best-toys", "weekly", 0.8, ageListings),
