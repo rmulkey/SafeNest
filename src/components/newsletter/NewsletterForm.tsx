@@ -94,7 +94,7 @@ export function NewsletterForm({ variant = "hero", className = "" }: NewsletterF
   return (
     <form
       onSubmit={handleSubmit}
-      className={`${variant === "hero" ? "max-w-lg mx-auto" : ""} ${className}`}
+      className={`${variant === "hero" ? "max-w-xl mx-auto" : ""} ${className}`}
       noValidate
     >
       <div className="flex flex-col sm:flex-row gap-3">
@@ -110,7 +110,7 @@ export function NewsletterForm({ variant = "hero", className = "" }: NewsletterF
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email address"
           autoComplete="email"
-          className={`flex-1 ${inputBase}`}
+          className={`min-w-0 flex-1 ${inputBase}`}
           disabled={status === "submitting"}
         />
         <label htmlFor={ageId} className="sr-only">
@@ -137,16 +137,16 @@ export function NewsletterForm({ variant = "hero", className = "" }: NewsletterF
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-60"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-primary-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-primary-700 transition-colors shadow-sm disabled:opacity-60"
         >
           {status === "submitting" ? (
             <>
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
               Joining
             </>
           ) : (
             <>
-              <Mail className="size-4" aria-hidden="true" />
+              <Mail className="size-4 shrink-0" aria-hidden="true" />
               {NEWSLETTER_CTA}
             </>
           )}
