@@ -56,6 +56,7 @@ import { PastRecallNotice } from "@/components/recalls/PastRecallNotice";
 import { editorialScoreSummary } from "@/lib/content/review-verdict";
 import { GiftGuideLink } from "@/components/gifts/GiftGuideLink";
 import { FeaturedIn } from "@/components/seo/FeaturedIn";
+import { AfterUnwrappingCheck } from "@/components/reviews/AfterUnwrappingCheck";
 
 interface ToyReview {
   _id: string;
@@ -517,6 +518,7 @@ export default async function ToyReviewPage({ params }: PageProps) {
           supervision guidance.
         </p>
       </section>
+      <AfterUnwrappingCheck reviewId={review._id} />
 
       {/* Certifications */}
       {review.certifications && review.certifications.length > 0 && (
